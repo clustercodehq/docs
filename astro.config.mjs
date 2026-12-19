@@ -65,6 +65,16 @@ window.gtag('consent', 'default', {
 
 export default defineConfig({
   site: 'https://docs.clustercode.io',
+  // Pages that were removed. Their URLs are linked from outside this repo (the
+  // console, search engines), so each one forwards to the page that now covers
+  // the subject instead of 404ing.
+  redirects: {
+    '/concepts/cloud-workers': '/concepts/workers/',
+    '/guides/cloud-worker': '/concepts/workers/',
+    '/guides/ai-credits': '/concepts/byo-subscription/',
+    // Renamed: the page lists limits only.
+    '/reference/plans-and-limits': '/reference/limits/',
+  },
   integrations: [
     starlight({
       title: 'ClusterCode Docs',

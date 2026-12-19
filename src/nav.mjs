@@ -108,7 +108,6 @@ export const nav = [
     pinned: true,
     items: [
       { label: 'Workers', slug: 'concepts/workers', desc: 'Machines that run DevBoxes' },
-      { label: 'Cloud workers', slug: 'concepts/cloud-workers', desc: 'Managed compute, metered by the second' },
       { label: 'DevBoxes', slug: 'concepts/containers', desc: 'Isolated execution environments' },
       // Sits directly after DevBoxes: the "my launch didn't start an agent"
       // confusion is discovered on that page, so the answer is adjacent.
@@ -128,7 +127,7 @@ export const nav = [
       { label: 'Observatory', slug: 'concepts/observatory', desc: 'Galaxy view of your fleet' },
       { label: 'Tickets', slug: 'concepts/tickets', desc: 'Work items from issue trackers' },
       { label: 'Runtime Catalog', slug: 'concepts/runtime-catalog', desc: "What's inside a DevBox" },
-      { label: 'Bring Your Own Subscription', slug: 'concepts/byo-subscription', desc: 'Use your own AI credentials' },
+      { label: 'Bring Your Own Key', slug: 'concepts/byo-subscription', desc: 'The AI credentials your agents run on' },
       { label: 'Settings', slug: 'concepts/settings', desc: 'Your per-user preferences' },
       { label: 'Session persistence', slug: 'concepts/session-persistence', desc: 'Logins follow you to any DevBox' },
       { label: 'Security Profiles', slug: 'concepts/security-profiles', desc: 'Network, filesystem and resource limits' },
@@ -168,11 +167,9 @@ export const nav = [
       { label: 'Privileged Mode (Nested Containers)', slug: 'guides/privileged-nested-containers', desc: 'Run a container engine inside a DevBox' },
       { label: 'Windows Golden Image', slug: 'guides/windows-golden-image', desc: 'Boot Windows DevBoxes in seconds' },
       { label: 'Visual Testing', slug: 'guides/visual-testing', desc: 'Give an agent a real desktop' },
-      { label: 'Team Setup', slug: 'guides/team-setup', desc: 'Invite and manage your team' },
+      { label: 'Team Setup', slug: 'guides/team-setup', desc: 'Invite and manage teammates' },
       // 'Agent sign-in' now lives in Getting Started (see above).
-      { label: 'Cloud worker', slug: 'guides/cloud-worker', desc: 'Managed compute offering' },
       { label: 'VS Code Extension', slug: 'guides/vscode-extension', desc: 'Editor integration' },
-      { label: 'AI Credits', slug: 'guides/ai-credits', desc: 'Usage and billing' },
     ],
   },
   {
@@ -209,10 +206,10 @@ export const nav = [
   {
     label: 'Reference',
     icon: 'file',
-    href: '/reference/plans-and-limits/',
+    href: '/reference/limits/',
     collapsed: true,
     items: [
-      { label: 'Plans & Limits', slug: 'reference/plans-and-limits', desc: 'Pricing tiers and quotas' },
+      { label: 'Limits', slug: 'reference/limits', desc: 'What one account can run at once' },
       { label: 'Supported Agents', slug: 'reference/supported-agents', desc: 'Compatible AI agents' },
       { label: 'Environment Variables', slug: 'reference/environment-variables', desc: 'DevBox env vars' },
       { label: 'Changelog', slug: 'reference/changelog', desc: 'Release history' },

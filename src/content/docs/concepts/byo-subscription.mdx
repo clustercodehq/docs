@@ -1,58 +1,85 @@
 ---
-title: Bring Your Own AI Subscription
-description: Connect your own AI credentials — an API key or your Claude / Codex subscription login — so your agents draw on your account instead of platform credits.
+title: Bring Your Own Key
+description: ClusterCode does not supply AI. Its own agents and the engines inside your DevBoxes run on credentials you connect — an API key or your Claude / Codex / Copilot subscription login.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-You don't have to run on ClusterCode's platform AI credits. **Bring your own AI
-credentials** — either an **API key** or your **AI subscription** (your Claude or
-Codex OAuth login) — and your [Runs](/concepts/runs),
-[Schedules](/concepts/schedules), and [multi-agent
-orchestration](/guides/multi-agent-runs) will draw on **your** account.
+ClusterCode orchestrates your agents; it does not supply the AI they run on.
+Every model call is made with **your** credentials — an **API key**, or your
+**AI subscription** (the OAuth login for an official CLI) — and is billed by
+your AI provider, at your own rates and rate limits.
 
-## Connecting your credentials
+There are two places a credential is used, and they are set up separately.
 
-Add your credentials in **Settings**:
+| | Who it is | What it needs |
+|---|---|---|
+| **ClusterCode's own agents** | [Nucleus](/concepts/nucleus), [Nova](/concepts/nova) and the [prompt improver](/concepts/prompt-improver) | A Claude credential stored in your settings |
+| **Engines inside a DevBox** | [Claude Code, Codex, Copilot](/concepts/subagents) — the CLIs that write the code | Each engine signed in on the worker, or its key injected into the DevBox |
 
-- An **API key** (e.g. an Anthropic or OpenAI key), or
-- Your **AI subscription** — the OAuth login for an official CLI (Claude Code,
-  Codex).
+## ClusterCode's own agents
 
-Once connected, [Nova](/concepts/nova) uses them automatically when it runs your
-jobs.
+Nucleus, Nova and the prompt improver are built on **Anthropic (Claude)**
+models. They need one of:
 
-## How it's used — the credential cascade
+- an **Anthropic API key**, or
+- a **Claude OAuth token** — the long-lived token `claude setup-token` prints,
+  which routes requests through your Claude subscription. Make sure your usage
+  complies with Anthropic's terms.
 
-When a job needs AI, ClusterCode resolves credentials in a defined order:
+Store it under
+[Settings → Environment Variables → Agent Secrets](/concepts/settings#environment-variables).
+It takes effect immediately, for all three. If you store both, the OAuth token
+is used.
 
-1. **Your connected subscription / OAuth login** is preferred first.
-2. **Your connected API key** is used next.
-3. **Platform AI credits** are the fallback when you haven't connected anything.
+The **Bring your own key** control under
+[Settings → App AI Assistants](/concepts/settings#app-ai-assistants) is where you
+pick the Claude model they run on.
 
-So your own subscription or key is spent **instead of (or before)** the platform
-[AI credits](/guides/ai-credits) — the same cascade the
-[Nova / AI-credits note](/guides/ai-credits) describes. This lets you put your
-existing AI plan to work and keep your platform credits for everything else.
+<Aside type="caution" title="No key, no AI">
+  Until a Claude credential is stored, Nucleus does not answer, Nova does not
+  coordinate [Runs](/concepts/runs) or [Schedules](/concepts/schedules), and the
+  prompt improver makes no request. Each of them tells you a key is missing and
+  links to Settings.
+</Aside>
 
-## How your credentials are stored today
+## Engines inside a DevBox
+
+The engine that does the coding uses **its own** provider login, never the
+credential above unless you choose to share it. There are three ways to give an
+engine its login:
+
+- **Sign the engine in on the worker.** The [agent sign-in](/guides/agent-sign-in)
+  wizard signs Claude Code, Codex and Copilot into a worker once; every DevBox
+  that worker launches is then signed in — including the ones Runs and Schedules
+  create for you.
+- **Inject a key.** Store the engine's key or token under Agent Secrets
+  (`ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`,
+  `COPILOT_GITHUB_TOKEN`). The two Claude credentials carry a **Use for DevBox
+  authentication** toggle that controls whether they are injected into the
+  DevBoxes you launch. See
+  [agent secrets](/reference/environment-variables/#agent-secrets).
+- **Sign in by hand** from the live terminal of a running DevBox.
+
+## How your credentials are stored
 
 Credentials you connect are stored **per user** and **encrypted at rest**.
 They are **never shared across users** — your key or subscription
-authenticates only your own jobs. This applies to both Cloud workers and your own
-[BYOM workers](/concepts/workers).
+authenticates only your own jobs. Secret values are never shown back to you
+once saved; you replace one by pasting a new value.
 
 <Aside type="note" title="Coming soon — fully local, zero-storage passthrough">
-  We're building a path where, on your **own BYOM worker**, your existing **local
-  CLI login** will be used directly — so the token will **never leave your machine
-  and will never be stored in our database** at all. That fully zero-storage
-  local-passthrough model is a **planned** capability, not yet available. Until it
-  ships, connected credentials are stored encrypted at rest as described above.
+  We're building a path where your [worker's](/concepts/workers) existing
+  **local CLI login** will be used directly — so the token will **never leave
+  your machine and will never be stored in our database** at all. That fully
+  zero-storage local-passthrough model is a **planned** capability, not yet
+  available. Until it ships, connected credentials are stored encrypted at rest
+  as described above.
 </Aside>
 
 ## Related
 
-- [AI Credits](/guides/ai-credits) — platform credits and the billing cascade
-- [Nova](/concepts/nova) — the automation agent that runs your jobs
-- [Workers](/concepts/workers) — Cloud vs your own (BYOM) machines
-- [Runs](/concepts/runs) · [Schedules](/concepts/schedules)
+- [Settings](/concepts/settings) — where Agent Secrets and App AI Assistants live
+- [Agent sign-in](/guides/agent-sign-in) — sign the engines into a worker
+- [Engines](/concepts/subagents) — what each engine can do
+- [Nova](/concepts/nova) · [Nucleus](/concepts/nucleus)
