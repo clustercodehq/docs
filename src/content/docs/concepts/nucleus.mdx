@@ -3,7 +3,6 @@ title: Nucleus
 description: The in-platform AI assistant that manages your farm.
 ---
 
-import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
 import ThemedImage from '../../../components/ThemedImage.astro';
 import nucleusDark from '../../../assets/screenshots/nucleus-assistant-dark-20260827.png';
 import nucleusLight from '../../../assets/screenshots/nucleus-assistant-light-20260827.png';
@@ -12,16 +11,16 @@ import { Aside } from '@astrojs/starlight/components';
 
 **Nucleus** is ClusterCode's built-in AI assistant. It lives in the orchestrator dashboard and helps you manage workers, launch DevBoxes, execute commands, and monitor your cluster — all through natural conversation.
 
-<Aside type="caution" title="Nucleus runs on Anthropic models">
-  Nucleus is powered internally by **Anthropic (Claude)** models. Each plan
-  includes a monthly AI allowance (see [Budget](#budget)); when you exhaust it —
-  or to run on your own account — **bring your own key**: add an **Anthropic API
-  key** or a **Claude OAuth token** under
-  [Environment Variables → Agent Secrets](/concepts/settings#environment-variables),
-  then switch it on under
-  [Settings → App AI Assistants](/concepts/settings#app-ai-assistants) — one
-  switch, covering Nucleus and [Nova](/concepts/nova) together. The OAuth option
-  routes requests through your personal Claude Code subscription.
+<Aside type="caution" title="Nucleus runs on your own Claude key">
+  Nucleus is powered by **Anthropic (Claude)** models, and it runs on **your**
+  credential: add an **Anthropic API key** or a **Claude OAuth token** under
+  [Environment Variables → Agent Secrets](/concepts/settings#environment-variables).
+  One credential covers Nucleus and [Nova](/concepts/nova) together. The OAuth
+  option routes requests through your personal Claude subscription. Without a
+  credential, Nucleus tells you a key is missing instead of answering. Pick the
+  model it runs on under
+  [Settings → App AI Assistants](/concepts/settings#app-ai-assistants). See
+  [Bring Your Own Key](/concepts/byo-subscription).
 </Aside>
 
 ## What Nucleus Can Do
@@ -53,16 +52,6 @@ dashboard, and follow along as it works through the steps live.
   title="Nucleus"
   alt="The orchestrator dashboard with the Nucleus chat panel docked on the right, mid-conversation: a request for a fleet summary, the get-infrastructure-state tool call it ran, and the paragraph it wrote back describing the online workers and their DevBoxes."
 />
-
-## Budget
-
-Nucleus sessions use AI credits from your plan allowance:
-
-<PlanLimitsTable rows={['aiMonthlyAllowanceUsd']} />
-
-On Enterprise the allowance is **per user**.
-
-You can also **bring your own key** for usage beyond your plan — an Anthropic API key or a Claude OAuth token, stored under [Environment Variables → Agent Secrets](/concepts/settings#environment-variables) and switched on under [Settings → App AI Assistants](/concepts/settings#app-ai-assistants). See [AI Credits](/guides/ai-credits) for how the allowance works.
 
 ## Nucleus vs Nova
 

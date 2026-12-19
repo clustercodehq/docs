@@ -3,8 +3,6 @@ title: Schedules
 description: A Schedule runs an AI agent on a recurring cron cadence — autonomous DevBox jobs that spin up, do the work, and tear down on their own.
 ---
 
-import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
-
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ThemedImage from '../../../components/ThemedImage.astro';
 import ThemedVideo from '../../../components/ThemedVideo.astro';
@@ -28,9 +26,10 @@ ask a question. If you want a back-and-forth, use a [Run](/concepts/runs) instea
 
 <Aside type="note">
   Schedules are driven by **[Nova](/concepts/nova)**, ClusterCode's automation
-  agent. Nova's coordination consumes **AI credits**, or your **connected AI
-  subscription or key** when you've wired one up in your settings (the
-  platform-credit vs bring-your-own cascade). See [AI Credits](/guides/ai-credits).
+  agent. Nova's coordination runs on the **Claude credential in your settings**
+  — a firing that finds none is recorded as a [skip](#skipped-runs), not run —
+  and the engine runs on its own login. See
+  [Bring Your Own Key](/concepts/byo-subscription).
 </Aside>
 
 <ThemedVideo
@@ -105,8 +104,7 @@ From the **Schedules** page, **+ Schedule** opens the form:
 3. **Engine** — which [engine](/concepts/subagents) runs the task, or
    *auto-detect*.
 
-4. **Target** — which [worker](/concepts/workers) or
-   [cloud worker](/guides/cloud-worker) it runs on, or auto-select.
+4. **Target** — which [worker](/concepts/workers) it runs on, or auto-select.
 
 5. **Image** — the DevBox image to launch.
 
@@ -123,8 +121,7 @@ rather than restating it.
 
 ### Pinned target
 
-Name a worker, cloud worker, or an existing DevBox, and every firing goes
-there. The dispatcher **re-validates that target at each firing, before any AI
+Name a worker or an existing DevBox, and every firing goes there. The dispatcher **re-validates that target at each firing, before any AI
 tokens are spent**, and a failure records a [skip](#skipped-runs) with a
 specific reason rather than falling back to another machine:
 
@@ -133,7 +130,6 @@ specific reason rather than falling back to another machine:
 | `worker_offline` | The pinned worker is registered but not connected |
 | `worker_not_found` | The worker was deleted |
 | `container_not_found` | The pinned DevBox no longer exists |
-| `cloud_worker_inactive` | The cloud worker is stopped or deprovisioned |
 
 A pinned schedule that finds its machine gone is therefore **skipped, never
 rehomed**. That is the right default for a run that depends on machine-local
@@ -142,35 +138,29 @@ you notice the skips.
 
 ### Auto-select (no pinned target)
 
-Leave the target unset and the machine is chosen at launch, per firing. For
-runs that land on the **managed fleet**, the placement rules are:
+Leave the target unset and the machine is chosen at launch, per firing, from
+**your own online workers**:
 
 <Steps>
 
-1. **Eligibility.** A host qualifies if it is online, is a fleet worker, and —
-   for a Windows tier — has hardware virtualization available. Fleet capacity
-   is shared infrastructure, so eligibility is *not* scoped to your tenant.
+1. **Eligibility.** A worker qualifies if it is online and can run the image.
+   A Windows image needs a worker that can host Windows VMs; a job that needs a
+   visual desktop needs a worker whose display slot is free.
 
-2. **Capacity.** The host must have enough free memory and enough free vCPU
-   for the requested size (vCPU is measured against an overcommit ratio, not
-   raw cores), enough disk, and — for Windows — must be under its cap on
-   simultaneous in-flight installs.
+2. **Affinity first.** A worker where you already have a live DevBox ranks
+   ahead of the rest — your per-user volumes are already there, so a different
+   machine would mean a cold start.
 
-3. **Priority buffer.** On a free or trial plan, a launch is refused if placing
-   it would push overall fleet memory utilization past the slice reserved for
-   paying customers.
+3. **Then most free memory.** Among the remaining candidates, the worker with
+   the most free memory wins.
 
-4. **Selection: best fit, not least loaded.** Among the hosts that still fit,
-   the one with the **least free memory** wins — that is, the *fullest* host
-   that can still take the job. Packing tightly keeps a large host free for a
-   large DevBox instead of scattering work thinly across the fleet. Ties break
-   deterministically, so repeated launches spread predictably.
+4. **Stable tie-break.** Two otherwise identical workers are ordered the same
+   way every time, so repeated launches are predictable rather than a coin flip.
 
 </Steps>
 
-One exception ranks above all of it: a DevBox for a **cloud worker** that
-already has containers on a host is placed on that same host, keeping its
-shared workspace local.
+Auto-select only ever picks among machines you registered. It never moves work
+to a machine you didn't connect.
 
 <Aside type="caution" title="Auto-select re-picks on every firing.">
 Consecutive runs may land on different machines, so **do not rely on
@@ -178,15 +168,15 @@ machine-local state** between them — local caches, mounted volumes, or files a
 previous run left behind. Pin a target if a run depends on any of those.
 </Aside>
 
-If **no** host is eligible at launch, the run is refused with a capacity
-reason (fleet full, or capacity reserved for paid plans) rather than being
+If **no** worker is eligible at launch, the firing is skipped with a reason —
+nothing is online, or nothing online can run that image — rather than being
 queued for later.
 
 ## Skipped runs
 
 Before each firing, the dispatcher runs pre-flight checks — target reachable,
-plan allowance, and the **service tokens** the run's repository or ticket
-requires. If a check fails, the execution records a **skip** with a specific
+an AI credential available, and the **service tokens** the run's repository or
+ticket requires. If a check fails, the execution records a **skip** with a specific
 reason (visible in the execution list, the timeline popover, and the
 execution's detail page) **before any AI tokens are spent**. A missing
 GitHub / Azure DevOps / GitLab token is the most common cause for a new
@@ -196,16 +186,14 @@ you add the token. See the
 
 ## Limits
 
-Two limits apply per plan: **how many** schedules you can have, and **how often**
-each one may run — the minimum gap between two runs, its *cadence floor*.
+Two limits apply: **how many** schedules you can have, and **how often** each
+one may run — the minimum gap between two runs, its *cadence floor*. Both are
+listed on the [Limits](/reference/limits) page.
 
-<PlanLimitsTable rows={['maxCronSchedules', 'minScheduleIntervalMinutes']} />
-
-A cron that fires more often than your plan's floor is rejected when you create or
-edit a schedule — both inline in the schedule form and on the server — with a prompt
-to upgrade. The floor is a configuration gate: if you **downgrade**, your existing
-schedules keep running at their current cadence (they're grandfathered); only new or
-edited schedules must meet the lower tier's floor.
+A cron that fires more often than the floor is rejected when you create or edit
+a schedule — both inline in the schedule form and on the server — with a message
+naming the limit. If you need a tighter cadence or more schedules,
+[reach out to us](https://clustercode.io/contact).
 
 ## Use cases
 
@@ -215,8 +203,8 @@ edited schedules must meet the lower tier's floor.
 - **Documentation generation** — rebuild docs from source nightly.
 
 <Aside type="caution">
-  Each run consumes DevBox slots and AI credits. Monitor your usage to stay
-  within plan limits.
+  Each run takes a DevBox slot on your workers and spends tokens on your own AI
+  account. A schedule that fires hourly does both twenty-four times a day.
 </Aside>
 
 ## Next

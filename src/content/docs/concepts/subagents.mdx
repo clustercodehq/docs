@@ -1,6 +1,6 @@
 ---
 title: Engines
-description: The CLI engines that do the coding inside a DevBox — Claude Code (Plan or API credits), Codex, and Copilot — and what each one can do.
+description: The CLI engines that do the coding inside a DevBox — Claude, Codex, and Copilot — what each one runs on, and how each one asks you a question.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -22,38 +22,42 @@ DevBox.
 
 ## The engines
 
-| Engine | Billing | Pauses to ask you? | Notes |
-|---|---|---|---|
-| **Claude Code — Plan** | Your weekly **plan** limit | **Yes, natively** — it can stop mid-task and surface a structured question on its own | Recommended for interactive / exploratory work |
-| **Claude Code — API credits** | Your monthly **API credit** pool | Yes — the coordinator relays its question | Runs a turn straight through |
-| **Codex** | Your OpenAI / Codex auth | Yes — the coordinator relays its question | |
-| **GitHub Copilot** | Your Copilot auth | Yes — the coordinator relays its question | |
+| Engine | Runs on | Pauses to ask you? |
+|---|---|---|
+| **Claude** | Your Claude subscription login, or your Anthropic API key | Yes — the coordinator relays its question |
+| **Codex CLI** | Your OpenAI / Codex login or API key | Yes — the coordinator relays its question |
+| **GitHub Copilot CLI** | Your Copilot login or token | Yes — the coordinator relays its question |
+
+Every engine runs on **your own** account with its provider. ClusterCode never
+substitutes a key of its own, so an engine that isn't signed in can't start —
+the run or schedule fails on agent auth and links you to
+[agent sign-in](/guides/agent-sign-in) for the right worker.
 
 <Aside type="note">
-  **Can every engine pause and ask?** In a Run, yes. The difference is *how*:
-  **Claude Code — Plan** can pause itself mid-task with a structured question,
-  while with the others the coordinator asks on their behalf (for an ambiguous
-  instruction, a host/image choice, or to relay a question the engine raised).
-  In a **Schedule** or an **autonomous Run**, none of them ask — there's no
-  human in the loop.
+  **Can every engine pause and ask?** In a Run, yes: the coordinator asks on the
+  engine's behalf — for an ambiguous instruction, a host or image choice, or to
+  relay a question the engine raised. In a **Schedule** or an **autonomous
+  Run**, none of them ask — there's no human in the loop.
 </Aside>
 
-## The two Claude engines
+## Two credentials, two jobs
 
-They run the same Claude Code CLI; the difference is **how the AI is billed and
-how it pauses**:
+The coordinator and the engine are separate programs and authenticate
+separately:
 
-- **Claude Code — Plan** bills against your **weekly plan limit** and can pause
-  itself mid-task to ask you something. Best when you want a back-and-forth.
-- **Claude Code — API credits** bills against your **monthly API credit pool**
-  and runs each turn to completion. Best for unattended, well-specified work.
+- The **coordinator** ([Nova](/concepts/nova)) runs on the Claude credential in
+  your settings.
+- The **engine** runs on its own login, held on the worker or injected into the
+  DevBox.
+
+A Run that names Codex as its engine therefore needs both: your Claude
+credential for Nova, and a Codex login for the engine. See
+[Bring Your Own Key](/concepts/byo-subscription) for where each one is set.
 
 ## Choosing an engine
 
 - **Auto-detect** (the default) picks the best available CLI on the image.
-- Name an engine explicitly when you care which one runs — e.g. an interactive
-  brainstorm is a good fit for **Claude Code — Plan**, while a tightly-scoped
-  unattended job suits **Claude Code — API credits** or **Codex**.
+- Name an engine explicitly when you care which one runs.
 
 See [Runs](/concepts/runs) for how a paused question looks, and
 [Schedules](/concepts/schedules) for the autonomous contract.

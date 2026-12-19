@@ -25,25 +25,20 @@ workspace files never sync; identity is portable, not data.
   keeps its memory of past work.
 - **Settings** — your per-engine configuration and house-style files.
 
-## How it behaves per worker type
+## What syncs, and what never does
 
-Only your per-tool config ever follows you — the same set on **every** worker
-type. Your code stays in your git repositories and on the machine that made it.
+Only your per-tool config ever follows you. Your code stays in your git
+repositories and on the machine that made it.
 
-| | **Cloud workers** | **Self-hosted (BYOM) workers** |
-|---|---|---|
-| Engine logins & sessions | ✅ Synced | ✅ Synced *(opt-in)* |
-| Settings & config | ✅ Synced | ✅ Synced *(opt-in)* |
-| Default | On | Off |
+| | Synced |
+|---|---|
+| Engine logins & sessions | ✅ |
+| Settings & config | ✅ |
+| Workspace files, repositories, build output | ❌ Never |
 
-**Cloud workers** — ClusterCode hosts the machine and syncs your **config
-only**. Sign in once and your logins, sessions, and settings come back on the
-next DevBox. Your code never leaves the machine it's on.
-
-**Self-hosted (BYOM) workers** — machines you own and run yourself. ClusterCode
-syncs **only** your config and credentials here too. Because it's your hardware,
-syncing even config from a self-hosted worker is **opt-in** — a separate toggle
-that's **off by default**. Your code never leaves the machine it's on.
+Workers are machines you own and run yourself, so syncing even config off them
+is under your control. Two switches govern it, both **on** by default — see
+[Settings and defaults](#settings-and-defaults).
 
 <Aside type="note">
   Persistence is about **new** DevBoxes. A running DevBox keeps working from the
@@ -58,8 +53,9 @@ Find these under **Settings → Session persistence**.
 - **Persist my sessions** — *default **on***. Your agent config and sessions
   are saved when a DevBox stops and restored into the next one. Turn it off to
   start every new DevBox completely fresh.
-- **Include my self-hosted workers** — *default **off***. Also sync config and
-  sessions from DevBoxes running on your own BYOM machines. Has no effect while
+- **Include my self-hosted workers** — *default **on***. Sync config and
+  sessions (not workspace files) from DevBoxes running on your own machines.
+  Turn it off to keep everything on the worker. Has no effect while
   *Persist my sessions* is off.
 - **Delete stored data** — permanently removes everything ClusterCode has stored
   for you. See the recovery window below.
@@ -77,20 +73,19 @@ data in the clear.
   the storage service alone can't read it.
 - **Scoped, short-lived access.** Workers receive only short-lived, tightly
   scoped credentials to write your data, and never hold the account keys.
-- **Your code stays put.** On **every** worker type, your workspace files are
-  never uploaded or stored — only config, and on self-hosted workers only if you
-  opt in. Your code lives in your git repositories and on the machine that made
-  it.
+- **Your code stays put.** Your workspace files are never uploaded or stored —
+  only config, and only while the switches above are on. Your code lives in
+  your git repositories and on the machine that made it.
 - **Delete on demand.** *Delete stored data* wipes your stored config and
   sessions. Deletes have a **14-day recovery window** so an accidental
   deletion (or a bad sync) can be undone before it's gone for good.
 
 ## FAQ
 
-**Does my code leave my machine on a self-hosted worker?**
-No — and not on any worker type. Your code never leaves the machine it's on.
-Only your engine config and sessions ever sync (and on self-hosted workers, only
-when you opt in). Your workspace files are never uploaded or stored.
+**Does my code leave my machine?**
+No. Your code never leaves the machine it's on. Only your engine config and
+sessions ever sync, and you can switch that off. Your workspace files are never
+uploaded or stored.
 
 **How fast do my changes sync?**
 Config syncs within roughly **five minutes** of a change, and again every time a
@@ -99,7 +94,7 @@ DevBox stops.
 **Is my workspace / code stored?**
 No. ClusterCode only stores your engine config and sessions (encrypted). Your
 code lives in your git repositories and on the machine that made it — ClusterCode
-never uploads or stores your workspace files, on any worker type.
+never uploads or stores your workspace files.
 
 **How do I wipe everything ClusterCode has stored for me?**
 Go to **Settings → Session persistence** and choose **Delete stored data**. It
@@ -119,5 +114,4 @@ sessions, so you're never stranded if a particular machine is busy or offline.
 
 - [Settings](/concepts/settings) — where the Session persistence controls live
 - [DevBoxes](/concepts/containers) — the environments your sessions follow you across
-- [Cloud workers](/concepts/cloud-workers) — managed machines with config + session persistence
-- [Workers](/concepts/workers) — self-hosted (BYOM) vs managed compute
+- [Workers](/concepts/workers) — the machines your DevBoxes run on

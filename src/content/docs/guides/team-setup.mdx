@@ -1,18 +1,26 @@
 ---
 title: Team Setup
-description: Set up multi-tenant workspaces for your team.
+description: Share one ClusterCode account with teammates — invite members, give them a role, and choose what they can access.
 ---
 
-import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
+import { Aside } from '@astrojs/starlight/components';
 
-ClusterCode supports multiple tenants, organizations, and team members. This guide covers inviting members and managing access.
+An account starts with **one seat**: you. Sharing it with teammates is something
+we enable per account.
+
+<Aside type="note" title="Teams are enabled for you, not self-serve">
+  [Reach out to us](https://clustercode.io/contact) and tell us how many people
+  need access. We set the account up as a team of that size; the member and
+  invitation screens then appear in the Admin Portal, and the rest of this page
+  applies. Until then those screens are not shown.
+</Aside>
 
 ## Concepts
 
 - **Organization** — your company or team umbrella
-- **Tenant** — a workspace within an organization (e.g. per-project or per-team)
+- **Tenant** — a workspace within an organization
 - **Member** — a user with access to one or more tenants
-- **Seat** — a billable slot for a member
+- **Seat** — a slot for one member. The account's team size is its number of seats
 
 ## Inviting Members
 
@@ -26,24 +34,28 @@ From the Admin Portal:
 
 The invitee receives an email and joins on their next sign-in.
 
+An invitation needs a free seat. When every seat is taken, remove a member or
+[ask us](https://clustercode.io/contact) for a larger team.
+
 ## Roles
 
 | Role | Can do |
 |------|--------|
-| **Admin** | Manage members, tenants, billing, all worker/DevBox operations |
+| **Admin** | Manage members and tenants, plus all worker and DevBox operations |
 | **Member** | Launch DevBoxes, view workers, access assigned tenants |
-
-## Limits by Plan
-
-<PlanLimitsTable rows={['maxSeats', 'maxTenants', 'maxOrganizations']} />
-
-On Pro, 1 seat is included and additional seats are $20/seat/mo.
 
 ## Admin Portal
 
-Team management happens in the Admin Portal at `admin.clustercode.io`:
+Team management happens in the Admin Portal at
+[clustercode.io/admin](https://clustercode.io/admin):
 
 - Manage members and invitations
 - Configure tenants
-- View usage and billing
 - Set notification preferences
+
+## What a team shares
+
+[Connected workers](/reference/limits) are counted for the account as
+a whole, not per member. AI credentials are not shared: each member
+[brings their own key](/concepts/byo-subscription), stored per user and never
+visible to teammates.
