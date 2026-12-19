@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 // check-limits-drift.mjs
 //
-// The Plans & Limits page renders src/data/plan-limits.json, which is GENERATED
-// from the core repo's single source of truth:
+// The Limits page renders src/data/plan-limits.json, which is GENERATED from the
+// core repo's single source of truth:
 //   core/packages/shared/src/limits/plan-limits.ts  (STATIC_PLAN_LIMITS)
 // via `node scripts/export-plan-limits.mjs --docs` (run from the core repo).
 //
 // This script turns that cross-repo contract into a checkable one: it re-derives
-// the JSON from core and fails (exit 1) listing every drifted value. Before the
-// data file existed the docs table was hand-written and HAD drifted (it claimed
-// "Unlimited" cloud DevBoxes where the product caps them at 100).
+// the published row from core and fails (exit 1) listing every drifted value.
+// Before the data file existed the docs table was hand-written and HAD drifted.
+//
+// The contract is FREE-ONLY. Every account gets the `free` row, and it is the
+// only row the docs publish: the committed JSON must contain `plans.free` and
+// no other tier. A file that still carries another tier fails here, so a tier
+// that is not published cannot ride along in this repo unnoticed.
 //
 // Core is a sibling checkout (<workspace>/core + <workspace>/docs). When core
 // isn't present — e.g. a docs-only CI job or a contributor who cloned just this
@@ -53,41 +57,46 @@ if (!existsSync(canonicalPath)) {
 const { STATIC_PLAN_LIMITS } = await import(pathToFileURL(canonicalPath).href);
 const committed = JSON.parse(readFileSync(dataPath, 'utf8'));
 
+const PUBLISHED_PLAN = 'free';
 const drift = [];
-const plans = Object.keys(STATIC_PLAN_LIMITS);
 
-for (const plan of plans) {
-  const canonical = STATIC_PLAN_LIMITS[plan];
-  const mirrored = committed.plans?.[plan];
-  if (!mirrored) {
-    drift.push(`plans.${plan}: missing from the committed JSON entirely`);
-    continue;
-  }
+const canonical = STATIC_PLAN_LIMITS[PUBLISHED_PLAN];
+if (!canonical) {
+  console.error(`FAIL: core no longer defines a "${PUBLISHED_PLAN}" row in STATIC_PLAN_LIMITS.`);
+  process.exit(1);
+}
+
+const mirrored = committed.plans?.[PUBLISHED_PLAN];
+if (!mirrored) {
+  drift.push(`plans.${PUBLISHED_PLAN}: missing from the committed JSON entirely`);
+} else {
   for (const [dim, expected] of Object.entries(canonical)) {
     const actual = mirrored[dim];
     if (actual !== expected) {
-      drift.push(`plans.${plan}.${dim}: docs has ${JSON.stringify(actual)}, core says ${JSON.stringify(expected)}`);
+      drift.push(`plans.${PUBLISHED_PLAN}.${dim}: docs has ${JSON.stringify(actual)}, core says ${JSON.stringify(expected)}`);
     }
   }
   // A dimension REMOVED from core but still mirrored here would silently keep
   // rendering a limit that no longer exists.
   for (const dim of Object.keys(mirrored)) {
     if (!(dim in canonical)) {
-      drift.push(`plans.${plan}.${dim}: present in docs but no longer defined in core`);
+      drift.push(`plans.${PUBLISHED_PLAN}.${dim}: present in docs but no longer defined in core`);
     }
   }
 }
 
 for (const plan of Object.keys(committed.plans ?? {})) {
-  if (!plans.includes(plan)) drift.push(`plans.${plan}: plan tier no longer exists in core`);
+  if (plan !== PUBLISHED_PLAN) {
+    drift.push(`plans.${plan}: only "${PUBLISHED_PLAN}" is published — this tier must not be in the docs repo`);
+  }
 }
 
 if (drift.length > 0) {
-  console.error('FAIL: docs plan limits have drifted from core.\n');
+  console.error('FAIL: docs limits have drifted from core.\n');
   for (const d of drift) console.error(`  - ${d}`);
   console.error('\nRegenerate from the core repo:');
   console.error('  node scripts/export-plan-limits.mjs --docs');
   process.exit(1);
 }
 
-console.log(`OK: plan limits match core (${plans.length} tiers, ${Object.keys(STATIC_PLAN_LIMITS.starter).length} dimensions each).`);
+console.log(`OK: limits match core (${Object.keys(canonical).length} dimensions on the published "${PUBLISHED_PLAN}" row).`);

@@ -120,7 +120,7 @@ agent.
 When you write a DevBox lifecycle or state table, carry an explicit
 **"Is an agent running?"** column, and keep **Stopped** (halted, disk retained,
 restartable) distinct from **Removed** (deleted, unrecoverable) — they have
-different billing and different recovery paths. See `concepts/containers.mdx` for
+different recovery paths. See `concepts/containers.mdx` for
 the canonical example.
 
 ## Checks
@@ -129,7 +129,7 @@ the canonical example.
 pnpm check              # all drift checks
 pnpm check:nav          # nav ↔ pages ↔ generated icons (also runs on every build)
 pnpm check:tokens       # brand tokens vs core/portal
-pnpm check:limits       # plan limits vs core
+pnpm check:limits       # published limits vs core
 pnpm generate:nav-icons # rewrite nav-icons.generated.css after changing NAV_ICONS
 ```
 
@@ -140,6 +140,8 @@ this one — on CI it can't find core and skips. `src/data/plan-limits.json` is
 generated from core's `STATIC_PLAN_LIMITS`; regenerate it with
 `node scripts/export-plan-limits.mjs --docs` from the core repo rather than
 editing it by hand, and run `pnpm check:limits` locally after changing limits.
+It holds only the `free` row — the limits every account gets, and the only ones
+published — and the check fails if another tier is in the file.
 
 ## Docs JSON API
 
@@ -175,6 +177,6 @@ docs-site/
     pages/           # non-doc pages (404, /api/docs.json)
     styles/          # custom CSS
   public/            # static assets (favicons, images)
-  scripts/           # drift checks (nav, brand tokens, plan limits)
+  scripts/           # drift checks (nav, brand tokens, limits)
   astro.config.mjs   # site config, social links (sidebar comes from nav.mjs)
 ```

@@ -52,7 +52,7 @@ off-site links use `link:` on their items instead of `slug:`.
 pnpm check              # everything
 pnpm check:nav          # nav ↔ pages ↔ generated icons (also runs on every build)
 pnpm check:tokens       # brand tokens vs core/portal
-pnpm check:limits       # plan limits vs core
+pnpm check:limits       # published limits vs core
 pnpm generate:nav-icons # rewrite nav-icons.generated.css from NAV_ICONS
 ```
 
@@ -69,7 +69,14 @@ that verifies nothing.
 `src/data/plan-limits.json` is generated from core's `STATIC_PLAN_LIMITS` —
 never hand-edit it. Regenerate from the core repo with
 `node scripts/export-plan-limits.mjs --docs`, then run `pnpm check:limits`
-locally.
+locally. The file holds **only the `free` row**: every account gets those
+limits, they are the only ones the docs publish, and `check:limits` fails if
+another tier is in the file. From a worktree the sibling-checkout lookup misses,
+so point it at core: `CORE_REPO=<path to core> pnpm check:limits`.
+
+The limits table (`PlanLimitsTable.astro`) is rendered on **one** page,
+`reference/limits`. Other pages link there instead of embedding a
+slice of it or restating a number.
 
 ## Conventions
 
