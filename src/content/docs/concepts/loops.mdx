@@ -3,7 +3,6 @@ title: Loops
 description: Run-until-verified standing goals — a maker agent iterates, deterministic gates check every attempt, and a separate model grades the result. Glass-box verdicts, hard budgets, and a PR at the end.
 ---
 
-import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
 
 import { Aside } from '@astrojs/starlight/components';
 import BetaAside from '../../../components/BetaAside.astro';
@@ -271,13 +270,11 @@ On a phone, the header's other actions fold into the same **…** menu.
 <BetaAside feature="loops">Loops is in beta — the mechanics below are
 stable, but expect the surface to keep evolving.</BetaAside>
 
-Loops are available on **every plan**, with a per-tier cap on how many can be
-active at once:
-
-<PlanLimitsTable rows={['maxActiveLoops']} />
+There is a cap on how many loops can be active at once — see
+[Limits](/reference/limits).
 
 Viewing, pausing, resuming, cancelling, and **steering** an existing loop is
-never gated — control and transparency are free on every tier.
+never gated, even at the cap.
 
 ## Next steps
 

@@ -102,8 +102,8 @@ live.
 
 ### The live budget watchdog
 
-While the maker runs, the controller meters its **actual billed spend live** —
-AI plus compute, attributed to the iteration. The moment live spend crosses
+While the maker runs, the controller meters its **actual AI spend live**,
+attributed to the iteration. The moment live spend crosses
 `maxCostUsdPerIteration`, the maker is halted mid-run, the iteration is
 closed, and the loop stops with `budget_exhausted`. A runaway maker cannot
 burn past the cap and settle up later.
@@ -328,8 +328,8 @@ told to try next.
   demand. See the
   [Jira + Confluence + Bitbucket case study](https://clustercode.io/blog/foreign-stack-case-study)
   for a full delivery with none of GitHub's tooling installed.
-- **Engine credentials** for the maker and verifier CLIs — your API key or
-  [bring-your-own-subscription](/concepts/byo-subscription), same as any Run.
+- **Engine credentials** for the maker and verifier CLIs — your
+  [own API key or subscription login](/concepts/byo-subscription), same as any Run.
 
 ## Next steps
 

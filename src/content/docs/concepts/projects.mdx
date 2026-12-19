@@ -3,7 +3,6 @@ title: Projects
 description: A Project groups the DevBoxes, runs, and schedules behind one effort into a single dashboard — with a scoped inbox, project-level env vars, and a project lens you carry through the app.
 ---
 
-import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ThemedImage from '../../../components/ThemedImage.astro';
@@ -122,18 +121,15 @@ the project.
   effort still one tap away.
 </Aside>
 
-## Plans & limits
+## Limits
 
-How many projects you can keep **active** at once depends on your plan:
-
-<PlanLimitsTable rows={['maxProjects']} />
+There is a cap on how many projects you can keep **active** at once — see
+[Limits](/reference/limits).
 
 The cap counts **active** projects only. Archiving a project takes it out of the
 count without deleting its history, so you can park finished efforts and free a
 slot. Re-activating an archived project consumes a slot again, so unarchiving is
 gated by the same limit as creating a new one.
-
-See [Plans & Limits](/reference/plans-and-limits) for the full per-tier table.
 
 ## Next
 

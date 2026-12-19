@@ -97,11 +97,12 @@ token** and **Anthropic API key** additionally carry a **Use for DevBox
 authentication** toggle, which injects the key into the DevBoxes you launch;
 the **OpenAI** and **Copilot** tokens are plain injected tokens.
 
-Running the platform's own agents on your Claude credential — [Nova](/concepts/nova),
+The platform's own agents — [Nova](/concepts/nova),
 [Nucleus](/concepts/nucleus) and the [prompt improver](/concepts/prompt-improver) —
-is a **separate** switch, and it is not on the credential row: it lives under
-**Settings → App AI Assistants**, where one control covers all three (and lets
-you pick the Claude model they run on).
+run on whichever Claude credential you store here, whether or not it is also
+injected into DevBoxes. The Claude model they use is picked under
+**Settings → App AI Assistants**. See
+[Bring Your Own Key](/concepts/byo-subscription).
 Alternatively, sign in interactively inside a DevBox — those logins persist
 across DevBox recreation via shared config volumes,
 [encrypted end-to-end with a per-user key](/concepts/session-persistence).
@@ -109,7 +110,7 @@ across DevBox recreation via shared config volumes,
 | Variable | Agent | Description |
 |----------|-------|-------------|
 | `ANTHROPIC_API_KEY` | Claude Code | API key from console.anthropic.com (pay-as-you-go). Injected only when **Use for DevBox authentication** is enabled on the credential |
-| `CLAUDE_CODE_OAUTH_TOKEN` | Claude Code | Long-lived OAuth token from `claude setup-token` — uses your Claude Pro/Max subscription. Injected only when **Use for DevBox authentication** is enabled on the credential |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude Code | Long-lived OAuth token from `claude setup-token` — uses your Claude subscription. Injected only when **Use for DevBox authentication** is enabled on the credential |
 | `OPENAI_API_KEY` | Codex | API key from platform.openai.com. Or run `codex login --device-auth` inside a DevBox to use a ChatGPT subscription |
 | `COPILOT_GITHUB_TOKEN` | GitHub Copilot | Optional fine-grained PAT with `Copilot Requests` (Account permission). Set it if your GitHub PAT is a classic token (`ghp_`) or lacks Copilot access; falls back to `GH_TOKEN` |
 

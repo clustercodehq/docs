@@ -1,19 +1,19 @@
 ---
 title: Privileged Mode (Nested Containers)
-description: Run a container engine inside a DevBox on your own BYOM worker by launching in privileged mode.
+description: Run a container engine inside a DevBox by launching it in privileged mode on a worker you own.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
 DevBoxes normally launch **hardened** — Linux capabilities dropped, no `/dev/fuse`, and network isolated according to their [security profile](/concepts/security-profiles). That hardening is exactly what blocks running a container engine *inside* a DevBox: `podman` or `docker` fails there because there's no `/dev/fuse`, no `CAP_SYS_ADMIN`, and no sub-UID delegation.
 
-**Privileged mode** is an opt-in escape hatch for that one case. When enabled, the DevBox launches with `--privileged`, giving it full root-equivalent access to the worker machine's container engine — which is what makes **nested containers** ("container-in-container") work. It is available **only on [BYOM workers](/concepts/workers)** (your own machines), never on [Cloud workers](/concepts/cloud-workers).
+**Privileged mode** is an opt-in escape hatch for that one case. When enabled, the DevBox launches with `--privileged`, giving it full root-equivalent access to the worker machine's container engine — which is what makes **nested containers** ("container-in-container") work. It always runs on one of your own [workers](/concepts/workers), and only for the people listed under [Who can use it](#who-can-use-it).
 
 <Aside type="caution" title="This removes all sandbox hardening">
   A privileged DevBox has **root-equivalent access to the host worker's container
   engine**. All sandbox isolation is gone. Only use it on a **machine you own and
   trust**, and only for a workload that genuinely needs to run containers inside the
-  DevBox. It is deliberately **not** available on shared Cloud infrastructure.
+  DevBox.
 </Aside>
 
 ## When to use it
@@ -30,14 +30,14 @@ If your workload doesn't run containers itself, you don't need this — stay on 
 
 Privileged launches are gated. The toggle only appears — and the launch is only accepted — for:
 
-- The **owner of the machine** — whoever registered that BYOM worker, or
+- The **owner of the machine** — whoever registered that worker, or
 - A **tenant admin or owner**
 
-Everyone else (members on a machine they don't own) won't see the toggle, and a privileged launch request from them is rejected. Cloud-worker launches reject privileged mode unconditionally, for anyone.
+Everyone else (members on a machine they don't own) won't see the toggle, and a privileged launch request from them is rejected.
 
 ## Constraints
 
-- **BYOM workers only.** The toggle is hidden until you select a BYOM worker as the launch target, and Cloud-worker launches reject it.
+- **A worker must be selected.** The toggle is hidden until you pick a worker as the launch target.
 - **Forces the Open profile.** Privileged mode is incompatible with sandbox hardening, so turning it on auto-selects the **Open** [security profile](/concepts/security-profiles#the-four-profiles) and disables the profile picker while the toggle is on. Turn the toggle off to change the profile again.
 - **Eligible users only.** See [Who can use it](#who-can-use-it) above.
 
@@ -89,7 +89,6 @@ A DevBox launched in privileged mode shows a **Privileged** badge on its detail 
 
 | What | Rule |
 |---|---|
-| Worker type | **BYOM only** — never Cloud workers |
 | Who | Machine owner (registered the worker) **or** tenant admin/owner |
 | Security profile | Forced to **Open**; picker disabled while enabled |
 | Effect | Launches the DevBox with `--privileged` (podman/Docker parity) |
@@ -98,6 +97,5 @@ A DevBox launched in privileged mode shows a **Privileged** badge on its detail 
 ## Related
 
 - [Security Profiles](/concepts/security-profiles) — the hardening privileged mode turns off
-- [Workers](/concepts/workers) — self-hosted (BYOM) vs Cloud workers
+- [Workers](/concepts/workers) — the machines a privileged DevBox gets access to
 - [DevBoxes](/concepts/containers)
-- [Cloud workers](/concepts/cloud-workers) — where privileged mode is never available

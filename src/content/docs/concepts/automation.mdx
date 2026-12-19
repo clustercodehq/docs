@@ -8,8 +8,8 @@ import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 **Automation** is ClusterCode handing a task to an AI agent that spins up a
 DevBox, does the work, and tears down — either on a recurring **Schedule**
 or as an on-demand **Run**. Every execution happens on **infrastructure you
-own and control**: your own [workers](/concepts/workers) and
-[cloud workers](/guides/cloud-worker), never a black-box cloud.
+own and control**: your own [workers](/concepts/workers), never a black-box
+cloud.
 
 ## Two modes
 
@@ -45,9 +45,8 @@ A few recipes to make it concrete:
 ## It runs on infrastructure you own
 
 Automation doesn't ship your code to someone else's servers. Each Schedule or
-Run executes on a [worker](/concepts/workers) you registered or a
-[cloud worker](/guides/cloud-worker) you provisioned — machines you control, behind
-your own network. You pick the host (or let ClusterCode choose from the ones you
+Run executes on a [worker](/concepts/workers) you registered — a machine you
+control, behind your own network. You pick the host (or let ClusterCode choose from the ones you
 have), and the AI work bills against your own engine credentials.
 
 <Aside type="tip">

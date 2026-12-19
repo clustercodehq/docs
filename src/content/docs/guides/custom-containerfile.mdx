@@ -8,7 +8,8 @@ import { Aside } from '@astrojs/starlight/components';
 The default ClusterCode DevBox image covers general development. For specialized needs, build your own.
 
 <Aside type="note">
-  Custom images (BYOI) require a Pro or Enterprise plan.
+  Custom images (BYOI) are enabled per account. [Reach out to us](https://clustercode.io/contact) to
+  have them switched on for yours.
 </Aside>
 
 <Aside type="tip">
@@ -77,8 +78,8 @@ image shows up in the runtime picker.
 ## Extra instructions in the browser
 
 You don't have to hand-write a whole Containerfile to make a small change. On
-the **[Build Image](/images/build)** page, an **Advanced** section (Linux
-images, Pro plan and above) has an **Extra Instructions** field: a Monaco
+the **[Build Image](https://console.clustercode.io/images/build)** page, an **Advanced** section (Linux
+images, on accounts with custom images enabled) has an **Extra Instructions** field: a Monaco
 editor with Dockerfile syntax highlighting. What you type there is appended to
 the generated Containerfile as its own `# === Extra instructions ===` block,
 placed **after** ClusterCode's own finalize/cleanup step — the build then

@@ -99,9 +99,8 @@ Profiles range from wide-open to fully locked down, but even the **Open** profil
 
 **Privileged mode** is a separate, opt-in per-launch toggle for exactly that case. It launches the DevBox with `--privileged`, granting root-equivalent access to the worker machine's container engine so `podman`/`docker` works inside the DevBox. It is **orthogonal** to profiles — not a fifth profile — and comes with hard limits:
 
-- **[BYOM workers](/concepts/workers) only** — never [Cloud workers](/concepts/cloud-workers), which reject it unconditionally.
 - **Forces the Open profile** — hardening under `--privileged` is meaningless, so enabling the toggle auto-selects **Open** and locks the profile picker.
-- **Gated** — only the machine's owner (whoever registered that BYOM worker) or a tenant admin/owner can use it.
+- **Gated** — only the machine's owner (whoever registered that worker) or a tenant admin/owner can use it.
 
 <Aside type="caution" title="Privileged mode removes all hardening">
   A privileged DevBox has root-equivalent access to the host worker's container

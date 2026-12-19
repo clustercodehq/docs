@@ -4,7 +4,6 @@ description: Understand ClusterCode DevBox lifecycle — from launch to teardown
 ---
 
 import { Aside } from '@astrojs/starlight/components';
-import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
 
 import ThemedImage from '../../../components/ThemedImage.astro';
 import containersDark from '../../../assets/screenshots/containers-list-dark-20260827.png';
@@ -58,9 +57,10 @@ ClusterCode uses Podman container images to define what's inside each DevBox. Th
 
 You can build custom images for specialized environments. See [Custom Containerfile](/guides/custom-containerfile). You can also snapshot a running DevBox into a reusable image — see [Build an Image from a DevBox](/guides/build-image-from-container).
 
-## DevBox Limits by Plan
+## DevBox limits
 
-<PlanLimitsTable rows={['maxContainers', 'retentionDays']} />
+There is a cap on how many DevBoxes can exist at once across your workers, and
+on how long DevBox history is kept — see [Limits](/reference/limits).
 
 ## Interacting with DevBoxes
 

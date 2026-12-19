@@ -17,7 +17,7 @@ today — Claude Code, Codex, and GitHub Copilot — with more coming.
 
 <Aside type="note">
   We don't repeat the engine details here. See [Engines](/concepts/subagents) for
-  how each engine is billed and how it pauses, and
+  what each engine runs on and how it pauses, and
   [Supported Agents](/reference/supported-agents) for the full capability matrix.
 </Aside>
 
@@ -61,7 +61,7 @@ Each agent authenticates with its own credentials:
 
 | Agent | Required credential |
 |---|---|
-| Claude Code | Anthropic API key, Claude OAuth token, or platform credits |
+| Claude Code | Anthropic API key or Claude OAuth token |
 | GitHub Copilot | `COPILOT_GITHUB_TOKEN` + `GH_TOKEN` |
 | Codex | `OPENAI_API_KEY` |
 
@@ -70,7 +70,7 @@ Credentials are configured in the orchestrator. See
 
 ## Bring your own image (BYOI)
 
-On Pro and Enterprise plans, you can build your own DevBox images to:
+With [custom images enabled](/reference/limits#enabled-per-account) for your account, you can build your own DevBox images to:
 
 - Add project-specific dependencies
 - Pre-install language runtimes
@@ -92,5 +92,5 @@ For the full per-agent capability matrix, see
 - [Engines](/concepts/subagents) — the engine table (not duplicated here)
 - [Visual testing](/guides/visual-testing)
 - [Windows Containers](/concepts/windows-containers)
-- [Cloud workers](/concepts/cloud-workers) — where a DevBox can run
+- [Workers](/concepts/workers) — where a DevBox runs
 - [Build an Image from a Container](/guides/build-image-from-container)

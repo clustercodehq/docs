@@ -75,7 +75,7 @@ work, so each result is an honest, independent attempt at your brief.
         losers' DevBoxes torn down · the race never merges
 ```
 
-More contenders than your plan's run slots? The extras wait as **queued** and
+More contenders than you have run slots? The extras wait as **queued** and
 enter the race automatically as slots free — see the next section.
 
 Want the gears? [How a Prototype race works](/concepts/prototype-race-lifecycle)
@@ -84,20 +84,20 @@ fix & resume, and promotion.
 
 ## Queued admission — concurrency is respected, not exceeded
 
-Contenders don't all start at once if your plan won't allow it. Each prototype
-respects your plan's **concurrent-run limit** the same way every other run does:
+Contenders don't all start at once if you don't have the run slots. Each
+prototype respects your **concurrent-run limit** the same way every other run does:
 children that can't get a run slot wait as **queued** and are admitted
 **automatically, oldest-first**, as slots free up.
 
 <Aside type="note">
-  On the **Free** plan (one concurrent run) the contenders naturally run **one
-  at a time** — the queued card shows the plan's concurrency and its position,
-  and the next contender starts the moment the previous one finishes. Nothing is
-  lost; the race just runs in sequence.
+  When other runs of yours already hold the slots, the contenders run **one at
+  a time** — the queued card shows your concurrency and its position, and the
+  next contender starts the moment a slot frees. Nothing is lost; the race just
+  runs in sequence.
 </Aside>
 
 Each card tells you where it stands: a **running** card shows a live latest-activity
-line, a **queued** card explains it's waiting for a run slot (with the plan's
+line, a **queued** card explains it's waiting for a run slot (with your
 concurrency and its queue position), and a **done** card shows the finished
 result.
 
@@ -164,7 +164,7 @@ decides the winner.
 
 A prototype counts as **active** only while contenders are still working (or
 queued). The moment the race finishes — every contender done, failed, or
-cancelled — it stops counting against the per-plan cap below, even though its
+cancelled — it stops counting against the cap below, even though its
 preview DevBoxes stay alive for inspection. Container load is governed by your
 container limits; the prototype cap bounds concurrent *races*, not finished
 results.
@@ -174,18 +174,18 @@ results.
 <BetaAside feature="prototypes">Prototyping is in beta — the mechanics below are
 stable, but expect the surface to keep evolving.</BetaAside>
 
-Prototyping is available on **every plan**. Two per-tier caps apply:
+Two caps apply:
 
 - **Active prototypes** — how many races can be *in flight* (contenders still
-  working or queued) at once — see [Plans &amp; Limits](/reference/plans-and-limits).
+  working or queued) at once — see [Limits](/reference/limits).
   A finished prototype frees its slot immediately — you never have to archive
   or delete a result just to start the next race.
 - **Contenders per prototype** — how many engine+model pairs a single prototype
-  may race — see [Plans &amp; Limits](/reference/plans-and-limits).
+  may race — see [Limits](/reference/limits).
 
-Concurrency itself is still governed by your plan's [concurrent-run
-limit](/reference/plans-and-limits) — the queueing above is how the Free and
-Starter tiers experience a race with more contenders than run slots.
+Concurrency itself is still governed by your [concurrent-run
+limit](/reference/limits) — the queueing above is what happens to a
+race with more contenders than run slots.
 
 ## Next steps
 
@@ -194,4 +194,4 @@ Starter tiers experience a race with more contenders than run slots.
 - [Runs](/concepts/runs) — what each contender looks like under the hood
 - [Engines](/concepts/subagents) — the Claude / Codex / Copilot runtimes you race
 - [Loops](/concepts/loops) — the sibling feature: one goal, iterated until verified
-- [Plans & Limits](/reference/plans-and-limits) — the per-tier caps in full
+- [Limits](/reference/limits) — the caps in full

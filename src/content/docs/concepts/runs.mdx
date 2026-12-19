@@ -26,9 +26,8 @@ answer its questions** as it goes.
 <Aside type="note">
   Runs — including [multi-agent orchestration](/guides/multi-agent-runs) — are
   driven by **[Nova](/concepts/nova)**, ClusterCode's automation agent. Nova's
-  coordination consumes **AI credits**, or your **connected AI subscription or
-  key** when you've wired one up in your settings (the platform-credit vs
-  bring-your-own cascade). See [AI Credits](/guides/ai-credits).
+  coordination runs on the **Claude credential in your settings**; without one
+  a Run cannot start. See [Bring Your Own Key](/concepts/byo-subscription).
 </Aside>
 
 ## Starting a Run
@@ -47,8 +46,8 @@ From the orchestrator's **Runs** page, **+ New run** opens the composer:
    resolves its repo/branch, clones it, and readies the issue context inside the
    DevBox.
 
-3. **Target** *(optional)* — pin a [worker](/concepts/workers) or
-   [cloud worker](/guides/cloud-worker), **or leave it blank** — the agent will ask
+3. **Target** *(optional)* — pin a [worker](/concepts/workers), **or leave it
+   blank** — the agent will ask
    you to pick a host (and image) the moment it needs to launch.
 
 4. **Engine** — which [engine](/concepts/subagents) runs the task, or
@@ -74,8 +73,7 @@ A Run can fire in one of two modes:
   an ambiguity it decides for itself or fails fast with a result.
 
 Because an autonomous Run can't ask you anything, it **must be given a target up
-front** — a [worker](/concepts/workers) *and* an image, or a
-[cloud worker](/guides/cloud-worker) (which auto-picks an image). A "just
+front** — a [worker](/concepts/workers) *and* an image. A "just
 instructions" autonomous Run with no host is rejected at creation, since it
 could only fail when it reached the point of needing to ask.
 
@@ -95,7 +93,7 @@ final summary.
   dark={timelineDark}
   light={timelineLight}
   title="Runs"
-  alt="A completed Run's timeline: assistant messages interleaved with tool steps — launching a DevBox, running the test suite, then opening a PR — with a Run details panel showing the engine (Claude Code — Plan), duration, and summary."
+  alt="A completed Run's timeline: assistant messages interleaved with tool steps — launching a DevBox, running the test suite, then opening a PR — with a Run details panel showing the engine, duration, and summary."
 />
 
 The timeline interleaves the agent's **messages** with its **tool steps** —
@@ -174,9 +172,8 @@ A Run is a conversation. Below the timeline is a **chat composer**:
 
 ## Picking an engine
 
-Name an engine when you care which one runs. An interactive brainstorm is a good
-fit for **Claude Code — Plan** (it can pause itself mid-task); a tightly-scoped
-job suits **Claude Code — API credits** or **Codex**. See
+Name an engine when you care which one runs — **Claude**, **Codex CLI** or
+**GitHub Copilot CLI**. Each runs on your own login with its provider. See
 [Engines](/concepts/subagents) for the full comparison and how each one pauses.
 
 ## When to use a Run vs a Schedule

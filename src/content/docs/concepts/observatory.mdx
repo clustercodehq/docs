@@ -18,7 +18,7 @@ You'll find it in the orchestrator's **Overview** nav. It follows your app theme
   dark={observatoryDark}
   light={observatoryLight}
   title="Observatory"
-  alt="The Observatory galaxy view: the tenant sits at the center, with workers rendered as glowing suns (orange for bring-your-own-machine, blue for cloud workers) and DevBoxes orbiting them as planets. Runs orbit as moons, schedules trace dashed orbits, and a comet marks an unassigned run. A legend and a Workers/Projects lens toggle frame the map."
+  alt="The Observatory galaxy view: the tenant sits at the center, with workers rendered as glowing suns and DevBoxes orbiting them as planets. Runs orbit as moons, schedules trace dashed orbits, and a comet marks an unassigned run. A legend and a Workers/Projects lens toggle frame the map."
 />
 
 <Aside type="tip">
@@ -33,7 +33,7 @@ Every resource in your fleet maps to a celestial body. Once you learn the legend
 | Body | What it is |
 |------|-----------|
 | **Center** | **You** — your tenant, the root of everything you can access. |
-| **Sun** | A [Worker](/concepts/workers). **Orange** = a BYOM worker (your own machine); **blue** = a Cloud worker (managed). |
+| **Sun** | A [Worker](/concepts/workers) — one of your machines. |
 | **Planet** | A [DevBox](/concepts/containers), orbiting its worker. Its **fill colour** is its status; its **ring** marks its [project](/concepts/projects). |
 | **Moon** | A [Run](/concepts/runs), orbiting its DevBox. **Amber** = triggered by a schedule. |
 | **Clock / dashed orbit** | A [Schedule](/concepts/schedules), circling its worker. |
@@ -57,7 +57,7 @@ A segmented toggle at the top right switches how the galaxy is grouped:
 ## How to Read It
 
 - **Liveness tells you what matters.** Offline workers and stopped DevBoxes don't orbit — only active resources move. A still body is idle; a moving one is doing work.
-- **Colour is status.** A worker's colour tells you whether it's your machine or a managed cloud one; a planet's fill tells you a DevBox's state at a glance.
+- **Colour is status.** A planet's fill tells you a DevBox's state at a glance.
 - **The holding belt is your backlog.** Comets orbiting the center are runs and schedules waiting for a worker or DevBox. If work isn't getting picked up, look here first.
 - **Lenses answer different questions.** Reach for the **Workers** lens to reason about capacity and placement, and the **Projects** lens to see how a single project's work is spread across your fleet.
 

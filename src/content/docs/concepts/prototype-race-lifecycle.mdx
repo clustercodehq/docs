@@ -13,7 +13,7 @@ outcome was, and exactly what promotion does.
 
 **TL;DR** — creating a prototype fans your brief out into one autonomous
 [Run](/concepts/runs) per contender. Contenders are admitted oldest-first as
-your plan's run slots allow, each in its own fresh DevBox on its own branch,
+your run slots allow, each in its own fresh DevBox on its own branch,
 committing locally and never pushing. When the last contender lands, the
 parent derives an honest terminal status from what actually happened. You
 compare the finished attempts, preview any of them live, fix-and-resume a
@@ -22,7 +22,7 @@ pushes its branch and opens the PR.
 
 ```text
 create (name · brief · target · contenders)
- └─▶ cap & billing preflight ──✗──▶ refused up front (nothing half-created)
+ └─▶ cap preflight ──✗──▶ refused up front (nothing half-created)
       └─▶ one child Run per contender, oldest-first admission
            ├─ run slot free   ─▶ DISPATCH: fresh DevBox · own branch · same brief
            └─ slots exhausted ─▶ QUEUED: waits, auto-admits when a slot frees
@@ -42,7 +42,7 @@ last contender lands ─▶ parent status derived from the children:
 
 The create panel collects the brief, the target (a worker with a fresh image,
 or a pinned existing DevBox), the repository (optional), and the contender
-list — engine+model pairs, up to your plan's **contenders-per-prototype** cap.
+list — engine+model pairs, up to your **contenders-per-prototype** cap.
 Two gates run before the prototype row is written:
 
 | Check | If it trips |
@@ -55,18 +55,18 @@ you can never observe a prototype with half its contenders missing.
 
 ## 2. Admission — the race respects your concurrency, one lane at a time
 
-Each contender needs a real run slot under your plan's **concurrent-runs**
+Each contender needs a real run slot under your **concurrent-runs**
 limit, exactly like any other Run. The admission loop claims slots
 **oldest-first**: contenders that fit start immediately; the rest sit
-**queued**, and their cards say so — including the plan concurrency they're
+**queued**, and their cards say so — including the concurrency they're
 waiting on. Admission is event-driven: the moment a sibling (or any other run
 of yours) finishes, the next queued contender starts, typically within
 seconds and never by manual refresh.
 
 <Aside type="note">
-  On Free (one concurrent run) a race literally runs one lane at a time. On
-  any plan, a prototype can never starve your other work of every slot — the
-  cap is shared, and the queue is visible.
+  With a single free slot, a race literally runs one lane at a time. A
+  prototype can never starve your other work of every slot — the cap is shared,
+  and the queue is visible.
 </Aside>
 
 ## 3. Dispatch — what isolation each contender really gets

@@ -161,25 +161,18 @@ the rewrite was generated, Accept refuses — the panel tells you the draft
 changed and offers only Discard, so a rewrite of the *old* text can never
 silently replace what you just typed. Improve again to include the edits.
 
-## What it costs
+## What it runs on
 
-The improver runs on a fast Claude model and its usage comes out of your
-plan's **monthly AI allowance**, the same pot as [Nucleus](/concepts/nucleus)
-and [Nova](/concepts/nova) — see [AI Credits](/guides/ai-credits).
+The improver runs on a fast Claude model, on **your own** Claude credential —
+the same one [Nucleus](/concepts/nucleus) and [Nova](/concepts/nova) use. See
+[Bring Your Own Key](/concepts/byo-subscription).
 
-- **[Bring your own Claude subscription or key](/concepts/byo-subscription)** and
-  improves run on your credential instead — they don't draw down the allowance at
-  all. Store the credential under
-  [Environment Variables → Agent Secrets](/concepts/settings#environment-variables),
-  then switch it on under
-  [Settings → App AI Assistants](/concepts/settings#app-ai-assistants) — one
-  switch, covering the improver, [Nova](/concepts/nova) and
+- Store the credential under
+  [Environment Variables → Agent Secrets](/concepts/settings#environment-variables).
+  One credential covers the improver, [Nova](/concepts/nova) and
   [Nucleus](/concepts/nucleus) together.
-- **On the Free plan** the improver is bring-your-own only. Without a connected
-  credential the panel says so and no request is made.
-- **When the allowance is exhausted** the sparkle turns amber and, instead of a
-  proposal, you get a notice naming the reason and when it resets — plus a
-  toast, in case you were looking elsewhere on the form. Your draft is untouched.
+- Without a connected credential the panel says so and no request is made.
+  Your draft is untouched.
 
 <Aside type="note">
   Two size limits worth knowing: a draft is improved up to **20,000 characters**,

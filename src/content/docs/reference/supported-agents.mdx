@@ -5,11 +5,11 @@ description: AI agent runtimes available in ClusterCode.
 
 ## Agent Matrix
 
-| Agent | Provider | Tier | Auth Required |
-|-------|----------|------|---------------|
-| **Claude Code** | Anthropic | Starter+ | Anthropic API key |
-| **GitHub Copilot** | GitHub/Microsoft | Starter+ | `COPILOT_GITHUB_TOKEN` + `GH_TOKEN` |
-| **Codex** | OpenAI | Starter+ | `OPENAI_API_KEY` |
+| Agent | Provider | Auth Required |
+|-------|----------|---------------|
+| **Claude Code** | Anthropic | Anthropic API key or Claude OAuth token |
+| **GitHub Copilot** | GitHub/Microsoft | `COPILOT_GITHUB_TOKEN` + `GH_TOKEN` |
+| **Codex** | OpenAI | `OPENAI_API_KEY` |
 
 ## Capabilities
 
@@ -46,4 +46,4 @@ Each supported agent ships as a prebuilt DevBox image, ready to launch — no se
 
 ## Custom Agents (BYOI)
 
-On Pro and Enterprise plans, build custom DevBox images with any agent or toolchain. See [Custom Containerfile](/guides/custom-containerfile).
+With [custom images enabled](/reference/limits#enabled-per-account) for your account, build custom DevBox images with any agent or toolchain. See [Custom Containerfile](/guides/custom-containerfile).

@@ -26,11 +26,9 @@ This works the same way in both [Runs](/concepts/runs) and
 <Aside type="note">
   Multi-agent orchestration is driven by **[Nova](/concepts/nova)**,
   ClusterCode's automation agent — it's Nova that maps the names to engines,
-  threads the sessions, and routes the findings. Nova's coordination consumes
-  **AI credits**, or your **connected AI subscription or key** when you've wired
-  one up in your settings (the platform-credit vs bring-your-own cascade). See
-  [AI Credits](/guides/ai-credits). The in-container engines bill against their
-  own auth.
+  threads the sessions, and routes the findings. Nova's coordination runs on
+  the **Claude credential in your settings**; each in-container engine runs on
+  its own login. See [Bring Your Own Key](/concepts/byo-subscription).
 </Aside>
 
 ## You write plain language, not pseudo-code
@@ -142,6 +140,6 @@ This is one agent at a time, each picking up where the last left off — a relay
 
 ## Related
 
-- [Engines](/concepts/subagents) — how each engine is billed and how it pauses
+- [Engines](/concepts/subagents) — what each engine runs on and how it pauses
 - [Runs](/concepts/runs) · [Schedules](/concepts/schedules)
 - [Visual testing](/guides/visual-testing) — let an agent in the relay see the screen

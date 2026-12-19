@@ -30,9 +30,9 @@ groups:
   (`OPENAI_API_KEY`). The Claude and Anthropic keys additionally carry a
   **Use for DevBox authentication** toggle, which injects the key into the
   DevBoxes you launch; the Copilot and OpenAI tokens are plain injected tokens.
-  Running Nova, Nucleus and the [prompt improver](/concepts/prompt-improver) on
-  your Claude credential is a separate switch that lives in
-  [App AI Assistants](#app-ai-assistants), not on the credential row. See
+  Nova, Nucleus and the [prompt improver](/concepts/prompt-improver) run on
+  whichever Claude credential you store here; the model they use is picked in
+  [App AI Assistants](#app-ai-assistants). See
   [agent secrets](/reference/environment-variables/#agent-secrets).
 - **Global variables** — free-form variables injected into **every** DevBox
   you launch. Mark a variable **secret** to encrypt it at rest and redact its
@@ -69,16 +69,14 @@ browser open at all, still applies NOVA.md. Both cap at **10,000 characters**,
 and both count toward the prompt of every message or execution they apply to —
 the editors show a live token estimate.
 
-Nova and Nucleus are both built on **Anthropic (Claude)** models. Every plan
-includes a monthly AI allowance, but you can **bring your own key** for usage
-beyond your plan — or to run entirely on your own account. Store the credential
-under [Environment Variables → Agent Secrets](#environment-variables) (an
-**Anthropic API key** or a **Claude OAuth token**), then switch it on for both
-agents from the **Bring your own key** control in this section, which also lets
-you pick the Claude model they run on. The OAuth option routes them through your
-personal Claude Code subscription — make sure your usage complies with
-Anthropic's terms. See also [AI Credits](/guides/ai-credits) for how plan
-allowance and BYOK interact.
+Nova and Nucleus are both built on **Anthropic (Claude)** models, and both run
+on **your own** Claude credential. Store it under
+[Environment Variables → Agent Secrets](#environment-variables) (an
+**Anthropic API key** or a **Claude OAuth token**); the **Bring your own key**
+control in this section is where you pick the Claude model they run on. The
+OAuth option routes them through your personal Claude subscription — make sure
+your usage complies with Anthropic's terms. See
+[Bring Your Own Key](/concepts/byo-subscription).
 
 ## Appearance
 
@@ -107,7 +105,7 @@ requires the right role (e.g. owner/admin).
 
 Keep your engine logins, session history, and settings so a new DevBox picks up
 where the last one left off — on any worker. **Persist my sessions** is on by
-default; **Include my self-hosted workers** is off by default (config only, your
+default, and so is **Include my self-hosted workers** (config only, your
 code never leaves your machine); **Delete stored data** wipes everything with a
 14-day recovery window. See [Session persistence](/concepts/session-persistence)
 for the full picture, including how it's encrypted end-to-end.
@@ -119,8 +117,8 @@ Control which **email** notifications you receive:
 - **DevBox Alerts** — DevBox lifecycle events (created, started, stopped, deleted).
 - **Worker Alerts** — worker connection and disconnection events.
 
-**Billing & Plan** and **Account** notifications are **always on** — they cover
-events you shouldn't miss (payment, plan changes, account security).
+**Account** notifications are **always on** — they cover events you shouldn't
+miss, such as account security.
 
 ## About
 

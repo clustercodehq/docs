@@ -10,11 +10,11 @@ You've tuned a DevBox by hand — installed tools, cloned a repo, pasted credent
 Think of it as **replicating a tuned DevBox**: spend an afternoon getting one [DevBox](/concepts/runtime-catalog) exactly right — your toolchain, your deps, your weird internal CLI, your fixtures — then stamp out identical machines from it forever. Every DevBox you launch from the image comes up pre-built, with capabilities carried over automatically.
 
 <Aside type="caution" title="A snapshot stays on the worker that built it">
-  The image is stored on the single [worker](/concepts/workers) you built it on. You can stamp out as many identical DevBoxes as you like **on that worker**, but the snapshot is not copied to your other workers or to [Cloud workers](/concepts/cloud-workers) — cross-worker portability isn't available yet.
+  The image is stored on the single [worker](/concepts/workers) you built it on. You can stamp out as many identical DevBoxes as you like **on that worker**, but the snapshot is not copied to your other workers — cross-worker portability isn't available yet.
 </Aside>
 
 <Aside type="note">
-  Building an image from a DevBox requires a **Pro or Enterprise** plan and the **owner**, **admin**, or **member** role. Starter users see an upgrade prompt in place of the form.
+  Building an image from a DevBox requires [custom images to be enabled](/reference/limits#enabled-per-account) for your account, and the **owner**, **admin**, or **member** role. On an account without it, the page tells you how to reach us in place of the form.
 </Aside>
 
 ## Before you start
@@ -23,9 +23,8 @@ The source-DevBox picker only lists DevBoxes that are **all** of:
 
 - **yours** — you launched it
 - **running**
-- **not part of a Cloud worker** — cloud-worker-managed DevBoxes are excluded
 
-If a DevBox you expect isn't listed, check it against these three rules first.
+If a DevBox you expect isn't listed, check it against these two rules first.
 
 ## Build the image
 
@@ -69,7 +68,7 @@ Re-declaring a capability the source already carries won't duplicate it — the 
 The payoff is large: launching from a Windows golden image skips the 20–30 minute first-boot Windows install and reaches a working desktop in seconds, because the post-install disk is baked into the image.
 
 <Aside type="note">
-  This self-snapshot flow is how you bake **your own** golden on a BYOM worker — pay the one-time Windows first-boot install once, snapshot, and every later launch on your worker comes up fast. Windows DevBoxes on [Cloud workers](/concepts/cloud-workers) already launch from **ClusterCode-maintained golden images**, so there's no first-boot install to wait through there. Those are a separate, ClusterCode-managed set — your own snapshot stays on the BYOM worker that built it and doesn't move to a Cloud worker.
+  This is how you bake **your own** golden image: pay the one-time Windows first-boot install once, snapshot, and every later launch on that worker comes up fast. The snapshot stays on the worker that built it.
 </Aside>
 
 ## Launch from your golden image
@@ -79,7 +78,6 @@ A snapshot lives on exactly **one** worker, so the launch has to land on that wo
 <Aside type="note" title="Launch time is measured, not asserted">
   Launching from a locally-built golden image is fast — the pre-built disk skips
   the setup work — but we don't quote a launch-from-image number we haven't timed.
-  See [measured launch time](/concepts/cloud-workers#measured-launch-time).
 </Aside>
 
 <Steps>
@@ -102,9 +100,9 @@ The launch target picker works the same way in **Quick Launch** and the **Schedu
 
 | What | Rule |
 |---|---|
-| Plan | Pro or Enterprise (`images.publish`) |
+| Account | Custom images enabled (`images.publish`) |
 | Role | owner, admin, or member |
-| Source DevBox | yours · running · not in a Cloud worker |
+| Source DevBox | yours · running |
 
 ### Validation limits
 
@@ -127,8 +125,6 @@ Snapshots are tagged with `io.clustercode.managed=true` so they appear in the im
 - [DevBoxes](/concepts/containers)
 - [Custom Containerfile](/guides/custom-containerfile)
 - [Workers](/concepts/workers)
-- [Cloud workers](/concepts/cloud-workers)
 - [Windows Containers](/concepts/windows-containers)
 - [Visual testing](/guides/visual-testing)
-- [Cloud worker](/guides/cloud-worker)
-- [Plans & Limits](/reference/plans-and-limits)
+- [Limits](/reference/limits)
