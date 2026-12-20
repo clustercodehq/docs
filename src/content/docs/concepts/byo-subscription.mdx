@@ -29,18 +29,20 @@ models. They need one of:
 
 Store it under
 [Settings → Environment Variables → Agent Secrets](/concepts/settings#environment-variables).
-It takes effect immediately, for all three. If you store both, the OAuth token
-is used.
-
-The **Bring your own key** control under
-[Settings → App AI Assistants](/concepts/settings#app-ai-assistants) is where you
-pick the Claude model they run on.
+It then appears under
+[Settings → App AI Assistants](/concepts/settings#app-ai-assistants) →
+**Bring your own key**, with a **Use for Nova and Nucleus** switch that is **on by default**.
+Leave it on: Runs and Schedules only use a Claude credential whose switch is on.
+The same section is where you pick the Claude model they run on. If two
+credentials are on, the OAuth token is used.
 
 <Aside type="caution" title="No key, no AI">
   Until a Claude credential is stored, Nucleus does not answer, Nova does not
   coordinate [Runs](/concepts/runs) or [Schedules](/concepts/schedules), and the
-  prompt improver makes no request. Each of them tells you a key is missing and
-  links to Settings.
+  prompt improver makes no request. Each of them says your own AI key is needed
+  and points at **Settings → Environment Variables → Agent Secrets**. A
+  Schedule firing that finds no usable credential is recorded as skipped with
+  **API key required**.
 </Aside>
 
 ## Engines inside a DevBox

@@ -16,11 +16,12 @@ in the two-layer model — distinct from the engine that writes the code.
   Like [Nucleus](/concepts/nucleus), Nova's coordination is powered by
   **Anthropic (Claude)** models, and it runs on **your** credential: an
   **Anthropic API key** or a **Claude OAuth token** stored under
-  [Environment Variables → Agent Secrets](/concepts/settings#environment-variables).
-  One credential covers Nova and [Nucleus](/concepts/nucleus) together; pick the
-  model they run on under
-  [Settings → App AI Assistants](/concepts/settings#app-ai-assistants). Without a
-  credential Nova cannot coordinate a Run or a Schedule. (The in-DevBox engines
+  [Environment Variables → Agent Secrets](/concepts/settings#environment-variables),
+  with its **Use for Nova and Nucleus** switch on — the default, under
+  [Settings → App AI Assistants](/concepts/settings#app-ai-assistants), where you
+  also pick the model. One credential covers Nova and
+  [Nucleus](/concepts/nucleus) together. Without one, Nova cannot coordinate a
+  Run, and a Schedule firing is skipped with **API key required**. (The in-DevBox engines
   use their own logins — see [Engines](/concepts/subagents) and
   [Bring Your Own Key](/concepts/byo-subscription).)
 </Aside>
