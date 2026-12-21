@@ -11,7 +11,7 @@ ClusterCode runs on **your own machines** and **your own AI key**, so the limits
 on an account are about how much can be going at once: how many workers are
 connected, how many DevBoxes and runs are live, how many schedules exist.
 
-Every account has the limits below. When you reach one, the message names the
+Accounts are free, and every account has the limits below. When you reach one, the message names the
 limit and its value, with a **Reach out to us** link. If you need more than
 this, [reach out to us](https://clustercode.io/contact).
 
@@ -29,8 +29,11 @@ A few notes:
   use a slot — being connected does.
 - **Concurrent DevBoxes** is twice the worker limit, counted across all your
   [workers](/concepts/workers) — not a cap of two on each machine.
-- **Parallel subagents per run** is how many helper agents a single run may
-  spawn.
+- **Concurrent runs** counts [nested runs](/concepts/runs#nested-runs) too. A
+  nested run past the limit waits for a free slot. Subagents take no slot of
+  their own.
+- **Parallel subagents per run** is how many
+  [subagents](/concepts/runs#subagents) a single run may have working at once.
 - **[Projects](/concepts/projects)** counts **active** projects only. Archived
   projects are inert and don't use a slot, so you can keep history without
   spending against the limit.
@@ -76,6 +79,23 @@ A few capabilities are off until we switch them on for an account:
 To have one enabled, or a limit raised,
 [reach out to us](https://clustercode.io/contact) and tell us what you're
 running.
+
+## Accounts with billing turned on
+
+If we turn billing on for your account, a **Billing** page appears in the
+[Admin Portal](https://clustercode.io/admin/billing). It holds the account's
+plan, its number of seats, the card on file, past invoices and cancellation.
+Accounts without billing do not have this page.
+
+- **Seats** are billed monthly. You need at least one for every member plus every
+  outstanding invitation. See
+  [how seats are counted](/guides/team-setup#how-seats-are-counted).
+- **Changing the plan or the seats** shows what is charged today and what the
+  next invoice will be before you confirm.
+- **Cancelling** takes effect at the end of the period you have paid for, and you
+  can reactivate until then. After that the account has the limits on this page.
+  Nothing is deleted: anything over a limit stays, but you cannot add more until
+  you are under it.
 
 <Aside type="note" title="Integrations aren't limited to the ones we ship">
 ClusterCode wires up GitHub Issues and Azure DevOps **out of the box**. You're not limited to them — any other service can be connected by **baking the integration (its CLI, API client, and credentials) into your DevBox image**. Out-of-the-box support is a convenience, not a limit on what you can integrate.
