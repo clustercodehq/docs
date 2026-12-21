@@ -1,6 +1,6 @@
 ---
 title: Multi-Agent Runs
-description: One run, a whole team of agents — Claude plans, Codex reviews, Copilot tests, Claude fixes — each doing the step it's best at, one at a time.
+description: One run, a whole team of agents — Claude plans, Codex reviews, Copilot tests, Claude fixes — each doing the step it's best at.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -106,14 +106,29 @@ Step 5 asks Codex to label each finding as a **TEST** issue or an
 The label decides who acts, so a review comment lands with the agent best placed to
 fix it.
 
-### It's sequential — a relay, not a race
+### In order, or at the same time
 
-This is one agent at a time, each picking up where the last left off — a relay.
+The example is a relay: each step needs the one before it, so the agents work one
+after another. That comes from the instruction. When pieces of the work don't
+depend on each other, ask an interactive Run for them together:
 
-<Aside type="caution">
-  Multi-agent runs are **not** parallel and **not** best-of-N. ClusterCode does not
-  race agents against each other and crown a winner; it runs them one at a time and
-  hands the baton along. Exactly one subagent is active at any moment.
+```text
+Start two subagents at the same time: have Claude write the API docs under docs/,
+and have Codex add tests for the parser under tests/parser/. Tell me when both
+are done.
+```
+
+Agents that work at the same time share one DevBox and its files, so give each its
+own files or folders. How many can work at once is your
+[parallel subagents limit](/reference/limits).
+
+Each agent is a card in the conversation. You can
+[open it beside the Run, message it, or stop it](/concepts/runs#subagents).
+
+<Aside type="note">
+  A multi-agent Run divides the work. It does not have several agents attempt the
+  same task and pick the best result. For that, use a
+  [Prototype](/concepts/prototyping).
 </Aside>
 
 ## Trying it
@@ -127,7 +142,7 @@ This is one agent at a time, each picking up where the last left off — a relay
    engines (Claude, Codex, Copilot); make sure each is authenticated before a long
    run so it doesn't fail partway.
 
-3. **Start Run** and watch the stages land in order — plan → review → implement →
+3. **Send** it and watch the stages land in order — plan → review → implement →
    tests → review → fix → PR — each on its own engine, resuming the right session.
 
 </Steps>

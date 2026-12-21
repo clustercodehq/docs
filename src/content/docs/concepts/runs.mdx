@@ -32,7 +32,8 @@ answer its questions** as it goes.
 
 ## Starting a Run
 
-From the orchestrator's **Runs** page, **+ New run** opens the composer:
+From the orchestrator's **Runs** page, **+ New run** opens a form with the
+composer below it:
 
 <Steps>
 
@@ -42,7 +43,7 @@ From the orchestrator's **Runs** page, **+ New run** opens the composer:
    hands your draft to the [prompt improver](/concepts/prompt-improver), which
    restructures it for an agent before you send it.
 
-2. **Ticket URL** *(optional)* — paste a GitHub/Azure issue and the launch step
+2. **Ticket** *(optional)* — paste a GitHub/Azure issue and the launch step
    resolves its repo/branch, clones it, and readies the issue context inside the
    DevBox.
 
@@ -50,13 +51,18 @@ From the orchestrator's **Runs** page, **+ New run** opens the composer:
    blank** — the agent will ask
    you to pick a host (and image) the moment it needs to launch.
 
-4. **Engine** — which [engine](/concepts/subagents) runs the task, or
-   *auto-detect* to use the best available CLI on the image.
+4. **Engine and model** — beside the send button. Pick which
+   [engine](/concepts/subagents) runs the task, or leave **Auto agent** to use
+   the best available CLI on the image. See
+   [Picking an engine and a model](#picking-an-engine-and-a-model).
 
 5. **Mode** — **Interactive** (default) or **Autonomous** (see
    [below](#interactive-or-autonomous)).
 
-6. **Start Run** — the coordinator launches a DevBox and begins.
+6. **Timeout** — how long the Run may work before it is ended. See
+   [Time limit](#time-limit).
+
+7. **Send** — the coordinator launches a DevBox and begins.
 
 </Steps>
 
@@ -170,11 +176,100 @@ A Run is a conversation. Below the timeline is a **chat composer**:
   alt="A running Run with its chat composer at the bottom — placeholder 'Steer this run — type an instruction to queue for the next turn' — and a note that the message is delivered at the next turn boundary, alongside the live Run details panel."
 />
 
-## Picking an engine
+## Subagents
 
-Name an engine when you care which one runs — **Claude**, **Codex CLI** or
-**GitHub Copilot CLI**. Each runs on your own login with its provider. See
-[Engines](/concepts/subagents) for the full comparison and how each one pauses.
+When the coordinator hands work to an [engine](/concepts/subagents), it starts a
+**subagent**: that engine's own session, with its own conversation, in the Run's
+DevBox. In an interactive Run several can work at the same time, up to your
+[parallel subagents limit](/reference/limits), and you can keep talking to the
+Run while they do.
+
+Each subagent is a **card** in the conversation. It shows the engine, the task,
+the status, a live line while it works, and its last message when it finishes. A
+**Working now** row above the composer lists whatever is still going; click an
+entry to jump to its card.
+
+- **Open it beside the Run** — **See the rest** opens the subagent's full
+  conversation in the side panel, next to the Run. A switcher at the top moves
+  between the Run's subagents. On a phone it opens over the Run.
+- **Message it** — from the card or the side panel. While it is working, it reads
+  the message when its current step ends. Once it has finished, a message wakes
+  it, and it carries on with everything it already knows.
+- **Answer it** — a card that says **Needs you** has the question on it.
+- **Stop it** — **Details → Subagents → Stop** stops that one and leaves the
+  others working. You can still message it afterwards.
+
+When the subagents finish, the coordinator picks their results up and continues.
+
+If a subagent's DevBox was stopped, sending a message starts it again with its
+files kept. If the DevBox was removed, the subagent cannot continue.
+
+## Nested runs
+
+A Run can also start **other Runs** in its DevBox. A nested run is a full Run
+with its own coordinator and its own subagents. It does not see the conversation
+it was started from, so its instruction has to stand on its own.
+
+- **Ask for them** — "start two runs: one adds the API docs, the other fixes the
+  flaky test". Runs that work at the same time share the DevBox's files, so give
+  each its own files or folders.
+- **Start one yourself** — **New run here** in the Run's header. It needs a
+  running DevBox.
+
+Nested runs appear as cards in the conversation, under **Details → Linked runs**,
+and in the side menu under the Run that started them. From a card you can message
+the run, answer its question, **Open** it as its own page, or **Open beside** to
+keep both in view. A dot on a folded Run in the side menu means one of its nested
+runs needs you.
+
+A Run whose own work is done but whose nested runs are still going reads
+**Waiting on its runs**.
+
+## Stopping a Run
+
+| Action | What it does |
+|---|---|
+| **Interrupt** | Pauses the coordinator and keeps the conversation. Send a message to continue. Subagents keep working. |
+| **End run** | Stops the Run and its working subagents. Nested runs that are waiting to start don't start. |
+| **Close chat** | Files away a Run that has nothing in progress. |
+
+Nested runs that are already working **keep going** when you end the Run that
+started them. End those from their own page. The confirmation says what will stop
+and what will not.
+
+A message that had not been read when its Run or subagent stopped stays in the
+conversation, marked **Not delivered**. You can continue an ended Run by sending
+it a message.
+
+If the Run was set to **tear down its DevBox on finish**, ending it also stops the
+DevBox it created. Anything in it that was not pushed is lost.
+
+## Time limit
+
+**Timeout (minutes)** on the new-run form is 60 by default and can be up to 480.
+It covers the Run and its subagents together, including time the coordinator
+spends waiting for them. When it runs out, the Run ends as timed out and its
+working subagents stop. A question a subagent was waiting on is shown as
+cancelled.
+
+You can continue a Run that timed out by sending it a message. It then has the
+full time again.
+
+## Picking an engine and a model
+
+The composer has a picker for each, beside the send button:
+
+- **Engine** — **Claude**, **Codex CLI** or **GitHub Copilot CLI**. Each runs on
+  your own login with its provider. See [Engines](/concepts/subagents) for the
+  comparison.
+- **Model** — the picker lists the models the chosen engine offers. **Engine
+  default** leaves the choice to the engine. Which ones you can use depends on
+  your plan with that provider.
+- **Effort** — how much the engine reasons before it acts, for engines that have
+  the setting.
+
+These choose what does the coding. The model Nova itself runs on is set once, in
+[Settings → App AI Assistants](/concepts/settings#app-ai-assistants).
 
 ## When to use a Run vs a Schedule
 

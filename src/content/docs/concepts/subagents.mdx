@@ -18,7 +18,9 @@ DevBox.
   pick*. (A [Schedule](/concepts/schedules) — or an **autonomous** Run — has no
   human, so it never pauses.)
 - **Engine (subagent)** — the CLI that writes the code inside the DevBox.
-  You choose it per Schedule or per Run.
+  You choose it per Schedule or per Run. Each piece of work the coordinator
+  delegates is a [subagent](/concepts/runs#subagents) with its own session, which
+  you can open, message and stop on the Run's page.
 
 ## The engines
 
@@ -58,6 +60,23 @@ credential for Nova, and a Codex login for the engine. See
 
 - **Auto-detect** (the default) picks the best available CLI on the image.
 - Name an engine explicitly when you care which one runs.
+
+## Choosing a model
+
+Every place that asks for an engine has a model picker beside it: the new-run
+composer, and the forms for [Schedules](/concepts/schedules),
+[Loops](/concepts/loops), [Prototypes](/concepts/prototyping) and
+[Workflow](/concepts/workflows) steps. It lists the models that engine offers,
+and you can type to filter.
+
+- Leave it on **Engine default** to let the engine decide.
+- You can also name a model in the instruction itself, such as "have Claude Opus
+  review it".
+- A model your provider plan does not include fails on the engine's side, and the
+  Run reports it.
+
+A newer model can need a newer version of the engine's CLI in the DevBox. If an
+engine refuses a model the picker offers, update the CLI in the image.
 
 See [Runs](/concepts/runs) for how a paused question looks, and
 [Schedules](/concepts/schedules) for the autonomous contract.

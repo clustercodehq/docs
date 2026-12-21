@@ -33,7 +33,7 @@ same goal and let the results decide.
 You define a prototype once — the prompt, the target (worker + image or DevBox),
 the repository, and the security profile — and then choose the **contenders**: a
 list of **engine + model** pairs. The same CLI with two different models is a
-valid matchup, so "Claude Sonnet vs Claude Opus vs Codex GPT-5" is a legal race.
+valid matchup, so "Claude Sonnet vs Claude Opus vs Codex" is a legal race.
 
 Each contender becomes an independent, autonomous [Run](/concepts/runs):
 
@@ -56,7 +56,7 @@ work, so each result is an honest, independent attempt at your brief.
                               │
               ┌───────────────┼───────────────┐
               ▼               ▼               ▼
-        claude · opus   codex · gpt-5   copilot · sonnet     ← contenders
+        claude · opus   codex · gpt     copilot · sonnet     ← contenders
         ┌──────────┐    ┌──────────┐    ┌──────────┐           (engine+model)
         │ DevBox A │    │ DevBox B │    │ DevBox C │          each isolated
         │ branch A │    │ branch B │    │ branch C │          commits stay local
