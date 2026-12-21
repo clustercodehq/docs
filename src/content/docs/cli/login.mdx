@@ -11,7 +11,7 @@ clustercode login
 
 ## Description
 
-Opens your default browser for a secure OAuth sign-in. After authenticating, the CLI stores your API key in `~/.clustercode/credentials.json`.
+Opens the ClusterCode [sign-in page](/getting-started/sign-in) in your default browser. Sign in with your email and password, or create an account there, and the page hands the CLI its credentials, which it stores in `~/.clustercode/credentials.json`. The CLI waits three minutes for you to finish.
 
 If you're already logged in, the CLI asks whether to keep the current session or log in with a different account.
 
@@ -29,7 +29,7 @@ For servers or environments without a browser:
 clustercode login --no-browser
 ```
 
-This prompts you to paste an API token and your email address. Generate a token from your orchestrator's settings page.
+This prompts you to paste an API token and the email address it belongs to.
 
 The CLI also auto-detects headless environments (SSH sessions, display-less Linux) and switches to token-based login automatically.
 

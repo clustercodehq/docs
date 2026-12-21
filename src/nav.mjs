@@ -47,6 +47,7 @@ export const nav = [
     // do agent work at all.
     items: [
       { label: 'Introduction', slug: 'getting-started/introduction', desc: 'What is ClusterCode' },
+      { label: 'Account and sign-in', slug: 'getting-started/sign-in', desc: 'Create an account, sign in, join a team' },
       { label: 'Install CLI', slug: 'getting-started/install-cli', desc: 'Install the CLI tool' },
       { label: 'Register a Worker', slug: 'getting-started/register-worker', desc: 'Connect your machine' },
       { label: 'Agent sign-in', slug: 'guides/agent-sign-in', desc: 'Sign AI engines into a worker' },

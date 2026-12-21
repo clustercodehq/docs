@@ -1,0 +1,54 @@
+---
+title: Account and Sign-in
+description: Create a ClusterCode account, sign in with your email and password, confirm a new computer with a code, and accept an invitation to a team.
+---
+
+One account signs you in to the dashboard, the Admin Portal and the CLI. It is
+an email address and a password.
+
+## Create an account
+
+1. Open [clustercode.io/register](https://clustercode.io/register).
+2. Enter your name, your email and a password of 10 to 128 characters.
+3. Enter the 6-digit code we email you, which confirms the address.
+
+Accounts are free, with [limits](/reference/limits) on how much can run at once.
+
+## Sign in
+
+Enter your email at [clustercode.io/login](https://clustercode.io/login), then
+your password.
+
+- **On a computer we have not seen**, we also ask for a 6-digit code sent to
+  your email. The computer is then remembered for 30 days.
+- **With an authenticator app set up**, the code comes from the app instead. You
+  can still ask for one by email, or use a backup code.
+- **If your account has no password yet**, entering your email sends you a link
+  to choose one. Everything in the account stays as it is.
+
+Use **Forgot password?** on the password step to get a reset link. It works for
+one hour.
+
+Your name, password, two-step sign-in and open sessions are on your
+[Account page](https://clustercode.io/account).
+
+## Accept an invitation
+
+An invitation to a [team](/guides/team-setup) arrives by email and is valid for
+7 days. Open its link and choose **Sign up to accept**. The address the
+invitation was sent to is already filled in; add your name and a password, and
+you land in the team's dashboard.
+
+- **The invitation only works for the address it was sent to.** If you are
+  signed in as someone else, the page tells you and offers to sign you out.
+- **An address belongs to one account.** If yours already has a ClusterCode
+  account of its own, it cannot join another one. Ask for the invitation to be
+  sent to a different address.
+
+## Sign in from the terminal
+
+[`clustercode login`](/cli/login) opens the same sign-in page in your browser
+and connects the CLI when you finish.
+
+Signing in to ClusterCode does not sign in your AI engines. Those use your
+accounts with their own providers: see [Agent sign-in](/guides/agent-sign-in).
