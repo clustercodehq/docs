@@ -15,23 +15,9 @@ Opens the ClusterCode [sign-in page](/getting-started/sign-in) in your default b
 
 If you're already logged in, the CLI asks whether to keep the current session or log in with a different account.
 
-## Options
+## You need a browser on that machine
 
-| Flag | Description |
-|------|-------------|
-| `--no-browser` | Token-based login (for headless/SSH environments) |
-
-## Token-Based Login
-
-For servers or environments without a browser:
-
-```bash
-clustercode login --no-browser
-```
-
-This prompts you to paste an API token and the email address it belongs to.
-
-The CLI also auto-detects headless environments (SSH sessions, display-less Linux) and switches to token-based login automatically.
+The browser has to be on the machine you are signing in, because the sign-in page hands the credentials back to the CLI running there. Run the command from the machine's own desktop, not over SSH.
 
 ## Verify
 

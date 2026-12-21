@@ -8,13 +8,13 @@ Open a ClusterCode DevBox in Visual Studio Code to browse files, edit code, and 
 ## Prerequisites
 
 - **VS Code** (or VS Code Insiders) installed
-- **Dev DevBoxes** extension installed
+- **[Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)** extension installed
 - A running ClusterCode DevBox
 
 Install the extension:
 
 ```bash
-code --install-extension ms-vscode-remote.remote-DevBoxes
+code --install-extension ms-vscode-remote.remote-containers
 ```
 
 ## Configure for Podman
@@ -33,8 +33,8 @@ podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}'
 
 ```json
 {
-  "dev.DevBoxes.dockerPath": "podman",
-  "dev.DevBoxes.dockerSocketPath": "<your-socket-path>"
+  "dev.containers.dockerPath": "podman",
+  "dev.containers.dockerSocketPath": "<your-socket-path>"
 }
 ```
 
@@ -56,8 +56,8 @@ podman machine inspect --format '{{.ConnectionInfo.PodmanPipe.Path}}'
 
 ```json
 {
-  "dev.DevBoxes.dockerPath": "podman",
-  "dev.DevBoxes.dockerSocketPath": "<your-pipe-path>"
+  "dev.containers.dockerPath": "podman",
+  "dev.containers.dockerSocketPath": "<your-pipe-path>"
 }
 ```
 
@@ -70,7 +70,7 @@ No configuration needed — VS Code detects Docker automatically.
 ### From the UI
 
 1. Open VS Code
-2. `Ctrl+Shift+P` (or `Cmd+Shift+P` on macOS) → **Dev DevBoxes: Attach to Running DevBox...**
+2. `Ctrl+Shift+P` (or `Cmd+Shift+P` on macOS) → **Dev Containers: Attach to Running Container...**
 3. Select your DevBox (e.g. `claude-code-terminal-github-...`)
 4. A new window opens connected to the DevBox
 5. `Ctrl+O` (or `Cmd+O`) to open a folder inside the DevBox
@@ -80,14 +80,14 @@ No configuration needed — VS Code detects Docker automatically.
 **macOS/Linux:**
 
 ```bash
-code --folder-uri "vscode-remote://attached-DevBox+$(printf '<DevBox-id>' | xxd -p)/workspace"
+code --folder-uri "vscode-remote://attached-container+$(printf '<container-id>' | xxd -p)/workspace"
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-$hexId = -join ([System.Text.Encoding]::UTF8.GetBytes("<DevBox-id>") | ForEach-Object { '{0:x2}' -f $_ })
-code --folder-uri "vscode-remote://attached-DevBox+$hexId/workspace"
+$hexId = -join ([System.Text.Encoding]::UTF8.GetBytes("<container-id>") | ForEach-Object { '{0:x2}' -f $_ })
+code --folder-uri "vscode-remote://attached-container+$hexId/workspace"
 ```
 
 Use `podman ps` or `docker ps` to find the container ID.
@@ -103,8 +103,8 @@ Use `podman ps` or `docker ps` to find the container ID.
 ### DevBox doesn't appear in the list
 
 - Verify the DevBox is running: `podman ps`
-- Check `dev.DevBoxes.dockerPath` is set correctly
-- Check `dev.DevBoxes.dockerSocketPath` points to the right socket
+- Check `dev.containers.dockerPath` is set correctly
+- Check `dev.containers.dockerSocketPath` points to the right socket
 
 ### VS Code shows "Installing server..." for a long time
 
