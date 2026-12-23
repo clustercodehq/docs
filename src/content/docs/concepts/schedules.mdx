@@ -6,10 +6,10 @@ description: A Schedule runs an AI agent on a recurring cron cadence — autonom
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ThemedImage from '../../../components/ThemedImage.astro';
 import ThemedVideo from '../../../components/ThemedVideo.astro';
-import historyDark from '../../../assets/screenshots/schedule-run-history-dark-20260827.png';
-import historyLight from '../../../assets/screenshots/schedule-run-history-light-20260827.png';
-import schedTimelineDark from '../../../assets/screenshots/schedule-timeline-dark-20260827.png';
-import schedTimelineLight from '../../../assets/screenshots/schedule-timeline-light-20260827.png';
+import historyDark from '../../../assets/screenshots/schedule-run-history-dark-20261223.png';
+import historyLight from '../../../assets/screenshots/schedule-run-history-light-20261223.png';
+import schedTimelineDark from '../../../assets/screenshots/schedule-timeline-dark-20261223.png';
+import schedTimelineLight from '../../../assets/screenshots/schedule-timeline-light-20261223.png';
 
 A **Schedule** runs an AI agent on a recurring **cron cadence** — wake up to
 draft PRs every morning, sweep for flaky tests nightly, audit dependencies
@@ -75,7 +75,7 @@ Three views, each with a purpose:
   dark={historyDark}
   light={historyLight}
   title="Schedules"
-  alt="A schedule's detail page: configuration (target worker, image, engine, cadence), the instruction prompt, and a Stats panel showing '3 of 4 runs passed — 75%' with a duration-trend sparkline; Execution history in the side nav."
+  alt="A schedule's detail page: a Stats card reading '3/4 passed · 75%' over the last 4 runs with a duration trend, the instructions, and the run history with a View run button on each run. The Details panel beside it lists the cadence, timezone, last and next run, target worker, image and engine."
 />
 
 Open any execution to see its **timeline** — the same step-by-step trace a
@@ -85,7 +85,7 @@ Open any execution to see its **timeline** — the same step-by-step trace a
   dark={schedTimelineDark}
   light={schedTimelineLight}
   title="Schedules"
-  alt="A schedule execution's timeline: breadcrumb 'Schedules / Nightly dependency audit / Completed', an Execution details strip (status, duration, DevBox count), a one-line Summary ('bumped 3 vulnerable deps, suite green, opened PR #544'), Run stats, and the Run trace listing each assistant message and tool step."
+  alt="A scheduled run opened from its schedule: the breadcrumb leads back to 'Nightly dependency audit', the timeline lists each assistant message and tool step from the vulnerability scan to opening PR #544, the Details panel shows the status, engine, times, target and image, and a Continue as run button sits below the timeline."
 />
 
 ## Creating a schedule

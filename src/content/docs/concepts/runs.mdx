@@ -5,12 +5,12 @@ description: A Run is an on-demand AI agent job that fires once — watch its ti
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ThemedImage from '../../../components/ThemedImage.astro';
-import timelineDark from '../../../assets/screenshots/runs-timeline-dark-20260827.png';
-import timelineLight from '../../../assets/screenshots/runs-timeline-light-20260827.png';
-import askDark from '../../../assets/screenshots/runs-paused-question-dark-20260827.png';
-import askLight from '../../../assets/screenshots/runs-paused-question-light-20260827.png';
-import chatDark from '../../../assets/screenshots/run-chat-dark-20260827.png';
-import chatLight from '../../../assets/screenshots/run-chat-light-20260827.png';
+import timelineDark from '../../../assets/screenshots/runs-timeline-dark-20261223.png';
+import timelineLight from '../../../assets/screenshots/runs-timeline-light-20261223.png';
+import askDark from '../../../assets/screenshots/runs-paused-question-dark-20261223.png';
+import askLight from '../../../assets/screenshots/runs-paused-question-light-20261223.png';
+import chatDark from '../../../assets/screenshots/run-chat-dark-20261223.png';
+import chatLight from '../../../assets/screenshots/run-chat-light-20261223.png';
 
 A **Run** is an on-demand agent job that fires **once**. You write a prompt, the
 coordinator spins up a DevBox and gets to work, and — unlike a
@@ -99,7 +99,7 @@ final summary.
   dark={timelineDark}
   light={timelineLight}
   title="Runs"
-  alt="A completed Run's timeline: assistant messages interleaved with tool steps — launching a DevBox, running the test suite, then opening a PR — with a Run details panel showing the engine, duration, and summary."
+  alt="A completed Run's timeline: assistant messages interleaved with tool steps — running the tests, applying the fix, running them again, then opening a PR — with the Details panel open beside it, showing the summary, status, duration and DevBox count."
 />
 
 The timeline interleaves the agent's **messages** with its **tool steps** —
@@ -109,10 +109,11 @@ each one expandable to see the exact call and result:
 - **exec in DevBox** — a command runs inside it (tests, a build, `gh pr create`).
 - **report job result** — the agent finalizes the Run as completed or failed.
 
-The **Run details** panel alongside it shows the status, engine, started/completed
-times, duration, the DevBox(s) used, and a one-paragraph summary of everything
-the Run did. A finished Run can leave its DevBox up so a follow-up continues
-where it left off.
+The **Details** panel alongside it shows the status, duration, the DevBox(s) used,
+and a short summary of what the Run did. **More details** adds the engine, the
+started/completed times, the target and the image. If the panel is folded, click
+**Details** on the rail at the right edge. A finished Run can leave its DevBox up
+so a follow-up continues where it left off.
 
 ## Sessions that follow you
 
@@ -138,7 +139,7 @@ status flips to **Needs you** and the question appears inline.
   dark={askDark}
   light={askLight}
   title="Runs"
-  alt="A paused Run showing the 'Needs you' status and a question panel: 'Where should the dark-mode toggle live?' with single-select options and a free-text escape — the first of three questions."
+  alt="A paused Run, marked 'Needs you' in the side menu, with a question card headed 'Waiting for you': 'Where should the dark-mode toggle live?' with three options, one preselected, and a 'Something else' field for a free-text answer — question 1 of 3."
 />
 
 How questions are asked:
@@ -173,7 +174,7 @@ A Run is a conversation. Below the timeline is a **chat composer**:
   dark={chatDark}
   light={chatLight}
   title="Runs"
-  alt="A running Run with its chat composer at the bottom — placeholder 'Steer this run — type an instruction to queue for the next turn' — and a note that the message is delivered at the next turn boundary, alongside the live Run details panel."
+  alt="A running Run with its chat composer at the bottom — placeholder 'Steer this run — type an instruction to queue for the next turn…' — alongside the Details panel showing the Run as running."
 />
 
 ## Subagents

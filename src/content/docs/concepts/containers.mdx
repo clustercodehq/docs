@@ -6,8 +6,8 @@ description: Understand ClusterCode DevBox lifecycle — from launch to teardown
 import { Aside } from '@astrojs/starlight/components';
 
 import ThemedImage from '../../../components/ThemedImage.astro';
-import containersDark from '../../../assets/screenshots/containers-list-dark-20260827.png';
-import containersLight from '../../../assets/screenshots/containers-list-light-20260827.png';
+import containersDark from '../../../assets/screenshots/containers-list-dark-20261223.png';
+import containersLight from '../../../assets/screenshots/containers-list-light-20261223.png';
 
 A **DevBox** in ClusterCode is an isolated development environment that an agent can
 work in — with your repo, tools, and credentials in place. Each DevBox gets its own
@@ -35,7 +35,7 @@ The DevBoxes page shows every DevBox across your workers, with its ticket, branc
   dark={containersDark}
   light={containersLight}
   title="DevBoxes"
-  alt="The DevBoxes page listing running and stopped DevBoxes across workers, each card showing the DevBox name, ticket title, branch, capability badges, CPU/memory/disk usage, host worker, and a terminal launcher."
+  alt="The DevBoxes page listing the DevBoxes across all workers, each card showing the DevBox name and status, its ticket title or image, branch, capability badges, CPU and memory usage, host worker, and buttons to open a terminal, stop it or remove it."
 />
 
 ## Your DevBox outlives your browser

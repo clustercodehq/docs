@@ -6,8 +6,8 @@ description: A Project groups the DevBoxes, runs, and schedules behind one effor
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ThemedImage from '../../../components/ThemedImage.astro';
-import projectDark from '../../../assets/screenshots/project-dashboard-dark-20260827.png';
-import projectLight from '../../../assets/screenshots/project-dashboard-light-20260827.png';
+import projectDark from '../../../assets/screenshots/project-dashboard-dark-20261223.png';
+import projectLight from '../../../assets/screenshots/project-dashboard-light-20261223.png';
 
 A **Project** is the workspace dashboard for one thing you're working on — *the
 billing refactor*, *the v2 migration*, *the flaky-test cleanup*. Instead of
@@ -26,7 +26,7 @@ dashboard beats scrolling the global lists.
   dark={projectDark}
   light={projectLight}
   title="Project"
-  alt="A project dashboard for one effort: a scoped inbox of notifications for just this project, collapsible sections listing the project's linked DevBoxes, runs, and schedules with create and view actions, and a project-level environment variables section for the vars every launch inherits."
+  alt="A project dashboard for one effort: its description, repository and counts, an inbox of notifications for just this project, collapsible sections for its DevBoxes, runs, schedules, workflows, loops and prototypes with create and view actions, and an environment variables section with the secret values hidden."
 />
 
 ## The project dashboard
@@ -39,8 +39,8 @@ puts everything for that effort on one screen:
   *this* effort: a run needs your input, a run completed or failed, a schedule
   was skipped, a DevBox was created or started. This is the "what needs me,
   here" view, without the noise of every other thing you're running.
-- **DevBoxes / Runs / Schedules** — three collapsible sections listing the
-  project's resources, each with **create** and **view** actions. Start a new
+- **DevBoxes / Agent Runs / Schedules / Workflows / Loops / Prototypes** — a
+  collapsible section for each, listing the project's resources, each with **create** and **view** actions. Start a new
   run, add a schedule, or launch a DevBox right from the dashboard and it's
   linked to the project automatically.
 - **Environment variables** — project-level env vars injected into every
