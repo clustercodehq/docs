@@ -5,7 +5,6 @@ description: What one ClusterCode account can run at once — workers, DevBoxes,
 
 import { Aside } from '@astrojs/starlight/components';
 import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
-import BetaTag from '../../../components/BetaTag.astro';
 
 ClusterCode runs on **your own machines** and **your own AI key**, so the limits
 on an account are about how much can be going at once: how many workers are
@@ -37,16 +36,16 @@ A few notes:
 - **[Projects](/concepts/projects)** counts **active** projects only. Archived
   projects are inert and don't use a slot, so you can keep history without
   spending against the limit.
-- **[Active prototypes](/concepts/prototyping)** <BetaTag feature="prototypes" /> is a **per-user** cap on
+- **[Active prototypes](/concepts/prototyping)** is a **per-user** cap on
   how many prototype races can be **in flight** (contenders still working or
   queued) at once. A finished prototype frees its slot immediately — its preview
   DevBoxes staying alive doesn't count against this cap.
-- **[Contenders per prototype](/concepts/prototyping)** <BetaTag feature="prototypes" /> is how many
+- **[Contenders per prototype](/concepts/prototyping)** is how many
   engine+model pairs a single prototype may race. It's checked when you create
   the prototype. Concurrency across those contenders is still governed by
   **Concurrent runs** — extra contenders queue and start automatically as run
   slots free.
-- **[Active Workflows](/concepts/workflows)** <BetaTag feature="workflows" /> caps workflow **runs** in
+- **[Active Workflows](/concepts/workflows)** caps workflow **runs** in
   flight, not how many workflows you have drawn. Saving definitions is unlimited.
 - **Schedule cadence floor** is the shortest gap allowed between two firings of
   one [schedule](/concepts/schedules#limits).

@@ -4,7 +4,6 @@ description: Draw a graph of agent runs, loops, prototypes, decisions and human 
 ---
 
 import { Aside } from '@astrojs/starlight/components';
-import BetaAside from '../../../components/BetaAside.astro';
 import ThemedImage from '../../../components/ThemedImage.astro';
 import canvasDark from '../../../assets/screenshots/workflow-canvas-dark-20261223.png';
 import canvasLight from '../../../assets/screenshots/workflow-canvas-light-20261223.png';
@@ -22,11 +21,6 @@ Where a [Run](/concepts/runs) is one agent doing one thing, and a
 [Loop](/concepts/loops) is one agent iterating until a verifier agrees, a
 workflow is the thing that puts several of those in a row and decides what
 happens next based on how each one turned out.
-
-<BetaAside feature="workflows">
-Workflows is in beta. The core flow is solid, but the experience is still
-evolving — expect changes as we refine it.
-</BetaAside>
 
 ## The canvas
 

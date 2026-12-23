@@ -4,14 +4,12 @@ description: Draw your first workflow graph — a run, a decision that routes on
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
-import BetaAside from '../../../components/BetaAside.astro';
 
 This guide walks through drawing your first [Workflow](/concepts/workflows) — a
 graph of agent work with explicit, labelled branches — and firing it.
 
-<BetaAside feature="workflows">Workflows is in beta. The
-[cap](/reference/limits) is on concurrently active workflow *runs*, not
-on how many workflows you save.</BetaAside>
+The [cap](/reference/limits) is on concurrently active workflow *runs*, not on
+how many workflows you save.
 
 **Prerequisites:** a connected [worker](/concepts/workers) and a repository for
 the workflow to work on.

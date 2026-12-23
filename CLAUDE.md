@@ -16,7 +16,7 @@ Content is MDX under `src/content/docs/`.
 | Sidebar group icons | `nav-icons.generated.css` via `scripts/generate-nav-icons.mjs` |
 
 `menuTree(pathname)` returns the nested tree for the mobile menu sheet with
-`badge` and `current` already resolved — the sheet renders a Beta chip because
+`badge` and `current` already resolved — the sheet renders a chip because
 the item has a badge in `nav`, never because the component restates it.
 
 Adding a page means **one** edit in `src/nav.mjs`. Never add a nav entry

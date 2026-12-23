@@ -4,7 +4,6 @@ description: Race several agents on one brief — write a prompt worth comparing
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
-import BetaAside from '../../../components/BetaAside.astro';
 import ThemedImage from '../../../components/ThemedImage.astro';
 import compareDark from '../../../assets/screenshots/prototype-compare-dark-20261223.png';
 import compareLight from '../../../assets/screenshots/prototype-compare-light-20261223.png';
@@ -13,9 +12,8 @@ This guide walks through creating your first [Prototype](/concepts/prototyping) 
 one prompt raced across several engine+model contenders, compared side by side,
 with the winner promoted to a pull request.
 
-<BetaAside feature="prototypes">Prototyping is in beta. See
-[Limits](/reference/limits) for the caps on active prototypes and
-contenders.</BetaAside>
+See [Limits](/reference/limits) for the caps on active prototypes and
+contenders.
 
 **Prerequisites:** a connected [worker](/concepts/workers), and a
 GitHub personal access token saved in Settings **for the promote step** — the

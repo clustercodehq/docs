@@ -68,7 +68,7 @@ pnpm preview   # preview the production build locally
    | Sidebar group icons | `generate-nav-icons.mjs` → `nav-icons.generated.css` |
 
    The mobile menu nests: each section expands in place to reveal its pages,
-   with the current section already open. Beta chips and the current-page
+   with the current section already open. Badge chips and the current-page
    highlight come from the same entry — nothing is restated per surface.
 
    Do **not** add nav entries directly to `astro.config.mjs` or to any

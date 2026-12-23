@@ -28,8 +28,6 @@
  * Item fields: label, slug, desc (palette subtitle), badge (sidebar only).
  */
 
-const beta = { text: 'Beta', variant: 'default', class: 'beta-badge' };
-
 export const nav = [
   {
     label: 'Getting Started',
@@ -85,11 +83,11 @@ export const nav = [
       { label: 'Nova', slug: 'concepts/nova', desc: 'The coordinator behind every run' },
       { label: 'Schedules', slug: 'concepts/schedules', desc: 'Recurring autonomous cron jobs' },
       { label: 'Runs', slug: 'concepts/runs', desc: 'On-demand agent jobs you can steer' },
-      { label: 'Loops', slug: 'concepts/loops', desc: 'Run-until-verified standing goals', badge: beta },
-      { label: 'How a Loop run works', slug: 'concepts/loop-run-lifecycle', desc: 'Anatomy of a loop iteration', badge: beta },
-      { label: 'Prototyping', slug: 'concepts/prototyping', desc: 'Race agents on the same brief', badge: beta },
-      { label: 'Workflows', slug: 'concepts/workflows', desc: 'Draw a graph of runs, loops and approvals', badge: beta },
-      { label: 'How a Prototype race works', slug: 'concepts/prototype-race-lifecycle', desc: 'Anatomy of a prototype race', badge: beta },
+      { label: 'Loops', slug: 'concepts/loops', desc: 'Run-until-verified standing goals' },
+      { label: 'How a Loop run works', slug: 'concepts/loop-run-lifecycle', desc: 'Anatomy of a loop iteration' },
+      { label: 'Prototyping', slug: 'concepts/prototyping', desc: 'Race agents on the same brief' },
+      { label: 'Workflows', slug: 'concepts/workflows', desc: 'Draw a graph of runs, loops and approvals' },
+      { label: 'How a Prototype race works', slug: 'concepts/prototype-race-lifecycle', desc: 'Anatomy of a prototype race' },
       { label: 'Multi-Agent Runs', slug: 'guides/multi-agent-runs', desc: 'A team of agents in one run' },
       { label: 'Engines', slug: 'concepts/subagents', desc: 'Claude Code, Codex and Copilot' },
     ],
@@ -152,9 +150,9 @@ export const nav = [
       { label: 'Launch from Ticket', slug: 'guides/launch-from-ticket', desc: 'Start a DevBox from an issue' },
       { label: 'Automate recurring work', slug: 'guides/recurring-work', desc: 'Three copy-paste Schedule recipes' },
       { label: 'Explore your fleet in the Observatory', slug: 'guides/explore-observatory', desc: 'Walkthrough of the galaxy view' },
-      { label: 'Create a Loop', slug: 'guides/create-a-loop', desc: 'Set up a run-until-verified loop', badge: beta },
-      { label: 'Create a Prototype', slug: 'guides/create-a-prototype', desc: 'Race contenders and promote a winner', badge: beta },
-      { label: 'Create a Workflow', slug: 'guides/create-a-workflow', desc: 'Draw a graph and fire it as one unit', badge: beta },
+      { label: 'Create a Loop', slug: 'guides/create-a-loop', desc: 'Set up a run-until-verified loop' },
+      { label: 'Create a Prototype', slug: 'guides/create-a-prototype', desc: 'Race contenders and promote a winner' },
+      { label: 'Create a Workflow', slug: 'guides/create-a-workflow', desc: 'Draw a graph and fire it as one unit' },
       { label: 'Custom Containerfile', slug: 'guides/custom-containerfile', desc: 'Build your own runtime' },
       { label: 'Build from DevBox', slug: 'guides/build-image-from-container', desc: 'Snapshot a DevBox into an image' },
       // These two are the pair a reader has to tell apart — the assistant you
@@ -308,7 +306,7 @@ export function menuGroups() {
  * Nested tree for the mobile menu sheet — groups with their pages inside.
  *
  * Carries `badge` and `current` through from the tree so the sheet never
- * re-derives them: a Beta chip appears in the mobile menu because the item has
+ * re-derives them: a chip appears in the mobile menu because the item has
  * a badge in `nav`, and the current page highlights because its slug matches,
  * both decided here rather than restated in the component.
  *
