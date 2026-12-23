@@ -74,6 +74,11 @@ export default defineConfig({
     '/guides/ai-credits': '/concepts/byo-subscription/',
     // Renamed: the page lists limits only.
     '/reference/plans-and-limits': '/reference/limits/',
+    // The console links to these two pages; their text is on unmerged branches
+    // (docs/nucleus-guided-home, docs/workflows-concept-and-guide). Remove each
+    // line when its page is published.
+    '/getting-started/talk-to-nucleus': '/getting-started/console/',
+    '/concepts/workflow-run-lifecycle': '/concepts/workflows/',
   },
   integrations: [
     starlight({
