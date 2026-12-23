@@ -5,6 +5,13 @@ description: Draw a graph of agent runs, loops, prototypes, decisions and human 
 
 import { Aside } from '@astrojs/starlight/components';
 import BetaAside from '../../../components/BetaAside.astro';
+import ThemedImage from '../../../components/ThemedImage.astro';
+import canvasDark from '../../../assets/screenshots/workflow-canvas-dark-20261223.png';
+import canvasLight from '../../../assets/screenshots/workflow-canvas-light-20261223.png';
+import runTraceDark from '../../../assets/screenshots/workflow-run-trace-dark-20261223.png';
+import runTraceLight from '../../../assets/screenshots/workflow-run-trace-light-20261223.png';
+import libraryDark from '../../../assets/screenshots/workflow-library-dark-20261223.png';
+import libraryLight from '../../../assets/screenshots/workflow-library-light-20261223.png';
 
 A **Workflow** is a graph you draw. You place nodes — agent runs, loops,
 prototypes, decisions, human approvals — connect them, and save the result as a
@@ -34,7 +41,12 @@ also point backwards — drawn dashed and capped `⟲ max N` — so a
 forever (see [Bounded loop-backs](#bounded-loop-backs)). Save the graph as a
 reusable definition; firing it starts a run.
 
-{/* SCREENSHOT: workflow-canvas — the workflow editor canvas with a handful of connected nodes, a labelled decision branch, and a dashed capped back-edge */}
+<ThemedImage
+  dark={canvasDark}
+  light={canvasLight}
+  title="Edit workflow"
+  alt="The workflow editor canvas: a run node leads to a decision named Regression gate, whose clean branch goes on to a release approval and a deploy, and whose other branch returns to the first node along a dashed edge capped at three passes."
+/>
 
 ## One run, one workspace
 
@@ -226,7 +238,12 @@ If the graph carries a **Human Approval** node, the run stops there and waits
 — its status parks until someone answers, however long that takes — then
 resumes down whichever branch the answer selects.
 
-{/* SCREENSHOT: workflow-run-trace — an in-flight workflow run with the graph coloured by node status and the execution-order timeline alongside it */}
+<ThemedImage
+  dark={runTraceDark}
+  light={runTraceLight}
+  title="Workflow run"
+  alt="A workflow run waiting for a person: the approval question at the top, the graph with finished nodes outlined and the approval node highlighted, and below it the Attempt timeline with one row per node attempt, including the two steps that ran a second time."
+/>
 
 ## Changing a run after it starts
 
@@ -325,7 +342,12 @@ laid out and ready to read. As with the Loop Library, the host axis is left
 blank — worker, DevBox, image, repository travel with your account, not the
 template — so you always fill those in before you can save and fire it.
 
-{/* SCREENSHOT: workflow-library — the docked Workflow Library panel on the Workflows page, showing template cards with tags, a Details toggle and a Use button */}
+<ThemedImage
+  dark={libraryDark}
+  light={libraryLight}
+  title="Workflows"
+  alt="The Workflow Library panel open beside the Workflows list, with the Fix until green template expanded to show its graph, description, tags and guide links, and more templates below it with Details and Use buttons."
+/>
 
 | Template | What it does |
 |---|---|

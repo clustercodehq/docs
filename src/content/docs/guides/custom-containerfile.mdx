@@ -4,6 +4,9 @@ description: Build custom DevBox images for specialized development environments
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import ThemedImage from '../../../components/ThemedImage.astro';
+import editorDark from '../../../assets/screenshots/image-containerfile-editor-dark-20261223.png';
+import editorLight from '../../../assets/screenshots/image-containerfile-editor-light-20261223.png';
 
 The default ClusterCode DevBox image covers general development. For specialized needs, build your own.
 
@@ -86,7 +89,12 @@ placed **after** ClusterCode's own finalize/cleanup step — the build then
 resets back to the non-root `developer` user, so anything your instructions
 left as `root` doesn't leak into the running DevBox.
 
-{/* SCREENSHOT: image-containerfile-editor — the Advanced section on the Build Image page open, showing the Extra Instructions Monaco editor with a few appended RUN lines */}
+<ThemedImage
+  dark={editorDark}
+  light={editorLight}
+  title="Create Image"
+  alt="The Advanced section of the Create Image page, with the Extra Instructions editor holding a few RUN lines that install extra packages and an ENV line."
+/>
 
 Because your instructions run after the base image and its capabilities are
 already assembled, `FROM`, `ENTRYPOINT` and `CMD` directives aren't allowed

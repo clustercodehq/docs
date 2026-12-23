@@ -6,6 +6,11 @@ description: Run-until-verified standing goals — a maker agent iterates, deter
 
 import { Aside } from '@astrojs/starlight/components';
 import BetaAside from '../../../components/BetaAside.astro';
+import ThemedImage from '../../../components/ThemedImage.astro';
+import verdictsDark from '../../../assets/screenshots/loop-detail-verdicts-dark-20261223.png';
+import verdictsLight from '../../../assets/screenshots/loop-detail-verdicts-light-20261223.png';
+import libraryDark from '../../../assets/screenshots/loop-library-dark-20261223.png';
+import libraryLight from '../../../assets/screenshots/loop-library-light-20261223.png';
 
 A **Loop** is a standing goal with a verifiable definition of done. Instead of
 prompting an agent and shepherding it turn by turn, you describe the outcome
@@ -205,7 +210,12 @@ links to its Run so you can open the actual transcript. When a loop says
 "done", you can see exactly why it believes that — and when it says "stuck",
 you can see what it tried.
 
-{/* SCREENSHOT: loop-detail-verdicts — the iteration trail with gate results and the verifier verdict */}
+<ThemedImage
+  dark={verdictsDark}
+  light={verdictsLight}
+  title="Loop"
+  alt="A loop's detail page: attempt 3 of 6 with its cost so far, the goal and its gates, and the iteration timeline. Each iteration shows its duration, cost and commit, every gate's result, and the reason the failing gate or the verifier gave."
+/>
 
 ## Loop Library
 
@@ -223,7 +233,12 @@ because those ids never travel between accounts; you always pick those
 yourself, and the create panel's submit-time validation flags anything still
 a placeholder before it lets you arm.
 
-{/* SCREENSHOT: loop-library — the docked Loop Library panel on the Loops page, showing template cards with tags and a Use this loop button */}
+<ThemedImage
+  dark={libraryDark}
+  light={libraryLight}
+  title="Loops"
+  alt="The Loop Library panel open beside the Loops list, with the Make the suite green template expanded to show its diagram, starting budget, description, goal and the gates that decide when it is done."
+/>
 
 | Template | What it does |
 |---|---|
