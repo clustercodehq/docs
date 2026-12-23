@@ -205,8 +205,8 @@ one that has finished — a run is a record of what was actually executed. To
 change a single run instead, edit its steps from the run page (see
 [Changing a run after it starts](#changing-a-run-after-it-starts)).
 
-The run page shows the graph with each node coloured by status alongside an
-**execution order** timeline: one row per node attempt, with its kind, duration
+The run page shows the graph with each node coloured by status above an
+**Attempt timeline**: one row per node attempt, newest first, with its kind, duration
 and cost, and a link straight into the entity that node produced. Costs roll up
 from those entities to the run total, so a workflow's cost is the real sum of
 the work it did.
@@ -315,7 +315,7 @@ workflow by id, so it always fires the current saved definition.
 
 Drawing a graph from an empty canvas is the slow way to start. The
 **Workflow Library** is a docked panel on the Workflows page — titled
-"Workflow Library", collapsed by default — with 11 curated graphs for common
+"Workflow Library", collapsed by default — with 13 curated graphs for common
 shapes: an issue taken all the way to a merge-ready PR, a tournament between
 two competing approaches, a progressive rollout with auto-rollback. Picking
 one is different from the Loop Library: **Use** navigates you
@@ -332,6 +332,8 @@ template — so you always fill those in before you can save and fire it.
 | **Hello, workflow** | A read-only tour of your repository, then a branch on how it went — the smallest graph that is still a workflow. |
 | **Fix until green** | Do the work, re-check, loop back on failure up to three times, then ask a human before shipping. |
 | **Issue → agent review → your approval** | One agent implements a fix, a fresh agent reviews the diff against the issue, and you approve the resulting PR. |
+| **Plan → review → build → test → ship** | Plans an issue, has a second model review the plan, loops on the implementation until tests and build pass, tests it end to end, then asks you to approve the merge. |
+| **Plan, your gate, build, review, your gate** | Plans an issue and waits for you to approve the plan, loops on the implementation, has a second model review it, then waits for you to approve the merge. Either gate can send the work back. |
 | **Tight loop** | Build and test in one node, gate on the real test command, loop back until it exits 0. |
 | **Triage router** | Reads an issue once, classifies what it really is, then hands it to the right downstream handler. |
 | **Adversarial verification** | One agent builds it, a fresh agent tries to refute it, and the verdict decides whether to redo the work. |
