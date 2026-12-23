@@ -50,6 +50,7 @@ export const nav = [
       { label: 'Account and sign-in', slug: 'getting-started/sign-in', desc: 'Create an account, sign in, join a team' },
       { label: 'Install CLI', slug: 'getting-started/install-cli', desc: 'Install the CLI tool' },
       { label: 'Register a Worker', slug: 'getting-started/register-worker', desc: 'Connect your machine' },
+      { label: 'Find your way around', slug: 'getting-started/console', desc: 'The side menu and the two views' },
       { label: 'Agent sign-in', slug: 'guides/agent-sign-in', desc: 'Sign AI engines into a worker' },
       { label: 'Your first DevBox', slug: 'getting-started/quickstart', desc: 'Get running in 5 minutes' },
     ],
