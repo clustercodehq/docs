@@ -19,6 +19,7 @@ Runs a comprehensive health check on this machine's ClusterCode setup. Checks:
 - **Orchestrator connectivity** — can reach the health endpoint
 - **WSL2** — (Windows only) WSL2 installed with a Linux distro
 - **container runtime** — Podman or Docker installed and running
+- **Resource limits** — (Podman only) Podman can apply the memory, CPU and process limits a DevBox starts with (see below)
 - **Runtime memory** — memory the container runtime can actually see, against host RAM and how many DevBoxes that fits (see below)
 - **Host memory** — memory the host itself still has available, against the floor it needs to stay responsive; warns when the container runtime is holding more than the host can spare (see below)
 - **Disk space** — free space on the drive that holds `~/.clustercode`; warns below 20 GB
@@ -40,6 +41,7 @@ Each check shows a pass/fail/warn status:
   ✓ Registered (your-tenant)
   ✓ Reachable (console.clustercode.io)
   ✓ podman v5.3.1
+  ✓ Podman can apply memory, CPU and process limits
   ✓ Runtime memory: 25.0 GiB of 31.6 GiB host — fits ~5 default (4 GiB) DevBoxes
   ✓ Host memory: 18.3 GiB available of 31.6 GiB
   ✓ Disk: 42.0GB free on C:
@@ -48,6 +50,36 @@ Each check shows a pass/fail/warn status:
 ```
 
 Icons: **✓** pass, **✗** fail, **⚠** warning. Disk space, runtime disk and memory use warnings (⚠) instead of failures — they won't block you but indicate potential issues.
+
+### Resource limits
+
+Every DevBox starts with a memory limit. Some Podman machines can't apply one:
+they run and build images, but every DevBox fails to start. This check fails
+when that's the case:
+
+```
+DevBoxes cannot start: Podman cannot apply memory limits (no `memory` cgroup controller)
+```
+
+It's most often an older Podman machine on Windows. Updating Podman doesn't
+change a machine you already have, so the fix is a new one:
+
+1. Update WSL with `wsl --update` (2.5.1 or newer) and Podman (6.2 or newer).
+2. Create a second machine and make it the default:
+
+   ```bash
+   podman machine stop
+   podman machine init clustercode
+   podman machine start clustercode
+   podman system connection default clustercode
+   ```
+
+3. Run `clustercode doctor` again, then restart the worker.
+
+Your old machine is kept. Its images, DevBoxes and agent sign-ins stay in it and
+don't appear in the new one, so don't remove it until you no longer need them.
+`clustercode onboard` prints these steps but never creates or removes a machine
+for this.
 
 ### Runtime memory
 
