@@ -1,0 +1,57 @@
+---
+title: clustercode plugin
+description: Install the ClusterCode plugin for Claude Code, and keep it up to date.
+---
+
+## Usage
+
+```bash
+clustercode plugin install
+```
+
+## `install`
+
+Installs the ClusterCode plugin in [Claude Code](https://code.claude.com/docs/en/setup)
+on this computer, for all your projects. Claude Code must be installed already.
+
+Then restart Claude Code and tell it "log in to ClusterCode". Your browser opens
+for the sign-in.
+
+## What the plugin does
+
+| Skill | Use it to |
+|-------|-----------|
+| `/clustercode:login` | Sign in through the browser. Several accounts can be saved |
+| `/clustercode:setup` | Check the account, then create or link the project |
+| `/clustercode:workflow` | Create, compare, import and export workflows |
+| `/clustercode:run` | Start a workflow or a schedule |
+| `/clustercode:status` | See runs, failures and open gates, and answer a gate |
+| `/clustercode:resume` | Continue a run that waits at a gate on this computer |
+| `/clustercode:install` | Install or update the plugin on another computer over SSH |
+
+You can also ask in your own words, such as "what is waiting for me in ClusterCode?".
+
+## Update
+
+Run `clustercode plugin install` again. Claude Code does not update the plugin by
+itself unless you turn on auto-update for the `clustercode` marketplace under
+`/plugin`.
+
+## Remove
+
+```bash
+claude plugin uninstall clustercode@clustercode
+```
+
+## When it fails
+
+The command exits with an error and shows what Claude Code said.
+
+- **Claude Code was not found, or did not start.** Install it, or open a new
+  terminal if you just did, and check that `claude --version` works.
+- **A download failed.** Claude Code needs to reach `raw.githubusercontent.com`,
+  `github.com` and `release-assets.githubusercontent.com` over HTTPS.
+- **The marketplace is not allowed.** Your organization limits which plugins
+  Claude Code can install. Ask its administrator to allow
+  `https://raw.githubusercontent.com/clustercodehq/dist/claude-plugin/marketplace.json`.
+- **Anything else.** Run `claude update` and try again.
