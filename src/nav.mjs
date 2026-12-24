@@ -188,6 +188,7 @@ export const nav = [
       { label: 'config', slug: 'cli/config', desc: 'View and set configuration' },
       { label: 'status', slug: 'cli/status', desc: 'Check worker status' },
       { label: 'machine', slug: 'cli/machine', desc: 'Reclaim runtime disk space on Windows' },
+      { label: 'plugin', slug: 'cli/plugin', desc: 'Install the Claude Code plugin' },
     ],
   },
   {
