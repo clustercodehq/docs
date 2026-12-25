@@ -1,0 +1,157 @@
+---
+/**
+ * The header's theme menu: Light and Dark, then the Claude and Codex pairs —
+ * the same names and swatches as the app's own picker (`ThemeMenu` in
+ * @platform/ui). Rendered inside <docs-theme-toggle>, after its button; the
+ * button calls `__docsThemeMenu()` and each row calls `__docsSetTheme()`
+ * (both below). The paint is `data-theme` + `data-palette` on <html>, see the
+ * end of src/styles/custom.css.
+ */
+---
+
+<div class="theme-menu" role="menu" aria-label="Theme" hidden>
+  <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="light" data-palette-id="">
+    <span class="theme-swatch" aria-hidden="true" style="--sw-bg:#f3f3f3;--sw-accent:#005fb8"></span>
+    <span>Light</span>
+  </button>
+  <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="dark" data-palette-id="">
+    <span class="theme-swatch" aria-hidden="true" style="--sw-bg:#000000;--sw-accent:#569cd6"></span>
+    <span>Dark</span>
+  </button>
+  <div class="theme-menu-rule" role="separator"></div>
+  <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="light" data-palette-id="claude">
+    <span class="theme-swatch" aria-hidden="true" style="--sw-bg:#fafafa;--sw-accent:#b55839"></span>
+    <span>Claude Light</span>
+  </button>
+  <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="light" data-palette-id="codex">
+    <span class="theme-swatch" aria-hidden="true" style="--sw-bg:#f6f6f6;--sw-accent:#0169cc"></span>
+    <span>Codex Light</span>
+  </button>
+  <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="dark" data-palette-id="claude">
+    <span class="theme-swatch" aria-hidden="true" style="--sw-bg:#191919;--sw-accent:#d97757"></span>
+    <span>Claude Dark</span>
+  </button>
+  <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="dark" data-palette-id="codex">
+    <span class="theme-swatch" aria-hidden="true" style="--sw-bg:#181818;--sw-accent:#339cff"></span>
+    <span>Codex Dark</span>
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var menu = document.querySelector('.theme-menu');
+    var button = menu && menu.parentElement.querySelector('.theme-toggle');
+    if (!menu || !button) return;
+    var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitemradio"]'));
+    button.setAttribute('aria-haspopup', 'menu');
+    button.setAttribute('aria-expanded', 'false');
+
+    function mark() {
+      items.forEach(function (el) {
+        var on = el.dataset.mode === root.dataset.theme && el.dataset.paletteId === (root.dataset.palette || '');
+        el.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    function close(refocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      if (refocus) button.focus();
+    }
+    window.__docsThemeMenu = function () {
+      if (!menu.hidden) return close(false);
+      mark();
+      menu.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      (menu.querySelector('[aria-checked="true"]') || items[0]).focus();
+    };
+    items.forEach(function (el) {
+      el.addEventListener('click', function () {
+        window.__docsSetTheme(el.dataset.mode, el.dataset.paletteId);
+        close(true);
+      });
+    });
+    menu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement);
+      var to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : null;
+      if (e.key === 'Escape') { e.stopPropagation(); return close(true); }
+      if (e.key === 'Tab') return close(false);
+      if (to === null) return;
+      e.preventDefault();
+      items[(to + items.length) % items.length].focus();
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (!menu.parentElement.contains(e.target)) close(false);
+    });
+  })();
+</script>
+
+<style>
+  .theme-menu {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    right: 0;
+    z-index: 50;
+    min-width: 11rem;
+    padding: 0.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+  }
+
+  .theme-menu[hidden] {
+    display: none;
+  }
+
+  .theme-menu button {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.625rem;
+    border: none;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--sl-color-text);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .theme-menu button:hover,
+  .theme-menu button:focus-visible,
+  .theme-menu button[aria-checked='true'] {
+    background: var(--sl-color-hairline-light);
+  }
+
+  .theme-menu button:focus-visible {
+    outline: 2px solid var(--docs-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .theme-menu button[aria-checked='true']::after {
+    content: '✓' / '';
+    margin-inline-start: auto;
+    color: var(--docs-focus-ring);
+  }
+
+  .theme-swatch {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--docs-border2);
+    border-radius: 0.25rem;
+    background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-accent) 50%);
+  }
+
+  .theme-menu-rule {
+    height: 1px;
+    margin: 0.25rem 0;
+    background: var(--sl-color-hairline);
+  }
+</style>

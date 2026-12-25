@@ -243,11 +243,11 @@ nav.sidebar a[aria-current='page']::before {
   width: 2px;
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: #005fb8;
+  background: var(--docs-focus-ring);
 }
 
 :root[data-theme='dark'] nav.sidebar a[aria-current='page']::before {
-  background: #569cd6;
+  background: var(--docs-focus-ring);
 }
 
 nav.sidebar li {
@@ -919,11 +919,11 @@ header.header {
    centered stub). Keeps the icon rail's active treatment identical across all
    three apps. */
 .collapsed-icon-item.active {
-  color: #005fb8;
+  color: var(--docs-focus-ring);
 }
 
 :root[data-theme='dark'] .collapsed-icon-item.active {
-  color: #569cd6;
+  color: var(--docs-focus-ring);
 }
 
 .collapsed-icon-item.active::before {
@@ -933,12 +933,12 @@ header.header {
   top: 0;
   width: 2px;
   height: 100%;
-  background: #005fb8;
+  background: var(--docs-focus-ring);
   border-radius: 0 4px 4px 0;
 }
 
 :root[data-theme='dark'] .collapsed-icon-item.active::before {
-  background: #569cd6;
+  background: var(--docs-focus-ring);
 }
 
 .collapsed-logo {
@@ -1494,12 +1494,12 @@ html.theme-transition *::after {
 
 /* Active = icon + text blue, no border, no bg tint (mobile pattern). */
 .bottom-nav-menu-item.active {
-  color: #005fb8;
+  color: var(--docs-focus-ring);
   background: transparent;
 }
 
 :root[data-theme='dark'] .bottom-nav-menu-item.active {
-  color: #569cd6;
+  color: var(--docs-focus-ring);
 }
 
 .bottom-nav-menu-item svg {
@@ -1581,12 +1581,12 @@ html.theme-transition *::after {
 
 /* Active = text blue only, matching the portal's mobile rows. */
 .bn-subitem.current {
-  color: #005fb8;
+  color: var(--docs-focus-ring);
   font-weight: 600;
 }
 
 :root[data-theme='dark'] .bn-subitem.current {
-  color: #569cd6;
+  color: var(--docs-focus-ring);
 }
 
 .bn-subitem-label {
@@ -1604,4 +1604,145 @@ html.theme-transition *::after {
 .bn-group-row:focus-visible {
   outline: 2px solid var(--docs-focus-ring, #005fb8);
   outline-offset: -2px;
+}
+
+/* ============================================================
+   CLAUDE AND CODEX THEMES — the same four themes the app and the site have
+   (@platform/ui theme.css, `claude-light` … `codex-dark`). `data-theme` stays
+   'light' | 'dark', which Starlight and every rule above read; the palette is a
+   second attribute on <html>, set before first paint by the head script in
+   astro.config.mjs and picked in ThemeMenu.astro. Values are hand-mirrored.
+   ============================================================ */
+:root[data-palette='claude'][data-theme='light'] {
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #fafafa;
+  --sl-color-bg-sidebar: #fafafa;
+  --sl-color-hairline-light: #f3f3f3;
+  --sl-color-hairline: #e0e0e0;
+  --sl-color-white: #191919;
+  --sl-color-gray-1: #191919;
+  --sl-color-gray-2: #666666;
+  --sl-color-gray-3: #666666;
+  --sl-color-gray-4: #e0e0e0;
+  --sl-color-gray-5: #f3f3f3;
+  --sl-color-gray-6: #fafafa;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: rgba(186, 91, 60, 0.1);
+  --sl-color-accent: #b55839;
+  --sl-color-accent-high: #7d3b25;
+  --sl-color-text: #191919;
+  --sl-color-text-accent: #b55839;
+  --docs-green: #b55839;
+  --docs-border2: #c2c2c2;
+  --docs-surface: #ffffff;
+  --docs-muted: #666666;
+  --docs-focus-ring: #b55839;
+  --signup-text: #ffffff;
+  --docs-field: #f3f3f3;
+}
+:root[data-palette='claude'][data-theme='dark'] {
+  --sl-color-bg: #191919;
+  --sl-color-bg-nav: #1f1f1f;
+  --sl-color-bg-sidebar: #1f1f1f;
+  --sl-color-hairline-light: #2a2a2a;
+  --sl-color-hairline: #353535;
+  --sl-color-white: #efefef;
+  --sl-color-gray-1: #efefef;
+  --sl-color-gray-2: #9c9c9c;
+  --sl-color-gray-3: #9c9c9c;
+  --sl-color-gray-4: #353535;
+  --sl-color-gray-5: #1f1f1f;
+  --sl-color-gray-6: #191919;
+  --sl-color-black: #191919;
+  --sl-color-accent-low: rgba(217, 119, 87, 0.14);
+  --sl-color-accent: #d97757;
+  --sl-color-accent-high: #f0b8a4;
+  --sl-color-text: #efefef;
+  --sl-color-text-accent: #d97757;
+  --docs-green: #d97757;
+  --docs-border2: #444444;
+  --docs-surface: #1f1f1f;
+  --docs-muted: #9c9c9c;
+  --docs-focus-ring: #d97757;
+  --signup-text: #000000;
+  --docs-field: #303030;
+}
+:root[data-palette='codex'][data-theme='light'] {
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #f6f6f6;
+  --sl-color-bg-sidebar: #f6f6f6;
+  --sl-color-hairline-light: #eaeaeb;
+  --sl-color-hairline: #e4e4e5;
+  --sl-color-white: #1a1c1f;
+  --sl-color-gray-1: #1a1c1f;
+  --sl-color-gray-2: #606163;
+  --sl-color-gray-3: #606163;
+  --sl-color-gray-4: #e4e4e5;
+  --sl-color-gray-5: #eaeaeb;
+  --sl-color-gray-6: #f6f6f6;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: rgba(1, 105, 204, 0.09);
+  --sl-color-accent: #0169cc;
+  --sl-color-accent-high: #003f7a;
+  --sl-color-text: #1a1c1f;
+  --sl-color-text-accent: #0169cc;
+  --docs-green: #0169cc;
+  --docs-border2: #cdcdcd;
+  --docs-surface: #ffffff;
+  --docs-muted: #606163;
+  --docs-focus-ring: #0169cc;
+  --signup-text: #ffffff;
+  --docs-field: #eaeaeb;
+}
+:root[data-palette='codex'][data-theme='dark'] {
+  --sl-color-bg: #181818;
+  --sl-color-bg-nav: #141414;
+  --sl-color-bg-sidebar: #141414;
+  --sl-color-hairline-light: #2a2a2a;
+  --sl-color-hairline: #3c3c3c;
+  --sl-color-white: #dfdfdf;
+  --sl-color-gray-1: #dfdfdf;
+  --sl-color-gray-2: #bcbcbc;
+  --sl-color-gray-3: #bcbcbc;
+  --sl-color-gray-4: #3c3c3c;
+  --sl-color-gray-5: #141414;
+  --sl-color-gray-6: #181818;
+  --sl-color-black: #181818;
+  --sl-color-accent-low: rgba(51, 156, 255, 0.14);
+  --sl-color-accent: #339cff;
+  --sl-color-accent-high: #99ceff;
+  --sl-color-text: #dfdfdf;
+  --sl-color-text-accent: #339cff;
+  --docs-green: #339cff;
+  --docs-border2: #4f4f4f;
+  --docs-surface: #141414;
+  --docs-muted: #bcbcbc;
+  --docs-focus-ring: #339cff;
+  --signup-text: #000000;
+  --docs-field: #2d2d2d;
+}
+
+:root[data-palette][data-theme] .expressive-code {
+  --ec-codeBg: var(--docs-surface);
+  --ec-codeBorder: var(--sl-color-hairline);
+  --ec-brdCol: var(--sl-color-hairline);
+  --ec-frm-edTabBarBg: var(--sl-color-bg-nav);
+  --ec-frm-trmTtbBg: var(--sl-color-bg-nav);
+  --ec-frm-trmTtbBrdBtmCol: var(--sl-color-hairline);
+}
+
+/* The search field and its key hint carry literal greys per mode. */
+:root[data-palette][data-theme] :is(site-search button, starlight-search button, .search-trigger, .search-kbd) {
+  background-color: var(--docs-field) !important;
+  border-color: var(--sl-color-hairline) !important;
+  color: var(--docs-muted) !important;
+}
+
+/* Plain grounds, as in the two desktop apps: no brand halos behind the page. */
+:root[data-palette] .agent-mesh-orbs {
+  display: none;
+}
+
+:root[data-palette][data-theme][data-has-hero] .card {
+  background-color: var(--sl-color-bg-nav) !important;
 }
