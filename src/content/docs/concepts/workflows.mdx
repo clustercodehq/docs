@@ -57,6 +57,23 @@ The DevBox is created by the first node that needs one and handed down the graph
 from there. You can also **pin** a workflow to an existing DevBox, in which case
 every run works in that same persistent environment instead of a fresh one.
 
+When a run ends, its DevBox is stopped and kept. To have it deleted instead, end the
+workflow with an Agent Run step that asks for it by the tool's name, for example: *"Delete
+this run's DevBox with `remove_container`."* A step whose instructions do not name the tool
+cannot do it. The DevBox goes once the whole run has completed.
+
+It is kept, and the run's Overview says why, when:
+
+- the run fails or is stopped, so you can look at the work;
+- something in it is not committed and pushed, or that cannot be checked. A Windows DevBox
+  cannot be checked;
+- another run works in it, or somebody has its terminal or display open;
+- it is your last DevBox on that machine and you switched off keeping your agent sign-ins,
+  which would go with it.
+
+Only a DevBox the run launched itself can be deleted this way, never one the workflow is
+pinned to. Files outside a repository are not checked, and go with the DevBox.
+
 ## The six node kinds
 
 Three kinds **do work**. Each one produces its own entity, with its own page you
