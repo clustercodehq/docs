@@ -1,5 +1,6 @@
 ---
 import CommandPalette from './CommandPalette.astro';
+import ThemeMenu from './ThemeMenu.astro';
 import Logo from './Logo.astro';
 import { primaryNav, activeGroupLabel } from '../nav.mjs';
 
@@ -87,7 +88,7 @@ const activeNav = activeGroupLabel(pathname);
       <kbd class="search-kbd">Ctrl K</kbd>
     </button>
     <docs-theme-toggle>
-      <button class="theme-toggle" aria-label="Toggle theme" onclick="window.__docsToggleTheme && window.__docsToggleTheme()">
+      <button class="theme-toggle" aria-label="Toggle theme" onclick="window.__docsThemeMenu && window.__docsThemeMenu()">
         <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
           <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
@@ -98,6 +99,7 @@ const activeNav = activeGroupLabel(pathname);
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
+      <ThemeMenu />
     </docs-theme-toggle>
     <a href="https://clustercode.io/login" class="header-login">Log in</a>
     <a href="https://clustercode.io/register" class="header-signup">Sign up →</a>
@@ -123,9 +125,8 @@ const activeNav = activeGroupLabel(pathname);
         if (moon) moon.style.display = theme === 'dark' ? 'none' : 'block';
       });
     }
-    window.__docsToggleTheme = function() {
-      var current = getTheme();
-      var next = current === 'dark' ? 'light' : 'dark';
+    // `palette` is '' (the site's own colours), 'claude' or 'codex'; see ThemeMenu.astro.
+    window.__docsSetTheme = function(next, palette) {
       var root = document.documentElement;
       // Cross-fade colors between themes (item 1): add a transient transition
       // class BEFORE flipping data-theme, remove it after ~240ms. No-op under
@@ -136,8 +137,14 @@ const activeNav = activeGroupLabel(pathname);
         root.classList.add('theme-transition');
         window.setTimeout(function() { root.classList.remove('theme-transition'); }, 240);
       }
-      if (typeof localStorage !== 'undefined') localStorage.setItem(storageKey, next);
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(storageKey, next);
+        if (palette) localStorage.setItem('docs-palette', palette);
+        else localStorage.removeItem('docs-palette');
+      }
       root.dataset.theme = next;
+      if (palette) root.dataset.palette = palette;
+      else delete root.dataset.palette;
       if (window.StarlightThemeProvider) window.StarlightThemeProvider.updatePickers(next);
       updateIcons();
     };
@@ -281,6 +288,7 @@ const activeNav = activeGroupLabel(pathname);
   }
 
   docs-theme-toggle {
+    position: relative;
     display: flex;
     align-items: center;
   }

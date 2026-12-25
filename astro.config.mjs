@@ -113,6 +113,8 @@ export default defineConfig({
       // og:title/og:description via its own frontmatter `head` (see
       // src/content/docs/index.mdx) so it shows the fixed share message.
       head: [
+        // The Claude / Codex palette, set before first paint (ThemeMenu.astro).
+        { tag: 'script', content: "(function(){try{var p=localStorage.getItem('docs-palette');if(p==='claude'||p==='codex')document.documentElement.dataset.palette=p}catch(e){}})();" },
         {
           tag: 'meta',
           attrs: { property: 'og:image', content: 'https://docs.clustercode.io/og-card.png' },
