@@ -62,7 +62,7 @@ workflow with an Agent Run step that asks for it by the tool's name, for example
 this run's DevBox with `remove_container`."* A step whose instructions do not name the tool
 cannot do it. The DevBox goes once the whole run has completed.
 
-It is kept, and the run's Overview says why, when:
+It is kept, and the run's **Details** tab says why, when:
 
 - the run fails or is stopped, so you can look at the work;
 - something in it is not committed and pushed, or that cannot be checked. A Windows DevBox
@@ -279,10 +279,11 @@ change a single run instead, edit its steps from the run page (see
 [Changing a run after it starts](#changing-a-run-after-it-starts)).
 
 The run page has two boxes: the graph, and a panel beside it. The line above the graph
-says what is happening now, what needs an answer, or why the run ended. The panel shows
-the step you choose, and the run as a whole while you choose none: its details, inputs,
-DevBoxes, cost and **History**, one row per attempt, newest first. Costs roll up from the
-steps to the run total, so a workflow's cost is the real sum of the work it did.
+says what is happening now, what needs an answer, or why the run ended. The panel's
+**Details** tab shows the run: its details, inputs, DevBoxes, cost and **History**, one row
+per attempt, newest first. Press a step and it gets a section of its own at the top of that
+tab, with the run's details still below it. **Open in the Run tab** there takes you to the
+step's conversation. Costs roll up from the steps to the run total, so a workflow's cost is the real sum of the work it did.
 
 The definition page keeps the full **run history** for that workflow, and while
 one is in flight it carries a live banner through to it.
