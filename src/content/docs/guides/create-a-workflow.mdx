@@ -94,15 +94,15 @@ fix it if it didn't, and ask a human before shipping.
 8. **Run it, and watch.**
 
    Press **▶ Run now**. The definition page grows a live banner; follow it into
-   the run trace and watch the graph colour node by node as the run walks it.
+   the run page and watch the graph as the run walks it.
 
-   When it reaches your approval node the run status becomes **Awaiting input**
-   and stops. Answer it, and the run takes the branch matching your answer.
+   When it reaches your approval node the run reads **Needs you**
+   and stops. Press **Answer** in the line above the graph, choose, and the run takes the branch matching your answer.
 
 9. **Drill into any node.**
 
-   Every work node in the trace links to the entity it produced — the agent
-   run's full transcript, the loop's iterations, the prototype's contenders. A
+   Click a node: the panel shows its live run, with a message box, and links to
+   the entity it produced — the agent run's full transcript, the loop's iterations, the prototype's contenders. A
    workflow doesn't hide what it did; it's the same pages you'd get if you had
    started each piece by hand.
 
@@ -127,6 +127,12 @@ different execution from the same definition — a different set of nodes, a
 different trace, its own cost. That is the difference between a workflow and a
 script: the graph encodes every path the work is allowed to take, and each run
 picks one based on what actually happened and what you decided.
+
+## Use it inside another workflow
+
+Once this workflow works on its own, it can be a step of another: open that one, add
+**Workflow** from the palette and choose it. See
+[A workflow as a step](/concepts/workflows#a-workflow-as-a-step).
 
 ## Next steps
 

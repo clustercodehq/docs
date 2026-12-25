@@ -13,7 +13,7 @@ import libraryDark from '../../../assets/screenshots/workflow-library-dark-20261
 import libraryLight from '../../../assets/screenshots/workflow-library-light-20261223.png';
 
 A **Workflow** is a graph you draw. You place nodes — agent runs, loops,
-prototypes, decisions, human approvals — connect them, and save the result as a
+prototypes, decisions, human approvals, other workflows — connect them, and save the result as a
 reusable definition. Firing it starts a **workflow run**, which walks the graph
 one node at a time.
 
@@ -25,10 +25,11 @@ happens next based on how each one turned out.
 ## The canvas
 
 You build a workflow on a blank canvas. Drag on the nodes you need — Agent
-Run, Loop and Prototype to do work; Decision and Human Approval to route —
+Run, Loop and Prototype to do work, Workflow to do all the steps of another
+workflow, Decision and Human Approval to route —
 and connect them with edges. A work node takes exactly one outgoing
 connection; only a Decision or Approval fans out, one edge per labelled
-branch it can produce (see [The five node kinds](#the-five-node-kinds) and
+branch it can produce (see [The six node kinds](#the-six-node-kinds) and
 [How a Decision decides](#how-a-decision-decides) below). A connection can
 also point backwards — drawn dashed and capped `⟲ max N` — so a
 "review failed → fix → review again" cycle is expressible without running
@@ -56,7 +57,7 @@ The DevBox is created by the first node that needs one and handed down the graph
 from there. You can also **pin** a workflow to an existing DevBox, in which case
 every run works in that same persistent environment instead of a fresh one.
 
-## The five node kinds
+## The six node kinds
 
 Three kinds **do work**. Each one produces its own entity, with its own page you
 can open and read exactly as if you had started it by hand.
@@ -66,6 +67,9 @@ can open and read exactly as if you had started it by hand.
 | **Agent Run** | One autonomous agent run against a prompt | a [Run](/concepts/runs) |
 | **Loop** | Iterates until an independent verifier approves | a [Loop](/concepts/loops) |
 | **Prototype** | Races several engine+model variants on one brief | a [Prototype](/concepts/prototyping) |
+
+One kind is **a workflow of its own**. It does every step of another saved
+workflow, right here in this run: see [A workflow as a step](#a-workflow-as-a-step).
 
 Two kinds **route**. They do no work themselves; they decide where the run goes
 next.
@@ -77,7 +81,7 @@ next.
 
 ### One exit, unless it routes
 
-An Agent Run, a Loop and a Prototype each take **exactly one** outgoing
+An Agent Run, a Loop, a Prototype and a Workflow each take **exactly one** outgoing
 connection. Only Decision and Approval nodes fan out, onto as many labelled
 branches as you draw.
 
@@ -161,7 +165,7 @@ Two things to get right:
 
 <Aside type="tip" title="Check where it ran">
 Every Command decision records the directory it used. Open the run, expand the
-decision on the timeline, and read the **Ran in** line. If a command that passes
+decision's verdict in the History, and read the **Ran in** line. If a command that passes
 by hand fails here, that line is the first thing to check — it is usually
 pointing at a repository you did not mean.
 </Aside>
@@ -169,7 +173,7 @@ pointing at a repository you did not mean.
 ## Routing vocabularies
 
 A **Status** decision offers the branch labels that its predecessor can actually
-produce — and those differ by node kind, because the three kinds have genuinely
+produce — and those differ by node kind, because the kinds have genuinely
 different outcomes. The canvas offers you the right set as one-click chips; you
 never have to remember them.
 
@@ -178,6 +182,7 @@ never have to remember them.
 | **Agent Run** | `completed` · `failed` · `skipped` · `stopped` |
 | **Loop** | `verified` · `needs_owner` · `budget_exhausted` · `no_progress` · `circuit_broken` · `error` · `user_cancelled` |
 | **Prototype** | `completed` · `failed` · `cancelled` · `archived` |
+| **Workflow** | `completed` · `failed` |
 
 A loop's labels are its **stop reasons**, because a loop has no other verdict to
 report — "why did you stop" *is* its outcome. That is what makes
@@ -187,6 +192,51 @@ Every routing node also accepts a **`default`** branch, which catches anything
 the other labels did not match. If a result matches no branch and there is no
 `default`, the run fails rather than quietly stopping — a graph that silently
 does nothing is worse than one that tells you it has a hole.
+
+## A workflow as a step
+
+A step can be another workflow. If you have one workflow that develops and one that
+deploys, the last step of Develop can be Deploy: you draw the deploy steps once, and a
+change to Deploy reaches every workflow that uses it.
+
+Add **Workflow** from the palette and choose one of your workspace's active workflows.
+Its box shows the steps inside it in small. Press it to look inside; **Back to …** or
+`Esc` brings you out again. The steps inside are edited in that workflow, which its
+panel links to.
+
+**It works in the same place.** The inner workflow uses the DevBox, branch, repository,
+project and machine of the workflow around it, so Deploy sees the code that was just
+written. Its own settings for those apply only when you start it by itself. Where they
+differ, the panel says so: "Deploy is set to run on X. Inside Develop it runs on Y." If
+Deploy belongs to another project, the panel names the environment variables that project
+has and this one lacks.
+
+**Its inputs are filled in on the step.** Give each one a fixed value or one of the outer
+workflow's own inputs. A required input left empty stops the save. `repoUrl` is not a
+field to fill in: it is always the repository the run uses.
+
+**It is one run.** One entry in every list, one cost, one Stop, one notification when it
+starts and one when it ends. A run keeps the version of Deploy it started with; the next
+run uses the changes.
+
+**How it ends decides what comes next.** The step is `completed` when the inner workflow
+reached its own end, and `failed` when a step in it failed with nothing drawn for that, when
+an answer matched no branch, or when a loop-back was used up. Put a **Status** decision
+after it to route on the two. Without one, a failure inside fails the workflow around it.
+Two endings always end the whole run: a step that could not be started at all, and an
+approval nobody answered in time with no timeout branch.
+
+| Limit | |
+|---|---|
+| Depth | 3 workflows, the one you start included |
+| Steps, all put together | 100 |
+| Steps in one workflow | 20 |
+| Inside itself | never, at any depth |
+
+These are checked when you save and again at every start, because Deploy may have changed
+since. A start that is refused names the step and the reason. Archiving or deleting a
+workflow that others use is allowed; the dialog lists them, and they refuse to start until
+their step points at another workflow.
 
 ## Bounded loop-backs
 
@@ -211,11 +261,11 @@ one that has finished — a run is a record of what was actually executed. To
 change a single run instead, edit its steps from the run page (see
 [Changing a run after it starts](#changing-a-run-after-it-starts)).
 
-The run page shows the graph with each node coloured by status above an
-**Attempt timeline**: one row per node attempt, newest first, with its kind, duration
-and cost, and a link straight into the entity that node produced. Costs roll up
-from those entities to the run total, so a workflow's cost is the real sum of
-the work it did.
+The run page has two boxes: the graph, and a panel beside it. The line above the graph
+says what is happening now, what needs an answer, or why the run ended. The panel shows
+the step you choose, and the run as a whole while you choose none: its details, inputs,
+DevBoxes, cost and **History**, one row per attempt, newest first. Costs roll up from the
+steps to the run total, so a workflow's cost is the real sum of the work it did.
 
 The definition page keeps the full **run history** for that workflow, and while
 one is in flight it carries a live banner through to it.
@@ -224,19 +274,39 @@ one is in flight it carries a live banner through to it.
 
 A firing walks the graph **one node at a time**, all of it in the run's one
 shared DevBox on its one branch — the same workspace every node before it has
-been writing to. Open the run and you watch that walk happen: each node lights
-up as it starts, and finishes into whichever status its kind can produce
-before the run moves to whatever the graph says comes next.
+been writing to. Open the run and you watch that walk happen: the step in progress has a
+moving outline, a dot travels the line when the run moves on, and the path it took stays
+lit. Steps it has not reached are dimmed.
+
+- **Follow** keeps the graph and the panel on the step in progress. Moving the graph
+  yourself turns it off. It never takes a panel away while you are writing in it.
+- **Only this path** hides the steps the run did not use.
+- Press a **Workflow** step to go into it. The address in your browser names the step that
+  is open, so a link or a reload opens the same one.
+- Either box can fill the page or fold to a narrow rail that shows the state. On a phone the
+  panel is a sheet over the graph.
+
+A step reads as one of these, and so does the run, wherever it is listed:
+
+| | |
+|---|---|
+| **Needs you** | An approval or a question waits for an answer |
+| **Working** | A step is being done, or a decision is being made |
+| **Waiting** | Queued: for a free place, a machine or a DevBox |
+| **No reply** | An approval's time ran out and nothing was drawn for that |
+| **Failed** | It failed |
+| **Stopped** | Somebody stopped it |
+| **Done** | It finished |
 
 If the graph carries a **Human Approval** node, the run stops there and waits
-— its status parks until someone answers, however long that takes — then
+— it reads **Needs you** until someone answers, however long that takes — then
 resumes down whichever branch the answer selects.
 
 <ThemedImage
   dark={runTraceDark}
   light={runTraceLight}
   title="Workflow run"
-  alt="A workflow run waiting for a person: the approval question at the top, the graph with finished nodes outlined and the approval node highlighted, and below it the Attempt timeline with one row per node attempt, including the two steps that ran a second time."
+  alt="A workflow run waiting for a person: the line above the graph reads Needs you, the path taken is lit up to the step Deploy, and the panel beside it asks the approval's question with its two answers."
 />
 
 ## Changing a run after it starts
@@ -270,7 +340,7 @@ timeline records a marker:
 
 If the run reaches that step before you save, the edit is refused and the
 dialog tells you to restart from the step instead. Edits apply one step at a
-time. A step the run has already passed can't be edited this way, because the
+time, and reach the steps inside a Workflow step too, without changing that workflow. A step the run has already passed can't be edited this way, because the
 run will not reach it again unless you restart from it.
 
 ### Restart from a step
@@ -281,7 +351,8 @@ Every node also shows a restart button, worded for where it sits:
 |---|---|
 | **Stop, edit & restart** | the step the run is on now |
 | **Stop, edit & restart from here** | any other step of an active run, including a run waiting at a Human Approval |
-| **Edit & restart from here** | any step of a finished run: completed, failed or cancelled |
+| **Edit & restart from here** | any step of a finished run: done, failed or stopped |
+| **Restart from here** | a Workflow step: it starts again at its first step |
 
 The dialog lets you change the step's settings before it runs again, and the
 run's inputs as well. The one exception is a run started by a schedule's
@@ -313,8 +384,8 @@ timeline also records the restart:
 ⟲ Restarted from "<step>" (was on "<other step>") by <you> · loop limits reset
 ```
 
-Because a finished run can be re-opened this way, **cancelling a run is not
-final**: a cancelled run can be picked up again from any of its steps.
+Because a finished run can be re-opened this way, **stopping a run is not
+final**: a stopped run can be picked up again from any of its steps.
 
 ## Scheduling a workflow
 
@@ -356,7 +427,7 @@ template — so you always fill those in before you can save and fire it.
 | **Tournament of approaches** | Two candidate implementations on two branches, judged head-to-head by an agent decision, winner shipped. |
 | **Progressive rollout with auto-rollback** | Builds, gates on tests, deploys behind a flag, raises traffic in steps, and rolls back automatically when health drops. |
 | **Closed observability loop** | Ships the change, watches production for anomalies over a real observation window, and feeds what the telemetry says back into the fix. |
-| **The SDLC, drawn as a graph** | The whole lifecycle as ten explicit nodes, using every node kind, with both its review and monitoring cycles drawn and capped. |
+| **The SDLC, drawn as a graph** | The whole lifecycle as ten explicit nodes, using every kind of work and routing node, with both its review and monitoring cycles drawn and capped. |
 | **Issue in, merge-ready PR out** | Sixteen nodes, two capped loops, exactly one human gate — the graph translation of ClusterCode's own autonomous delivery skill. |
 
 ## Export and import
@@ -374,7 +445,8 @@ it's how you back a workflow up or copy it somewhere else.
 A backup carries what a library template carries: the name, description,
 timeout, repository and the whole graph. The host stays blank, the same as with
 a template, because worker, DevBox and image belong to your account and not to
-the file. You pick those before saving, which also makes a backup the way to
+the file. A Workflow step keeps the name of its workflow, and on import it is linked to the
+one active workflow of that name, so import the inner ones first. You pick the host before saving, which also makes a backup the way to
 copy a workflow into another account. Import is offered to anyone who can
 create workflows.
 
