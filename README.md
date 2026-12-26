@@ -90,15 +90,15 @@ pnpm preview   # preview the production build locally
 ## Copy governance: never say an agent is running when it isn't
 
 ClusterCode separates **provisioning** (Create DevBox) from **execution** (Start
-Agent Run). Docs that blur the two send a user to an idle terminal expecting a
+a task). Docs that blur the two send a user to an idle terminal expecting a
 working agent, and they conclude the product is broken. This is the single most
 common docs defect in this repo — nine instances were corrected at once in
 August 2026 — so it is a rule, not a style preference.
 
-> **Create DevBox gives you a machine. Start Agent Run gives you a result.
-> Create Schedule gives you recurring results.**
+> **Creating a DevBox gives you a machine. Starting a task gives you a result.
+> Creating a Schedule gives you recurring results.**
 
-**Use these only when the named action is `Start Agent Run`, a `Schedule` trigger,
+**Use these only when the named action is starting a task, a `Schedule` trigger,
 or an explicitly configured Post-Launch Workflow:**
 
 - "starts coding" · "watch the agent work" · "runs unattended" · "returns a PR"
@@ -113,8 +113,8 @@ or an explicitly configured Post-Launch Workflow:**
 proves it. *Installed ≠ running* is the entire confusion.
 
 Two things that are correctly worded and must **not** be "fixed" by an over-eager
-search/replace: `concepts/runs.mdx` ("the coordinator spins up a DevBox and gets to
-work") and `concepts/schedules.mdx` — a Run and a Schedule genuinely do start the
+search/replace: `concepts/tasks.mdx` ("the coordinator spins up a DevBox and gets to
+work") and `concepts/schedules.mdx` — a task and a Schedule genuinely do start the
 agent.
 
 When you write a DevBox lifecycle or state table, carry an explicit
