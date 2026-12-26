@@ -57,7 +57,7 @@ container the iteration fails instead of skipping the verifier, and
    context rot, and the brief is rebuilt from persisted state, so a crashed
    orchestrator never loses the thread.
 2. **Maker turn** — one agent execution (a normal ClusterCode
-   [Run](/concepts/runs) you can open and watch) implements against the loop's
+   [task](/concepts/tasks) you can open and watch) implements against the loop's
    branch and commits. The branch is pushed after every iteration.
 3. **Deterministic gates** — your pinned commands run against the *committed*
    code. A dirty tree fails the iteration; uncommitted work never gets graded.
@@ -74,7 +74,7 @@ container the iteration fails instead of skipping the verifier, and
   stays human.
 </Aside>
 
-Want the gears? [How a Loop run works](/concepts/loop-run-lifecycle) walks
+Want the gears? [How a Loop works](/concepts/loop-lifecycle) walks
 this cycle step by step — every guardrail, check, and stop condition.
 
 ## Gates — the definition of done
@@ -205,7 +205,7 @@ audit trail of owner interventions is part of the glass box.
 Every iteration is recorded permanently: its brief, its commit, its cost, each
 gate's exit code and output tail, and the verifier's per-gate reasoning and
 evidence. The loop's detail page shows the full timeline, and each iteration
-links to its Run so you can open the actual transcript. When a loop says
+links to its task so you can open the actual transcript. When a loop says
 "done", you can see exactly why it believes that — and when it says "stuck",
 you can see what it tried.
 
@@ -289,8 +289,8 @@ never gated, even at the cap.
 
 ## Next steps
 
-- [How a Loop run works](/concepts/loop-run-lifecycle) — the full anatomy of an iteration, guardrail by guardrail
+- [How a Loop works](/concepts/loop-lifecycle) — the full anatomy of an iteration, guardrail by guardrail
 - [Create a Loop](/guides/create-a-loop) — the practical walkthrough
-- [Runs](/concepts/runs) — what each iteration looks like under the hood
+- [Tasks](/concepts/tasks) — what each iteration looks like under the hood
 - [Nova](/concepts/nova) — the automation agent that executes maker turns
 - [Loop Engineering](https://clustercode.io/blog/loop-engineering) — why we built this

@@ -1,6 +1,6 @@
 ---
-title: Runs
-description: A Run is an on-demand AI agent job that fires once — watch its timeline, steer it mid-flight, and answer its questions.
+title: Tasks
+description: A task is one piece of work for an AI agent, started on demand — watch its timeline, steer it mid-flight, and answer its questions.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -12,27 +12,33 @@ import askLight from '../../../assets/screenshots/runs-paused-question-light-202
 import chatDark from '../../../assets/screenshots/run-chat-dark-20261223.png';
 import chatLight from '../../../assets/screenshots/run-chat-light-20261223.png';
 
-A **Run** is an on-demand agent job that fires **once**. You write a prompt, the
+A **task** is one piece of work for an agent. It fires **once**: you write a prompt, the
 coordinator spins up a DevBox and gets to work, and — unlike a
 [Schedule](/concepts/schedules) — you can **watch its timeline, steer it, and
 answer its questions** as it goes.
 
+Tasks were called runs before.
+
+One start of a [workflow](/concepts/workflows) or of a
+[schedule](/concepts/schedules) is a task too. This page is about the ones you
+start with a prompt.
+
 <Aside type="tip">
-  Ready to try one? The [Run an agent on demand](/guides/run-on-demand) guide
+  Ready to try one? The [Start a task](/guides/start-a-task) guide
   has copy-paste recipes (take a ticket to a PR, delegate across engines, fix a
-  bug). This page explains how Runs work.
+  bug). This page explains how tasks work.
 </Aside>
 
 <Aside type="note">
-  Runs — including [multi-agent orchestration](/guides/multi-agent-runs) — are
+  Tasks — including [multi-agent orchestration](/guides/multi-agent-tasks) — are
   driven by **[Nova](/concepts/nova)**, ClusterCode's automation agent. Nova's
   coordination runs on the **Claude credential in your settings**; without one
-  a Run cannot start. See [Bring Your Own Key](/concepts/byo-subscription).
+  a task cannot start. See [Bring Your Own Key](/concepts/byo-subscription).
 </Aside>
 
-## Starting a Run
+## Starting a task
 
-From the orchestrator's **Runs** page, **+ New run** opens a form with the
+From the orchestrator's **Tasks** page, **+ New task** opens a form with the
 composer below it:
 
 <Steps>
@@ -59,7 +65,7 @@ composer below it:
 5. **Mode** — **Interactive** (default) or **Autonomous** (see
    [below](#interactive-or-autonomous)).
 
-6. **Timeout** — how long the Run may work before it is ended. See
+6. **Timeout** — how long the task may work before it is ended. See
    [Time limit](#time-limit).
 
 7. **Send** — the coordinator launches a DevBox and begins.
@@ -68,19 +74,19 @@ composer below it:
 
 ## Interactive or autonomous
 
-A Run can fire in one of two modes:
+A task can fire in one of two modes:
 
 - **Interactive** *(default)* — a human is watching. The agent can pause and
   [ask you a question](#it-can-pause-and-ask-you), and you can steer it. This is
   everything described on this page.
-- **Autonomous** — fire-and-forget. The Run executes to completion **without
+- **Autonomous** — fire-and-forget. The task executes to completion **without
   ever pausing** — it's a [Schedule's](/concepts/schedules) body fired once, on
   demand. There's no human in the loop, so it never asks a question; if it hits
   an ambiguity it decides for itself or fails fast with a result.
 
-Because an autonomous Run can't ask you anything, it **must be given a target up
+Because an autonomous task can't ask you anything, it **must be given a target up
 front** — a [worker](/concepts/workers) *and* an image. A "just
-instructions" autonomous Run with no host is rejected at creation, since it
+instructions" autonomous task with no host is rejected at creation, since it
 could only fail when it reached the point of needing to ask.
 
 <Aside type="tip">
@@ -91,15 +97,15 @@ could only fail when it reached the point of needing to ask.
 
 ## The timeline — watch it work
 
-Every Run has a live **timeline**: each step the agent takes appears as it
+Every task has a live **timeline**: each step the agent takes appears as it
 happens, so you can follow exactly what it's doing instead of waiting for a
 final summary.
 
 <ThemedImage
   dark={timelineDark}
   light={timelineLight}
-  title="Runs"
-  alt="A completed Run's timeline: assistant messages interleaved with tool steps — running the tests, applying the fix, running them again, then opening a PR — with the Details panel open beside it, showing the summary, status, duration and DevBox count."
+  title="Tasks"
+  alt="A completed task's timeline: assistant messages interleaved with tool steps — running the tests, applying the fix, running them again, then opening a PR — with the Details panel open beside it, showing the summary, status, duration and DevBox count."
 />
 
 The timeline interleaves the agent's **messages** with its **tool steps** —
@@ -107,39 +113,39 @@ each one expandable to see the exact call and result:
 
 - **launch DevBox** — a DevBox is created on the chosen host.
 - **exec in DevBox** — a command runs inside it (tests, a build, `gh pr create`).
-- **report job result** — the agent finalizes the Run as completed or failed.
+- **report job result** — the agent finalizes the task as completed or failed.
 
 The **Details** panel alongside it shows the status, duration, the DevBox(s) used,
-and a short summary of what the Run did. **More details** adds the engine, the
+and a short summary of what the task did. **More details** adds the engine, the
 started/completed times, the target and the image. If the panel is folded, click
-**Details** on the rail at the right edge. A finished Run can leave its DevBox up
+**Details** on the rail at the right edge. A finished task can leave its DevBox up
 so a follow-up continues where it left off.
 
 ## Sessions that follow you
 
-A Run isn't pinned to the tab you started it in. The work runs on the DevBox,
-not in your browser — so closing the browser doesn't stop the Run, and reopening
+A task isn't pinned to the tab you started it in. The work runs on the DevBox,
+not in your browser — so closing the browser doesn't stop the task, and reopening
 it from another machine reattaches the live timeline and terminal with the full
 context intact.
 
-Every [engine](/concepts/subagents) in the Run keeps its own **durable,
+Every [engine](/concepts/subagents) in the task keeps its own **durable,
 resumable session** on the DevBox. That's what makes a
-[multi-agent relay](/guides/multi-agent-runs) work — each engine's context is
-threaded forward across hand-offs — and it's what lets you walk away mid-run and
+[multi-agent relay](/guides/multi-agent-tasks) work — each engine's context is
+threaded forward across hand-offs — and it's what lets you walk away mid-task and
 pick up exactly where you left off, from any browser, later. The session lives
 with the DevBox for as long as the DevBox is up.
 
 ## It can pause and ask you
 
-The headline difference from a Schedule: a Run can **pause mid-flight and ask
+The headline difference from a Schedule: a task can **pause mid-flight and ask
 you a question**, then resume from exactly where it stopped once you answer. Its
 status flips to **Needs you** and the question appears inline.
 
 <ThemedImage
   dark={askDark}
   light={askLight}
-  title="Runs"
-  alt="A paused Run, marked 'Needs you' in the side menu, with a question card headed 'Waiting for you': 'Where should the dark-mode toggle live?' with three options, one preselected, and a 'Something else' field for a free-text answer — question 1 of 3."
+  title="Tasks"
+  alt="A paused task, marked 'Needs you' in the side menu, with a question card headed 'Waiting for you': 'Where should the dark-mode toggle live?' with three options, one preselected, and a 'Something else' field for a free-text answer — question 1 of 3."
 />
 
 How questions are asked:
@@ -147,7 +153,7 @@ How questions are asked:
 - **A choice** — single-select (pick one) or multi-select (pick any), each with
   a recommended default and an "Other → free text" escape.
 - **Free text** — an open-ended answer.
-- **Several at once** — a Run can ask multiple questions in one pause (the
+- **Several at once** — a task can ask multiple questions in one pause (the
   example above is the first of three).
 
 This works for **any [engine](/concepts/subagents)** you pick — the question
@@ -155,44 +161,44 @@ comes from the coordinator, not the engine. The DevBox and its session stay
 alive while paused, so it's safe to answer minutes — or hours — later.
 
 <Aside type="note">
-  Questions only happen in **Runs**. A [Schedule](/concepts/schedules) is
+  Questions only happen in **interactive tasks**. A [Schedule](/concepts/schedules) is
   autonomous, so it never asks — it reports a result and finishes.
 </Aside>
 
 ## Steering — the chat
 
-A Run is a conversation. Below the timeline is a **chat composer**:
+A task is a conversation. Below the timeline is a **chat composer**:
 
 - **Steer it** — type a follow-up instruction while it's working; it's delivered
-  at the next turn boundary, so you can redirect without stopping the Run.
+  at the next turn boundary, so you can redirect without stopping the task.
 - **Answer a question** — when the status is **Needs you**, your reply resumes
-  the Run from where it paused.
-- **Continue a finished Run** — if the DevBox is still up, a new message picks
+  the task from where it paused.
+- **Continue a finished task** — if the DevBox is still up, a new message picks
   the work back up in the same workspace.
 
 <ThemedImage
   dark={chatDark}
   light={chatLight}
-  title="Runs"
-  alt="A running Run with its chat composer at the bottom — placeholder 'Steer this run — type an instruction to queue for the next turn…' — alongside the Details panel showing the Run as running."
+  title="Tasks"
+  alt="A task at work with its chat composer at the bottom — placeholder 'Steer this task — type an instruction to queue for the next turn…' — alongside the Details panel showing the task as running."
 />
 
 ## Subagents
 
 When the coordinator hands work to an [engine](/concepts/subagents), it starts a
-**subagent**: that engine's own session, with its own conversation, in the Run's
-DevBox. In an interactive Run several can work at the same time, up to your
+**subagent**: that engine's own session, with its own conversation, in the task's
+DevBox. In an interactive task several can work at the same time, up to your
 [parallel subagents limit](/reference/limits), and you can keep talking to the
-Run while they do.
+task while they do.
 
-Each subagent is a **card** in the conversation. It shows the engine, the task,
-the status, a live line while it works, and its last message when it finishes. A
+Each subagent is a **card** in the conversation. It shows the engine, what it was asked to
+do, the status, a live line while it works, and its last message when it finishes. A
 **Working now** row above the composer lists whatever is still going; click an
 entry to jump to its card.
 
-- **Open it beside the Run** — **See the rest** opens the subagent's full
-  conversation in the side panel, next to the Run. A switcher at the top moves
-  between the Run's subagents. On a phone it opens over the Run.
+- **Open it beside the task** — **See the rest** opens the subagent's full
+  conversation in the side panel, next to the task. A switcher at the top moves
+  between the task's subagents. On a phone it opens over the task.
 - **Message it** — from the card or the side panel. While it is working, it reads
   the message when its current step ends. Once it has finished, a message wakes
   it, and it carries on with everything it already knows.
@@ -205,55 +211,55 @@ When the subagents finish, the coordinator picks their results up and continues.
 If a subagent's DevBox was stopped, sending a message starts it again with its
 files kept. If the DevBox was removed, the subagent cannot continue.
 
-## Nested runs
+## Linked tasks
 
-A Run can also start **other Runs** in its DevBox. A nested run is a full Run
+A task can also start **other tasks** in its DevBox. A linked task is a full task
 with its own coordinator and its own subagents. It does not see the conversation
 it was started from, so its instruction has to stand on its own.
 
-- **Ask for them** — "start two runs: one adds the API docs, the other fixes the
-  flaky test". Runs that work at the same time share the DevBox's files, so give
+- **Ask for them** — "start two tasks: one adds the API docs, the other fixes the
+  flaky test". Tasks that work at the same time share the DevBox's files, so give
   each its own files or folders.
-- **Start one yourself** — **New run here** in the Run's header. It needs a
+- **Start one yourself** — **New task here** in the task's header. It needs a
   running DevBox.
 
-Nested runs appear as cards in the conversation, under **Details → Linked runs**,
-and in the side menu under the Run that started them. From a card you can message
-the run, answer its question, **Open** it as its own page, or **Open beside** to
-keep both in view. A dot on a folded Run in the side menu means one of its nested
-runs needs you.
+Linked tasks appear as cards in the conversation, under **Details → Linked tasks**,
+and in the side menu under the task that started them. From a card you can message
+the task, answer its question, **Open** it as its own page, or **Open beside** to
+keep both in view. A dot on a folded task in the side menu means one of its linked
+tasks needs you.
 
-A Run whose own work is done but whose nested runs are still going reads
-**Waiting on its runs**.
+A task whose own work is done but whose linked tasks are still going reads
+**Waiting on its tasks**.
 
-## Stopping a Run
+## Stopping a task
 
 | Action | What it does |
 |---|---|
 | **Interrupt** | Pauses the coordinator and keeps the conversation. Send a message to continue. Subagents keep working. |
-| **End run** | Stops the Run and its working subagents. Nested runs that are waiting to start don't start. |
-| **Close chat** | Files away a Run that has nothing in progress. |
+| **End task** | Stops the task and its working subagents. Linked tasks that are waiting to start don't start. |
+| **Close chat** | Files away a task that has nothing in progress. |
 
-Nested runs that are already working **keep going** when you end the Run that
+Linked tasks that are already working **keep going** when you end the task that
 started them. End those from their own page. The confirmation says what will stop
 and what will not.
 
-A message that had not been read when its Run or subagent stopped stays in the
-conversation, marked **Not delivered**. You can continue an ended Run by sending
+A message that had not been read when its task or subagent stopped stays in the
+conversation, marked **Not delivered**. You can continue an ended task by sending
 it a message.
 
-If the Run was set to **tear down its DevBox on finish**, ending it also stops the
+If the task was set to **tear down its DevBox on finish**, ending it also stops the
 DevBox it created. Anything in it that was not pushed is lost.
 
 ## Time limit
 
-**Timeout (minutes)** on the new-run form is 60 by default and can be up to 480.
-It covers the Run and its subagents together, including time the coordinator
-spends waiting for them. When it runs out, the Run ends as timed out and its
+**Timeout (minutes)** on the new-task form is 60 by default and can be up to 480.
+It covers the task and its subagents together, including time the coordinator
+spends waiting for them. When it runs out, the task ends as timed out and its
 working subagents stop. A question a subagent was waiting on is shown as
 cancelled.
 
-You can continue a Run that timed out by sending it a message. It then has the
+You can continue a task that timed out by sending it a message. It then has the
 full time again.
 
 ## Picking an engine and a model
@@ -272,15 +278,15 @@ The composer has a picker for each, beside the send button:
 These choose what does the coding. The model Nova itself runs on is set once, in
 [Settings → App AI Assistants](/concepts/settings#app-ai-assistants).
 
-## When to use a Run vs a Schedule
+## When to use a task or a Schedule
 
-- **Run** — exploratory or ambiguous work, anything you want to watch, steer, or
+- **Task** — exploratory or ambiguous work, anything you want to watch, steer, or
   where the agent may need a decision from you.
 - **[Schedule](/concepts/schedules)** — recurring, well-specified work that needs
   no supervision.
 
 ## Next
 
-- [Run an agent on demand](/guides/run-on-demand) — copy-paste recipes to try.
+- [Start a task](/guides/start-a-task) — copy-paste recipes to try.
 - [Engines](/concepts/subagents) — what each engine can do, and how each pauses.
 - [Schedules](/concepts/schedules) — the recurring, autonomous counterpart.

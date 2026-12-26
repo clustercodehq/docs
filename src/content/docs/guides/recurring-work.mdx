@@ -7,14 +7,14 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 Three ready-to-run recipes for **[Schedules](/concepts/schedules)** — recurring,
 autonomous jobs on a cron cadence. Each gives you a prompt to copy, how to set it
-up, and what happens. For what a Schedule is — the pages, run history, limits —
+up, and what happens. For what a Schedule is — the pages, history, limits —
 see the [Schedules concept](/concepts/schedules).
 
 ## Nightly backlog sweep
 
 Every night, turn "ready" tickets into draft PRs while you sleep — the recurring
 counterpart of the
-[Runs backlog sweep](/guides/run-on-demand#sweep-the-backlog-until-a-pr).
+[one-off backlog sweep](/guides/start-a-task#sweep-the-backlog-until-a-pr).
 
 **The prompt** — paste this into the schedule's prompt field:
 
@@ -30,18 +30,18 @@ draft PR. Skip anything you can't finish cleanly.
 
 1. Open the **Schedules** page → **+ Schedule**, and paste the prompt above.
 
-2. **Set the cadence** to `0 2 * * *` (daily at 2am) — the preview confirms the
-   next run time.
+2. **Set the cadence** to `0 2 * * *` (daily at 2am) — the preview confirms
+   the next start.
 
 3. **Pick the engine** (e.g. **Codex**), a **target worker**, and an **image**, then **Save**.
 
 </Steps>
 
-**How it works** — it appears in the list **enabled**, next run counting down.
+**How it works** — it appears in the list **enabled**, next start counting down.
 Each night, autonomously and without asking you anything, it works every ready
 ticket end-to-end: a DevBox per ticket, test suite, draft PR, then torn down.
 Test it immediately with **Run now**, and open its
-[run history](/concepts/schedules#the-schedules-pages) to watch any execution's
+[history](/concepts/schedules#the-schedules-pages) to watch any execution's
 timeline. **Disable** it any time without losing the configuration.
 
 ## Weekly dependency audit
@@ -119,6 +119,6 @@ for you in the morning.
 
 ## Next
 
-- [Schedules](/concepts/schedules) — how Schedules work (pages, run history, limits).
-- [Run an agent on demand](/guides/run-on-demand) — the same ideas, fired once.
+- [Schedules](/concepts/schedules) — how Schedules work (pages, history, limits).
+- [Start a task](/guides/start-a-task) — the same ideas, fired once.
 - [Engines](/concepts/subagents) — pick the right engine per job.

@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: A Project groups the DevBoxes, runs, and schedules behind one effort into a single dashboard — with a scoped inbox, project-level env vars, and a project lens you carry through the app.
+description: A Project groups the DevBoxes, tasks, and schedules behind one effort into a single dashboard — with a scoped inbox, project-level env vars, and a project lens you carry through the app.
 ---
 
 
@@ -11,12 +11,12 @@ import projectLight from '../../../assets/screenshots/project-dashboard-light-20
 
 A **Project** is the workspace dashboard for one thing you're working on — *the
 billing refactor*, *the v2 migration*, *the flaky-test cleanup*. Instead of
-viewing all your DevBoxes, runs, and schedules globally, a Project gathers the
+viewing all your DevBoxes, tasks, and schedules globally, a Project gathers the
 ones that belong to a single effort into one landing page that acts as its
 dashboard: what needs you, what's running, and the levers to start more.
 
 A Project is a lightweight **grouping**, not a hierarchy. Every
-[DevBox](/concepts/containers), [run](/concepts/runs), and
+[DevBox](/concepts/containers), [task](/concepts/tasks), and
 [schedule](/concepts/schedules) can optionally belong to **at most one**
 project — and resources are perfectly happy with no project at all. You reach
 for a Project when an effort grows enough moving parts that a dedicated
@@ -26,7 +26,7 @@ dashboard beats scrolling the global lists.
   dark={projectDark}
   light={projectLight}
   title="Project"
-  alt="A project dashboard for one effort: its description, repository and counts, an inbox of notifications for just this project, collapsible sections for its DevBoxes, runs, schedules, workflows, loops and prototypes with create and view actions, and an environment variables section with the secret values hidden."
+  alt="A project dashboard for one effort: its description, repository and counts, an inbox of notifications for just this project, collapsible sections for its DevBoxes, tasks, schedules, workflows, loops and prototypes with create and view actions, and an environment variables section with the secret values hidden."
 />
 
 ## The project dashboard
@@ -36,12 +36,12 @@ optional repository URL — shown at the top of the page. Below it, the dashboar
 puts everything for that effort on one screen:
 
 - **Inbox** — the project's notifications, scoped to
-  *this* effort: a run needs your input, a run completed or failed, a schedule
+  *this* effort: a task needs your input, a task completed or failed, a schedule
   was skipped, a DevBox was created or started. This is the "what needs me,
   here" view, without the noise of every other thing you're running.
-- **DevBoxes / Agent Runs / Schedules / Workflows / Loops / Prototypes** — a
+- **DevBoxes / Tasks / Schedules / Workflows / Loops / Prototypes** — a
   collapsible section for each, listing the project's resources, each with **create** and **view** actions. Start a new
-  run, add a schedule, or launch a DevBox right from the dashboard and it's
+  task, add a schedule, or launch a DevBox right from the dashboard and it's
   linked to the project automatically.
 - **Environment variables** — project-level env vars injected into every
   DevBox launched in the project (see [below](#environment-variables)).
@@ -54,7 +54,7 @@ without leaving.
 Linking is **optional** and **at most one** project per resource. There's no
 forced ownership — a project is just a grouping key.
 
-The create forms — **new run**, **new schedule**, **launch DevBox** — each
+The create forms — **new task**, **new schedule**, **launch DevBox** — each
 have a **Project** selector:
 
 - **From the project dashboard** — the selector is **pre-selected** to that
@@ -64,7 +64,7 @@ have a **Project** selector:
 | A project groups | What you see / do from the dashboard |
 |---|---|
 | **DevBoxes** | List the project's DevBoxes; launch a new one, pre-linked |
-| **Runs** | List the project's runs; start a new run, pre-linked |
+| **Tasks** | List the project's tasks; start a new task, pre-linked |
 | **Schedules** | List the project's schedules; create one, pre-linked |
 | **Inbox** | Notifications scoped to this project's activity |
 | **Env vars** | Project-level variables injected at DevBox launch |
@@ -73,7 +73,7 @@ have a **Project** selector:
 
 Project-level **environment variables** are injected into every DevBox
 launched in the project, **at launch time**. Set `DATABASE_URL`,
-`STRIPE_TEST_KEY`, or a feature flag once on the project, and every run,
+`STRIPE_TEST_KEY`, or a feature flag once on the project, and every task,
 schedule, or DevBox you start there inherits it — no copy-pasting into each
 launch.
 
@@ -103,7 +103,7 @@ shape is the same: configure it once on the project, inherit it everywhere.
 ## Scoped navigation
 
 A Project is a **lens you carry**, not a mode you enter and exit. When you open a
-resource from a project — a run, a schedule, a DevBox — the project travels
+resource from a project — a task, a schedule, a DevBox — the project travels
 with you in the URL as `?project=<id>`, and a clickable **project badge** appears
 in the breadcrumb.
 
@@ -116,7 +116,7 @@ plain, unscoped view. The project context only follows you when you started from
 the project.
 
 <Aside type="tip">
-  The badge is the fast way back: deep in a run's timeline, one click on the
+  The badge is the fast way back: deep in a task's timeline, one click on the
   project badge returns you to the dashboard with every other resource for that
   effort still one tap away.
 </Aside>
@@ -134,7 +134,7 @@ gated by the same limit as creating a new one.
 ## Next
 
 <CardGrid>
-  <LinkCard title="Runs" href="/concepts/runs" description="On-demand, interactive agent jobs — link them to a project." />
+  <LinkCard title="Tasks" href="/concepts/tasks" description="On-demand, interactive agent jobs — link them to a project." />
   <LinkCard title="Schedules" href="/concepts/schedules" description="Recurring cron jobs — group them under one effort." />
   <LinkCard title="DevBoxes" href="/concepts/containers" description="The environments agents work in, inheriting project env vars." />
 </CardGrid>

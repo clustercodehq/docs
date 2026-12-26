@@ -32,13 +32,13 @@ Store it under
 It then appears under
 [Settings → App AI Assistants](/concepts/settings#app-ai-assistants) →
 **Bring your own key**, with a **Use for Nova and Nucleus** switch that is **on by default**.
-Leave it on: Runs and Schedules only use a Claude credential whose switch is on.
+Leave it on: tasks and Schedules only use a Claude credential whose switch is on.
 The same section is where you pick the Claude model they run on. If two
 credentials are on, the OAuth token is used.
 
 <Aside type="caution" title="No key, no AI">
   Until a Claude credential is stored, Nucleus does not answer, Nova does not
-  coordinate [Runs](/concepts/runs) or [Schedules](/concepts/schedules), and the
+  coordinate [tasks](/concepts/tasks) or [Schedules](/concepts/schedules), and the
   prompt improver makes no request. Each of them says your own AI key is needed
   and points at **Settings → Environment Variables → Agent Secrets**. A
   Schedule firing that finds no usable credential is recorded as skipped with
@@ -53,7 +53,7 @@ engine its login:
 
 - **Sign the engine in on the worker.** The [agent sign-in](/guides/agent-sign-in)
   wizard signs Claude Code, Codex and Copilot into a worker once; every DevBox
-  that worker launches is then signed in — including the ones Runs and Schedules
+  that worker launches is then signed in — including the ones tasks and Schedules
   create for you.
 - **Inject a key.** Store the engine's key or token under Agent Secrets
   (`ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`,

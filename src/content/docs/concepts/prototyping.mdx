@@ -34,7 +34,7 @@ the repository, and the security profile — and then choose the **contenders**:
 list of **engine + model** pairs. The same CLI with two different models is a
 valid matchup, so "Claude Sonnet vs Claude Opus vs Codex" is a legal race.
 
-Each contender becomes an independent, autonomous [Run](/concepts/runs):
+Each contender becomes an independent, autonomous [task](/concepts/tasks):
 
 - It gets its **own branch**, named `proto/<slug>/<engine>` (with `-<model>`
   appended when the same engine appears more than once, so the branches never
@@ -70,12 +70,12 @@ work, so each result is an honest, independent attempt at your brief.
                      ▼
             ★ promote the winner
                      │
-        winner's run resumes → pushes its branch → opens the PR
+        winner's task resumes → pushes its branch → opens the PR
         losers' DevBoxes torn down · the race never merges
 ```
 
-More contenders than you have run slots? The extras wait as **queued** and
-enter the race automatically as slots free — see the next section.
+More contenders than your limit on tasks at once? The extras wait as **queued** and
+enter the race automatically as places free up — see the next section.
 
 Want the gears? [How a Prototype race works](/concepts/prototype-race-lifecycle)
 walks one race end to end — admission, isolation, the parent's verdict,
@@ -83,20 +83,20 @@ fix & resume, and promotion.
 
 ## Queued admission — concurrency is respected, not exceeded
 
-Contenders don't all start at once if you don't have the run slots. Each
-prototype respects your **concurrent-run limit** the same way every other run does:
-children that can't get a run slot wait as **queued** and are admitted
-**automatically, oldest-first**, as slots free up.
+Contenders don't all start at once if your account has no free places. Each
+prototype respects your limit on **tasks at once** the same way every other task does:
+contenders that can't get a free place wait as **queued** and are admitted
+**automatically, oldest-first**, as places free up.
 
 <Aside type="note">
-  When other runs of yours already hold the slots, the contenders run **one at
+  When other tasks of yours already hold the places, the contenders run **one at
   a time** — the queued card shows your concurrency and its position, and the
-  next contender starts the moment a slot frees. Nothing is lost; the race just
+  next contender starts the moment a place frees up. Nothing is lost; the race just
   runs in sequence.
 </Aside>
 
 Each card tells you where it stands: a **running** card shows a live latest-activity
-line, a **queued** card explains it's waiting for a run slot (with your
+line, a **queued** card explains it's waiting for a free place (with your
 concurrency and its queue position), and a **done** card shows the finished
 result.
 
@@ -108,20 +108,20 @@ strip, so you're weighing like against like. Each card carries, top to bottom:
 - the **engine + model**,
 - the **branch**, the **duration**, and the **cost** so far,
 - a **status pill** (queued · running · done · failed),
-- a **summary block** — the agent's own end-of-run summary when it's done, or the
+- a **summary block** — the agent's own closing summary when it's done, or the
   live latest-activity line while it's still running, or the queue explanation
   while it waits, and
 - the **preview** and **promote** actions.
 
-Because each contender is a real Run, its cost and summary are read straight from
-the run — the card never invents its own numbers.
+Because each contender is a real task, its cost and summary are read straight from
+the task — the card never invents its own numbers.
 
 ## Preview any contender, one at a time
 
-Any card can be opened in the shared side panel — the **same** Run / Terminal /
-Display panel that Runs and [Loops](/concepts/loops) use. **Preview in Display**
+Any card can be opened in the shared side panel — the **same** Task / Terminal /
+Display panel that tasks and [Loops](/concepts/loops) use. **Preview in Display**
 opens the contender's live desktop, **Preview in Terminal** opens its shell, and
-clicking the card opens its **Run** transcript. The Run tab's header selector
+clicking the card opens its **Task** transcript. The Task tab's header selector
 switches between sibling contenders, so you can flip from one engine's transcript
 to another's without leaving the panel.
 
@@ -132,7 +132,7 @@ finish**: a done prototype is still fully inspectable until you decide.
 ## Promote the winner → a pull request
 
 When you've picked a winner, **Promote** it. Promoting **resumes that
-contender's run** with a single injected instruction: *push your branch and open
+contender's task** with a single injected instruction: *push your branch and open
 a pull request*. The agent that did the work — with its full context intact —
 pushes the branch it's been committing to and opens the PR, and the prototype
 records the resulting PR URL. This is the one moment push credentials are
@@ -149,14 +149,14 @@ decides the winner.
 ### Losers are retired; the lifecycle stays tidy
 
 - **Promote** tears down the losing contenders' DevBoxes — the compute is
-  freed, and the winner keeps its container so the resumed run can push and
+  freed, and the winner keeps its container so the resumed task can push and
   open the PR from it.
 - **Cancel** stops a still-racing prototype: running contenders are aborted,
   queued ones are dropped, and their containers are torn down.
 - **Archive** a finished prototype once you're done comparing: its preview
   containers are torn down (Terminal/Display previews stop working) and it
   moves out of the main list. The record stays.
-- **Delete** permanently removes a finished prototype **and every run its
+- **Delete** permanently removes a finished prototype **and every task its
   contenders produced** — execution records and full traces included. Anything
   pushed to GitHub (a promoted branch or PR) stays. The confirm dialog spells
   this out; it can't be undone.
@@ -179,15 +179,15 @@ Two caps apply:
 - **Contenders per prototype** — how many engine+model pairs a single prototype
   may race — see [Limits](/reference/limits).
 
-Concurrency itself is still governed by your [concurrent-run
-limit](/reference/limits) — the queueing above is what happens to a
-race with more contenders than run slots.
+Concurrency itself is still governed by your limit on
+[tasks at once](/reference/limits) — the queueing above is what happens to a
+race with more contenders than free places.
 
 ## Next steps
 
 - [Create a Prototype](/guides/create-a-prototype) — the practical walkthrough
 - [How a Prototype race works](/concepts/prototype-race-lifecycle) — the lifecycle deep-dive
-- [Runs](/concepts/runs) — what each contender looks like under the hood
+- [Tasks](/concepts/tasks) — what each contender looks like under the hood
 - [Engines](/concepts/subagents) — the Claude / Codex / Copilot runtimes you race
 - [Loops](/concepts/loops) — the sibling feature: one goal, iterated until verified
 - [Limits](/reference/limits) — the caps in full

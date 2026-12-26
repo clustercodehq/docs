@@ -1,6 +1,6 @@
 ---
 title: Workflows
-description: Draw a graph of agent runs, loops, prototypes, decisions and human approvals — then fire it as one unit. One shared workspace, bounded loop-backs, glass-box routing, and a run trace you can watch.
+description: Draw a graph of tasks, loops, prototypes, decisions and human approvals — then fire it as one unit. One shared workspace, bounded loop-backs, glass-box routing, and a trace you can watch.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -12,20 +12,20 @@ import runTraceLight from '../../../assets/screenshots/workflow-run-trace-light-
 import libraryDark from '../../../assets/screenshots/workflow-library-dark-20261225.png';
 import libraryLight from '../../../assets/screenshots/workflow-library-light-20261225.png';
 
-A **Workflow** is a graph you draw. You place nodes — agent runs, loops,
+A **Workflow** is a graph you draw. You place nodes — tasks, loops,
 prototypes, decisions, human approvals, other workflows — connect them, and save the result as a
-reusable definition. Firing it starts a **workflow run**, which walks the graph
+reusable definition. Firing it starts a **task**, which walks the graph
 one node at a time.
 
-Where a [Run](/concepts/runs) is one agent doing one thing, and a
+Where a plain [task](/concepts/tasks) is one agent doing one thing, and a
 [Loop](/concepts/loops) is one agent iterating until a verifier agrees, a
 workflow is the thing that puts several of those in a row and decides what
 happens next based on how each one turned out.
 
 ## The canvas
 
-You build a workflow on a blank canvas. Drag on the nodes you need — Agent
-Run, Loop and Prototype to do work, Workflow to do all the steps of another
+You build a workflow on a blank canvas. Drag on the nodes you need —
+Task, Loop and Prototype to do work, Workflow to do all the steps of another
 workflow, Decision and Human Approval to route —
 and connect them with edges. A work node takes exactly one outgoing
 connection; only a Decision or Approval fans out, one edge per labelled
@@ -34,44 +34,44 @@ branch it can produce (see [The six node kinds](#the-six-node-kinds) and
 also point backwards — drawn dashed and capped `⟲ max N` — so a
 "review failed → fix → review again" cycle is expressible without running
 forever (see [Bounded loop-backs](#bounded-loop-backs)). Save the graph as a
-reusable definition; firing it starts a run.
+reusable definition; firing it starts a task.
 
 <ThemedImage
   dark={canvasDark}
   light={canvasLight}
   title="Edit workflow"
-  alt="The workflow editor canvas: a run node leads to a decision named Regression gate, whose clean branch goes on to a release approval and then to Deploy to production, a step that is itself a workflow and shows its five steps inside its box, and whose other branch returns to the first node along a dashed edge capped at three passes."
+  alt="The workflow editor canvas: a task step leads to a decision named Regression gate, whose clean branch goes on to a release approval and then to Deploy to production, a step that is itself a workflow and shows its five steps inside its box, and whose other branch returns to the first node along a dashed edge capped at three passes."
 />
 
-## One run, one workspace
+## <span id="one-run-one-workspace"></span>One task, one workspace
 
-Every node in a single workflow run shares **one DevBox** and **one git branch**,
+Every node in a single workflow task shares **one DevBox** and **one git branch**,
 named `wf/<slug>/run-<n>`.
 
 That is the whole point. The second node sees the files the first node wrote.
-A decision can test the repository the run has been building. A loop can pick up
-where an earlier run node left off. Without a shared workspace a graph of agents
-is just a list of unrelated tasks.
+A decision can test the repository the task has been building. A loop can pick up
+where an earlier Task step left off. Without a shared workspace a graph of agents
+is just a list of unrelated jobs.
 
 The DevBox is created by the first node that needs one and handed down the graph
 from there. You can also **pin** a workflow to an existing DevBox, in which case
-every run works in that same persistent environment instead of a fresh one.
+every task works in that same persistent environment instead of a fresh one.
 
-When a run ends, its DevBox is stopped and kept. To have it deleted instead, end the
-workflow with an Agent Run step that asks for it by the tool's name, for example: *"Delete
-this run's DevBox with `remove_container`."* A step whose instructions do not name the tool
-cannot do it. The DevBox goes once the whole run has completed.
+When a task ends, its DevBox is stopped and kept. To have it deleted instead, end the
+workflow with a Task step that asks for it by the tool's name, for example: *"Delete
+this task's DevBox with `remove_container`."* A step whose instructions do not name the tool
+cannot do it. The DevBox goes once the whole task has completed.
 
-It is kept, and the run's **Details** tab says why, when:
+It is kept, and the task's **Details** tab says why, when:
 
-- the run fails or is stopped, so you can look at the work;
+- the task fails or is stopped, so you can look at the work;
 - something in it is not committed and pushed, or that cannot be checked. A Windows DevBox
   cannot be checked;
-- another run works in it, or somebody has its terminal or display open;
+- another task works in it, or somebody has its terminal or display open;
 - it is your last DevBox on that machine and you switched off keeping your agent sign-ins,
   which would go with it.
 
-Only a DevBox the run launched itself can be deleted this way, never one the workflow is
+Only a DevBox the task launched itself can be deleted this way, never one the workflow is
 pinned to. Files outside a repository are not checked, and go with the DevBox.
 
 ## The six node kinds
@@ -81,14 +81,14 @@ can open and read exactly as if you had started it by hand.
 
 | Node | What it does | Produces |
 |---|---|---|
-| **Agent Run** | One autonomous agent run against a prompt | a [Run](/concepts/runs) |
+| **Task** | One agent, working on a prompt | a [task](/concepts/tasks) |
 | **Loop** | Iterates until an independent verifier approves | a [Loop](/concepts/loops) |
 | **Prototype** | Races several engine+model variants on one brief | a [Prototype](/concepts/prototyping) |
 
 One kind is **a workflow of its own**. It does every step of another saved
-workflow, right here in this run: see [A workflow as a step](#a-workflow-as-a-step).
+workflow, right here in this task: see [A workflow as a step](#a-workflow-as-a-step).
 
-Two kinds **route**. They do no work themselves; they decide where the run goes
+Two kinds **route**. They do no work themselves; they decide where the task goes
 next.
 
 | Node | What it does |
@@ -98,7 +98,7 @@ next.
 
 ### One exit, unless it routes
 
-An Agent Run, a Loop, a Prototype and a Workflow each take **exactly one** outgoing
+A Task, a Loop, a Prototype and a Workflow each take **exactly one** outgoing
 connection. Only Decision and Approval nodes fan out, onto as many labelled
 branches as you draw.
 
@@ -113,7 +113,7 @@ A Decision node picks its branch using one of three **evaluators**:
 
 - **Status** — routes on the previous node's own result. No extra work, no
   agent, no cost.
-- **Command** — runs a command inside the run's shared DevBox. Exit code `0`
+- **Command** — runs a command inside the task's shared DevBox. Exit code `0`
   takes the `pass` branch; anything else takes `fail`. This is how you route on
   "do the tests actually pass", not on what an agent claims. It runs from one
   specific repository's checkout — see
@@ -122,10 +122,10 @@ A Decision node picks its branch using one of three **evaluators**:
   answers it may give.
 
 <Aside type="caution" title="Command and Agent decisions need a workspace">
-A Command or Agent decision runs *inside* the run's DevBox, and only an Agent Run
-or a Loop node hands one over — a Prototype's variants each keep their own. If
-you draw a Command or Agent decision that could be reached before any run or loop
-has gone first, the workflow refuses to save and tells you so. Put a run or loop
+A Command or Agent decision runs *inside* the task's DevBox, and only a Task or
+a Loop node hands one over — a Prototype's variants each keep their own. If
+you draw a Command or Agent decision that could be reached before any Task or Loop
+has gone first, the workflow refuses to save and tells you so. Put a Task or a Loop
 before it, or pin the workflow to an existing DevBox.
 </Aside>
 
@@ -133,10 +133,10 @@ before it, or pin the workflow to an existing DevBox.
 
 A Command decision is a bare command — `npm test`, `pytest`, `make check` — and
 what it means depends entirely on the directory it runs in. It runs from the
-checkout of **the repository the run's DevBox was launched for**:
+checkout of **the repository the task's DevBox was launched for**:
 
 1. the workflow's own **Repository** setting, if you set one;
-2. otherwise the `repoUrl` the run was started with, if any;
+2. otherwise the `repoUrl` the task was started with, if any;
 3. otherwise the **first** repository in the project's list.
 
 That repository always takes its own short name as its folder. Every other
@@ -181,7 +181,7 @@ Two things to get right:
   is `../<folder>`.
 
 <Aside type="tip" title="Check where it ran">
-Every Command decision records the directory it used. Open the run, expand the
+Every Command decision records the directory it used. Open the task, expand the
 decision's verdict in the History, and read the **Ran in** line. If a command that passes
 by hand fails here, that line is the first thing to check — it is usually
 pointing at a repository you did not mean.
@@ -196,7 +196,7 @@ never have to remember them.
 
 | Predecessor | Branch labels it can produce |
 |---|---|
-| **Agent Run** | `completed` · `failed` · `skipped` · `stopped` |
+| **Task** | `completed` · `failed` · `skipped` · `stopped` |
 | **Loop** | `verified` · `needs_owner` · `budget_exhausted` · `no_progress` · `circuit_broken` · `error` · `user_cancelled` |
 | **Prototype** | `completed` · `failed` · `cancelled` · `archived` |
 | **Workflow** | `completed` · `failed` |
@@ -207,7 +207,7 @@ report — "why did you stop" *is* its outcome. That is what makes
 
 Every routing node also accepts a **`default`** branch, which catches anything
 the other labels did not match. If a result matches no branch and there is no
-`default`, the run fails rather than quietly stopping — a graph that silently
+`default`, the task fails rather than quietly stopping — a graph that silently
 does nothing is worse than one that tells you it has a hole.
 
 ## A workflow as a step
@@ -230,17 +230,17 @@ has and this one lacks.
 
 **Its inputs are filled in on the step.** Give each one a fixed value or one of the outer
 workflow's own inputs. A required input left empty stops the save. `repoUrl` is not a
-field to fill in: it is always the repository the run uses.
+field to fill in: it is always the repository the task uses.
 
-**It is one run.** One entry in every list, one cost, one Stop, one notification when it
-starts and one when it ends. A run keeps the version of Deploy it started with; the next
-run uses the changes.
+**It is one task.** One entry in every list, one cost, one Stop, one notification when it
+starts and one when it ends. A task keeps the version of Deploy it started with; the next
+one uses the changes.
 
 **How it ends decides what comes next.** The step is `completed` when the inner workflow
 reached its own end, and `failed` when a step in it failed with nothing drawn for that, when
 an answer matched no branch, or when a loop-back was used up. Put a **Status** decision
 after it to route on the two. Without one, a failure inside fails the workflow around it.
-Two endings always end the whole run: a step that could not be started at all, and an
+Two endings always end the whole task: a step that could not be started at all, and an
 approval nobody answered in time with no timeout branch.
 
 | Limit | |
@@ -262,49 +262,49 @@ review again" is expressible without a separate construct. A backwards
 connection is drawn dashed and carries a cap: **`⟲ max N`**.
 
 The cap is what makes it finite. When a back-edge has been traversed N times the
-run stops with `back_edge_exhausted` rather than cycling forever. If you want
+task stops with `back_edge_exhausted` rather than cycling forever. If you want
 something better than a failure at the end of the rope, wire an explicit
 give-up branch off the decision — for example a Human Approval that asks you
 whether to keep going.
 
-A node re-entered by a back-edge shows a **×N** badge in the run trace, so you
-can see at a glance which parts of the graph the run went around more than once.
+A node re-entered by a back-edge shows a **×N** badge in the trace, so you
+can see at a glance which parts of the graph the task went around more than once.
 
-## What a run looks like
+## What a workflow task looks like
 
 Firing a workflow **snapshots** its definition. Editing the workflow afterwards
-never changes a run that is already in flight, and never rewrites the history of
-one that has finished — a run is a record of what was actually executed. To
-change a single run instead, edit its steps from the run page (see
-[Changing a run after it starts](#changing-a-run-after-it-starts)).
+never changes a task that is already in flight, and never rewrites the history of
+one that has finished — a task is a record of what was actually executed. To
+change a single task instead, edit its steps from the task page (see
+[Changing a task after it starts](#changing-a-task-after-it-starts)).
 
-The run page has two boxes: the graph, and a panel beside it. The line above the graph
-says what is happening now, what needs an answer, or why the run ended. The panel's
-**Details** tab shows the run: its details, inputs, DevBoxes, cost and **History**, one row
+The task page has two boxes: the graph, and a panel beside it. The line above the graph
+says what is happening now, what needs an answer, or why the task ended. The panel's
+**Details** tab shows the task: its details, inputs, DevBoxes, cost and **History**, one row
 per attempt, newest first. Press a step and it gets a section of its own at the top of that
-tab, with the run's details still below it. **Open in the Run tab** there takes you to the
-step's conversation. Costs roll up from the steps to the run total, so a workflow's cost is the real sum of the work it did.
+tab, with the task's details still below it. **Open in the Task tab** there takes you to the
+step's conversation. Costs roll up from the steps to the task total, so a workflow's cost is the real sum of the work it did.
 
-The definition page keeps the full **run history** for that workflow, and while
+The definition page lists every task of that workflow, and while
 one is in flight it carries a live banner through to it.
 
-## Watching a run
+## Watching a workflow task
 
-A firing walks the graph **one node at a time**, all of it in the run's one
+A firing walks the graph **one node at a time**, all of it in the task's one
 shared DevBox on its one branch — the same workspace every node before it has
-been writing to. Open the run and you watch that walk happen: the step in progress has a
-moving outline, a dot travels the line when the run moves on, and the path it took stays
+been writing to. Open the task and you watch that walk happen: the step in progress has a
+moving outline, a dot travels the line when the task moves on, and the path it took stays
 lit. Steps it has not reached are dimmed.
 
 - **Follow** keeps the graph and the panel on the step in progress. Moving the graph
   yourself turns it off. It never takes a panel away while you are writing in it.
-- **Only this path** hides the steps the run did not use.
+- **Only this path** hides the steps the task did not use.
 - Press a **Workflow** step to go into it. The address in your browser names the step that
   is open, so a link or a reload opens the same one.
 - Either box can fill the page or fold to a narrow rail that shows the state. On a phone the
   panel is a sheet over the graph.
 
-A step reads as one of these, and so does the run, wherever it is listed:
+A step reads as one of these, and so does the task, wherever it is listed:
 
 | | |
 |---|---|
@@ -316,50 +316,50 @@ A step reads as one of these, and so does the run, wherever it is listed:
 | **Stopped** | Somebody stopped it |
 | **Done** | It finished |
 
-If the graph carries a **Human Approval** node, the run stops there and waits
+If the graph carries a **Human Approval** node, the task stops there and waits
 — it reads **Needs you** until someone answers, however long that takes — then
 resumes down whichever branch the answer selects.
 
 <ThemedImage
   dark={runTraceDark}
   light={runTraceLight}
-  title="Workflow run"
-  alt="A workflow run waiting for a person: the line above the graph reads Needs you, the path taken is lit up to the step Release approval, a workflow with five steps comes after it, and the panel's Details tab shows that step in a section of its own, with the approval's question and a button to approve, above the run's details."
+  title="Task"
+  alt="A workflow task waiting for a person: the line above the graph reads Needs you, the path taken is lit up to the step Release approval, a workflow with five steps comes after it, and the panel's Details tab shows that step in a section of its own, with the approval's question and a button to approve, above the task's details."
 />
 
-## Changing a run after it starts
+## Changing a task after it starts
 
-A run works from the snapshot taken when it was fired, but that snapshot is
-not frozen for good. From the run page you can change a step the run has not
-reached yet, or send the run back to a step and start again from there. Both
-change **this run only**: the saved workflow definition is never touched, so
+A task works from the snapshot taken when it was fired, but that snapshot is
+not frozen for good. From the task page you can change a step the task has not
+reached yet, or send the task back to a step and start again from there. Both
+change **this task only**: the saved workflow definition is never touched, so
 the next firing still uses the graph you saved.
 
-Click a node on the run page to open its panel. The buttons at the bottom of
-that panel depend on where the node sits relative to the run. You only see
+Click a node on the task page to open its panel. The buttons at the bottom of
+that panel depend on where the node sits relative to the task. You only see
 them if you can manage workflows.
 
-### Edit a step before the run reaches it
+### Edit a step before the task reaches it
 
-On an active run, a step that is still ahead of the run shows **Edit step**.
-"Ahead" means reachable from the step the run is on now by following the
-graph, which includes a step that a review loop-back can send the run back to.
+On an active task, a step that is still ahead of the task shows **Edit step**.
+"Ahead" means reachable from the step the task is on now by following the
+graph, which includes a step that a review loop-back can send the task back to.
 
 **Edit step** opens a dialog titled `Edit "<step>"` holding only that step's
 own settings: its prompt, engine and model, timeout, a decision's command, an
 approval's question, and so on. Click **Save edit**. Nothing is stopped; the
-run carries on with its current step, and the edited step runs with the new
-settings when the run gets to it. A toast confirms this, and the run's
+task carries on with its current step, and the edited step runs with the new
+settings when the task gets to it. A toast confirms this, and the task's
 timeline records a marker:
 
 ```
-✎ Edited "<step>" by <you> · applies when the run reaches it
+✎ Edited "<step>" by <you> · applies when the task reaches it
 ```
 
-If the run reaches that step before you save, the edit is refused and the
+If the task reaches that step before you save, the edit is refused and the
 dialog tells you to restart from the step instead. Edits apply one step at a
-time, and reach the steps inside a Workflow step too, without changing that workflow. A step the run has already passed can't be edited this way, because the
-run will not reach it again unless you restart from it.
+time, and reach the steps inside a Workflow step too, without changing that workflow. A step the task has already passed can't be edited this way, because the
+task will not reach it again unless you restart from it.
 
 ### Restart from a step
 
@@ -367,48 +367,48 @@ Every node also shows a restart button, worded for where it sits:
 
 | Button | Shown on |
 |---|---|
-| **Stop, edit & restart** | the step the run is on now |
-| **Stop, edit & restart from here** | any other step of an active run, including a run waiting at a Human Approval |
-| **Edit & restart from here** | any step of a finished run: done, failed or stopped |
+| **Stop, edit & restart** | the step the task is on now |
+| **Stop, edit & restart from here** | any other step of an active task, including a task waiting at a Human Approval |
+| **Edit & restart from here** | any step of a finished task: done, failed or stopped |
 | **Restart from here** | a Workflow step: it starts again at its first step |
 
 The dialog lets you change the step's settings before it runs again, and the
-run's inputs as well. The one exception is a run started by a schedule's
+task's inputs as well. The one exception is a task started by a schedule's
 fan-out: its input values are what identify it, so the dialog shows them but
 won't let you change them. Leave the fields as they are to restart with the
 same settings.
 
-When you confirm, the run goes back to that step and continues through the
+When you confirm, the task goes back to that step and continues through the
 graph from there. Before you do, the dialog spells out what that means:
 
-- **On an active run, the step running now is stopped.**
-- **Git is not rewound.** The run has one branch that every step shares, so
+- **On an active task, the step running now is stopped.**
+- **Git is not rewound.** The task has one branch that every step shares, so
   commits made by later steps stay on it. The restarted step continues on top
   of them, not from the state it originally saw.
 - **Loop limits downstream are reset.** Any capped loop-back reachable from
   the step gets its full `⟲ max N` budget again, and the dialog says how many
   edges that affects.
-- **Re-opening a finished run uses one of your concurrent workflow-run
-  slots**, the same as firing a new one. If the run's DevBox has been stopped
+- **Re-opening a finished task counts as one of your workflows at
+  once**, the same as firing a new one. If the task's DevBox has been stopped
   it is started again. If that isn't possible, the step starts on a fresh
   DevBox from the branch as it was last pushed, and any uncommitted work is
   lost.
 
-Earlier attempts are not deleted. They stay in the run's timeline, marked as
-superseded, and what they cost still counts toward the run total. The
+Earlier attempts are not deleted. They stay in the task's timeline, marked as
+superseded, and what they cost still counts toward the task total. The
 timeline also records the restart:
 
 ```
 ⟲ Restarted from "<step>" (was on "<other step>") by <you> · loop limits reset
 ```
 
-Because a finished run can be re-opened this way, **stopping a run is not
-final**: a stopped run can be picked up again from any of its steps.
+Because a finished task can be re-opened this way, **stopping a task is not
+final**: a stopped task can be picked up again from any of its steps.
 
 ## Scheduling a workflow
 
-A [Schedule](/concepts/schedules) can fire a workflow the same way it fires a
-run — on a cron expression, or on an interval. The schedule references the
+A [Schedule](/concepts/schedules) can fire a workflow the same way it starts any other
+task — on a cron expression, or on an interval. The schedule references the
 workflow by id, so it always fires the current saved definition.
 
 ## Workflow Library
@@ -477,8 +477,8 @@ On a phone, the header's other actions fold into the same **…** menu.
 
 ## Availability
 
-The [limit](/reference/limits) is on **concurrently active workflow
-runs**, not on how many workflows you have drawn. Saving definitions is
+The [limit](/reference/limits) is on how many **workflows run
+at once**, not on how many you have drawn. Saving definitions is
 unlimited.
 
 ## Next steps
@@ -486,5 +486,5 @@ unlimited.
 - [Create a Workflow](/guides/create-a-workflow) — draw and fire your first one
 - [Loops](/concepts/loops) — the iterate-until-verified node, on its own
 - [Prototyping](/concepts/prototyping) — the race-N-engines node, on its own
-- [Runs](/concepts/runs) — what a single agent run is
+- [Tasks](/concepts/tasks) — what one agent working on a prompt looks like
 - [Schedules](/concepts/schedules) — firing a workflow on a timer

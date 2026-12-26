@@ -1,21 +1,21 @@
 ---
-title: Run an agent on demand
+title: Start a task
 description: Three copy-paste recipes for one-off agent jobs — take a ticket to a PR, delegate across engines, and reproduce-and-fix a bug.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Three ready-to-run recipes for **[Runs](/concepts/runs)** — one-off agent jobs
+Three ready-to-run recipes for **[tasks](/concepts/tasks)** — one-off agent jobs
 you start on demand. Each gives you a prompt to copy, how to set it up, and what
-happens. For what a Run is — the timeline, pausing to ask you, steering — see the
-[Runs concept](/concepts/runs).
+happens. For what a task is — the timeline, pausing to ask you, steering — see the
+[Tasks concept](/concepts/tasks).
 
 ## Sweep the backlog until a PR
 
-A single **autonomous** Run that picks up a ticket and carries it all the way to
+A single **autonomous** task that picks up a ticket and carries it all the way to
 a pull request — no babysitting. Copy the prompt, pin a host, and let it go.
 
-**The prompt** — paste this into the Run composer:
+**The prompt** — paste this into the task composer:
 
 ```text
 Find the highest-priority open issue labeled `ready-for-dev` in this repo.
@@ -28,10 +28,10 @@ they pass. Report the PR link when done.
 
 <Steps>
 
-1. Open the **Runs** page → **+ New run**, and paste the prompt above.
+1. Open the **Tasks** page → **+ New task**, and paste the prompt above.
 
 2. **Pin a Target** — a [worker](/concepts/workers) **and** an image (autonomous
-   Runs can't ask you to pick one, so this is required).
+   tasks can't ask you to pick one, so this is required).
 
 3. Pick an **Engine** (e.g. **Codex**, or auto-detect) and set
    **Mode: Autonomous**.
@@ -41,7 +41,7 @@ they pass. Report the PR link when done.
 </Steps>
 
 **How it works** — it runs unattended, never pausing for input. On the
-[timeline](/concepts/runs#the-timeline--watch-it-work) you watch it:
+[timeline](/concepts/tasks#the-timeline--watch-it-work) you watch it:
 
 1. list the open issues (`gh issue list --label ready-for-dev`) and pick the top one;
 2. launch a DevBox and implement the change;
@@ -51,16 +51,16 @@ they pass. Report the PR link when done.
 <Aside type="tip">
   Want this every night instead of once? It's the same recipe as the
   [nightly backlog sweep](/guides/recurring-work#nightly-backlog-sweep) Schedule
-  — a Schedule is this Run on a cron cadence.
+  — a Schedule is this task on a cron cadence.
 </Aside>
 
-## One run, every engine
+## One task, every engine
 
-A Run isn't tied to a single engine — the coordinator can delegate different
+A task isn't tied to a single engine — the coordinator can delegate different
 subtasks to different [engines](/concepts/subagents), each playing to its
 strengths, all in one timeline.
 
-**The prompt** — name an engine per task right in the instruction:
+**The prompt** — name an engine per piece of work right in the instruction:
 
 ```text
 Do three things, each with the tool I name:
@@ -73,7 +73,7 @@ Do three things, each with the tool I name:
 
 <Steps>
 
-1. **+ New run**, and paste the prompt above.
+1. **+ New task**, and paste the prompt above.
 
 2. **Pick a Target** worker (or leave it blank and answer when it asks). Keep
    **Mode: Interactive** so you can steer.
@@ -82,22 +82,22 @@ Do three things, each with the tool I name:
 
 </Steps>
 
-**How it works** — the [timeline](/concepts/runs#the-timeline--watch-it-work)
+**How it works** — the [timeline](/concepts/tasks#the-timeline--watch-it-work)
 shows the coordinator delegating each subtask to the engine you named: a
 **Codex** step, then a **Claude Code** step, then a **Copilot** step, each a
 distinct entry. Answer any question inline (e.g. Claude Code pausing to confirm
-the guide's scope), and the Run finishes with a single **completed** summary
+the guide's scope), and the task finishes with a single **completed** summary
 covering all three pieces.
 
 <Aside type="note">
-  Name the engine explicitly when it matters — left on auto-detect, the run
-  picks one CLI for the whole job. See [Engines](/concepts/subagents) for what
+  Name the engine explicitly when it matters — left on auto-detect, the task
+  uses one CLI for the whole job. See [Engines](/concepts/subagents) for what
   each is good at.
 </Aside>
 
 ## Reproduce and fix a bug from a ticket
 
-An **interactive** Run that takes a bug report, reproduces it, and fixes it —
+An **interactive** task that takes a bug report, reproduces it, and fixes it —
 pausing to ask you whenever the expected behavior is ambiguous.
 
 **The prompt** — paste this into the composer, with the bug's issue URL in the
@@ -114,7 +114,7 @@ behavior is ambiguous, ask me before deciding.
 
 <Steps>
 
-1. **+ New run**, paste the prompt, and put the issue URL in **Ticket** so
+1. **+ New task**, paste the prompt, and put the issue URL in **Ticket** so
    the repo and issue context are cloned into the DevBox.
 
 2. Leave the **Target** blank (answer when it asks) or pin one. Keep
@@ -125,13 +125,13 @@ behavior is ambiguous, ask me before deciding.
 </Steps>
 
 **How it works** — it reproduces the bug, and if the expected behavior is
-unclear it **[pauses and asks you](/concepts/runs#it-can-pause-and-ask-you)**
+unclear it **[pauses and asks you](/concepts/tasks#it-can-pause-and-ask-you)**
 (status **Needs you**) — you answer inline and it resumes from exactly there. It
 writes a failing test, fixes until green, and opens the PR. You watch and
-[steer](/concepts/runs#steering--the-chat) the whole thing on the timeline.
+[steer](/concepts/tasks#steering--the-chat) the whole thing on the timeline.
 
 ## Next
 
-- [Runs](/concepts/runs) — how Runs work (timeline, pausing, steering, modes).
+- [Tasks](/concepts/tasks) — how tasks work (timeline, pausing, steering, modes).
 - [Automate recurring work](/guides/recurring-work) — the same ideas on a cron cadence.
 - [Engines](/concepts/subagents) — pick the right engine per job.

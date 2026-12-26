@@ -39,7 +39,7 @@ so it catches the visual and end-to-end bugs a headless run sails right past.
 
 <Steps>
 
-1. When launching a DevBox (Quick Launch, a [Run](/concepts/runs), or a
+1. When launching a DevBox (Quick Launch, a [task](/concepts/tasks), or a
    [Schedule](/concepts/schedules)), pick an image that includes the **Display**
    capability — the combined image ships it.
 
@@ -70,22 +70,22 @@ Visual testing works on [Windows DevBoxes](/concepts/windows-containers) too. A
 real Windows VM with the desktop means the agent can verify your app actually
 renders on Windows — useful when "it works on Linux" isn't the same as "it ships."
 
-## Inside Runs and Schedules
+## Inside tasks and Schedules
 
 Visual testing isn't a separate mode — it's a capability of the DevBox, so it works
 anywhere a DevBox does:
 
-- In an **interactive [Run](/concepts/runs)**, you can watch the agent open the app
+- In an **interactive [task](/concepts/tasks)**, you can watch the agent open the app
   and step in when something looks off.
-- In a **[Schedule](/concepts/schedules)** or autonomous Run, the agent uses the
+- In a **[Schedule](/concepts/schedules)** or autonomous task, the agent uses the
   desktop unattended — e.g. an overnight job that builds a feature and visually
   verifies the UI before opening a PR.
-- In a [multi-agent run](/guides/multi-agent-runs), one agent in the relay can be
+- In a [multi-agent task](/guides/multi-agent-tasks), one agent in the relay can be
   the one that opens the app and checks the render.
 
 ## Related
 
-- [Multi-agent runs](/guides/multi-agent-runs) — a relay where one agent tests visually
+- [Multi-agent tasks](/guides/multi-agent-tasks) — a relay where one agent tests visually
 - [Windows Containers](/concepts/windows-containers)
 - [Runtime Catalog](/concepts/runtime-catalog) — the visual desktop in the DevBox
-- [Runs](/concepts/runs) · [Schedules](/concepts/schedules)
+- [Tasks](/concepts/tasks) · [Schedules](/concepts/schedules)

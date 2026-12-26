@@ -16,13 +16,13 @@ right-hand nav jumps between them).
 Everything injected into the DevBoxes you launch, in one honest place. Three
 groups:
 
-- **Service access** — the provider tokens your runs need to reach
+- **Service access** — the provider tokens your tasks need to reach
   repositories and tickets: GitHub, Azure DevOps, GitLab, and Jira. Each row
   names the env var it injects (`GH_TOKEN`, `AZURE_DEVOPS_EXT_PAT`,
   `GITLAB_TOKEN`, `JIRA_API_TOKEN`) and the scopes the token needs. A
   configured token shows a check mark; a missing one is exactly what makes a
-  run against that provider **skip before spending AI tokens** — see
-  [run readiness & skip reasons](/reference/environment-variables/#run-readiness--skip-reasons).
+  task against that provider **skip before spending AI tokens** — see
+  [task readiness & skip reasons](/reference/environment-variables/#task-readiness--skip-reasons).
 - **Agent Secrets** — the AI coding agents' own API keys and tokens, an
   alternative to signing each agent in per worker: the **Claude OAuth token**
   (`CLAUDE_CODE_OAUTH_TOKEN`), **Anthropic API key** (`ANTHROPIC_API_KEY`),
@@ -36,7 +36,7 @@ groups:
   [agent secrets](/reference/environment-variables/#agent-secrets).
 - **Global variables** — free-form variables injected into **every** DevBox
   you launch. Mark a variable **secret** to encrypt it at rest and redact its
-  value from run traces. [Project](/concepts/projects) variables override
+  value from task traces. [Project](/concepts/projects) variables override
   global ones on a name collision — see
   [sources & precedence](/reference/environment-variables/#sources--precedence).
 
@@ -60,7 +60,7 @@ back to the default at any time.
 - **`NUCLEUS.md`** — [Nucleus](/concepts/nucleus), the assistant you talk to in
   the dashboard. See [Nucleus Configuration](/guides/nucleus-config).
 - **`NOVA.md`** — [Nova](/concepts/nova), the coordinator that executes your
-  Runs, Schedules, Loops and Prototypes. See
+  tasks, schedules, loops and prototypes. See
   [Nova Configuration](/guides/nova-config).
 
 Both files are stored **against your account**, so they follow you to whichever
@@ -74,8 +74,8 @@ on **your own** Claude credential. Store it under
 [Environment Variables → Agent Secrets](#environment-variables) (an
 **Anthropic API key** or a **Claude OAuth token**). Each stored Claude
 credential then appears under **Bring your own key** in this section with a
-**Use for Nova and Nucleus** switch, **on by default** — leave it on, or Runs and
-Schedules have no key to run on. The same control picks the Claude model they
+**Use for Nova and Nucleus** switch, **on by default** — leave it on, or tasks and
+schedules have no key to run on. The same control picks the Claude model they
 run on. The
 OAuth option routes them through your personal Claude subscription — make sure
 your usage complies with Anthropic's terms. See

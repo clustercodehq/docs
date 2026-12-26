@@ -1,6 +1,6 @@
 ---
 title: Limits
-description: What one ClusterCode account can run at once — workers, DevBoxes, runs, schedules and the rest — and how to ask for more.
+description: What one ClusterCode account can run at once — workers, DevBoxes, tasks, schedules and the rest — and how to ask for more.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -8,7 +8,7 @@ import PlanLimitsTable from '../../../components/PlanLimitsTable.astro';
 
 ClusterCode runs on **your own machines** and **your own AI key**, so the limits
 on an account are about how much can be going at once: how many workers are
-connected, how many DevBoxes and runs are live, how many schedules exist.
+connected, how many DevBoxes and tasks are live, how many schedules exist.
 
 Accounts are free, and every account has the limits below. When you reach one, the message names the
 limit and its value, with a **Reach out to us** link. If you need more than
@@ -28,11 +28,11 @@ A few notes:
   use a slot — being connected does.
 - **Concurrent DevBoxes** is twice the worker limit, counted across all your
   [workers](/concepts/workers) — not a cap of two on each machine.
-- **Concurrent runs** counts [nested runs](/concepts/runs#nested-runs) too. A
-  nested run past the limit waits for a free slot. Subagents take no slot of
+- **Tasks at once** counts [linked tasks](/concepts/tasks#linked-tasks) too. A
+  linked task past the limit waits for a free place. Subagents take no place of
   their own.
-- **Parallel subagents per run** is how many
-  [subagents](/concepts/runs#subagents) a single run may have working at once.
+- **Parallel subagents per task** is how many
+  [subagents](/concepts/tasks#subagents) a single task may have working at once.
 - **[Projects](/concepts/projects)** counts **active** projects only. Archived
   projects are inert and don't use a slot, so you can keep history without
   spending against the limit.
@@ -43,17 +43,17 @@ A few notes:
 - **[Contenders per prototype](/concepts/prototyping)** is how many
   engine+model pairs a single prototype may race. It's checked when you create
   the prototype. Concurrency across those contenders is still governed by
-  **Concurrent runs** — extra contenders queue and start automatically as run
-  slots free.
-- **[Active Workflows](/concepts/workflows)** caps workflow **runs** in
-  flight, not how many workflows you have drawn. Saving definitions is unlimited.
+  **Tasks at once** — extra contenders queue and start automatically as
+  places free up.
+- **[Workflows at once](/concepts/workflows)** caps how many workflows
+  are **in flight**, not how many you have drawn. Saving definitions is unlimited.
 - **Schedule cadence floor** is the shortest gap allowed between two firings of
   one [schedule](/concepts/schedules#limits).
 - **Concurrent terminals** and **Concurrent displays** are each counted across
   all your DevBoxes, not per DevBox.
 - **Display idle timeout** closes a visual desktop that nobody is using, which
   frees its display slot.
-- **History retention** is how long DevBox events, run records and logs are
+- **History retention** is how long DevBox events, task records and logs are
   kept.
 - **Seats** is how many people share the account. See
   [Team Setup](/guides/team-setup).

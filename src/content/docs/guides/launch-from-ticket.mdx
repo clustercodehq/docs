@@ -6,7 +6,7 @@ description: End-to-end guide for launching a DevBox from a ticket URL.
 The hands-on ClusterCode workflow: paste a ticket, get a DevBox prepared for it —
 repo cloned, branch created, ticket context written, agent CLI installed — and take
 the terminal yourself. To have ClusterCode do the work instead, see
-[Run an agent on demand](/guides/run-on-demand).
+[Start a task](/guides/start-a-task).
 
 ## Steps
 
@@ -53,7 +53,7 @@ environment, not an autonomous worker. To start work, pick one:
 |---|---|
 | To drive the agent yourself | Open the live terminal and run `claude` (or `codex`, `copilot`) |
 | The agent started for you on every launch | Add a Post-Launch Workflow to your `NUCLEUS.md` |
-| ClusterCode to plan and execute the whole ticket | [Start a Run](/guides/run-on-demand) with the ticket URL instead of launching a DevBox |
+| ClusterCode to plan and execute the whole ticket | [Start a task](/guides/start-a-task) with the ticket URL instead of launching a DevBox |
 
 ### 6. Monitor
 
@@ -68,10 +68,10 @@ A DevBox does not open a PR on its own — the agent working inside it does,
 when you ask it to. Once the work is done, from the live terminal:
 
 - `gh pr create --draft` opens the draft PR
-- Update the ticket from the terminal, or let a Run handle it
+- Update the ticket from the terminal, or let a task handle it
 
 If you want ticket → PR with no manual steps, that's a
-[Run](/guides/run-on-demand), not a launch.
+[task](/guides/start-a-task), not a launch.
 
 ## Tips
 

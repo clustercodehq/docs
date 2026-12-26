@@ -1,6 +1,6 @@
 ---
-title: Multi-Agent Runs
-description: One run, a whole team of agents — Claude plans, Codex reviews, Copilot tests, Claude fixes — each doing the step it's best at.
+title: Multi-Agent Tasks
+description: One task, a whole team of agents — Claude plans, Codex reviews, Copilot tests, Claude fixes — each doing the step it's best at.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -8,19 +8,19 @@ import ThemedImage from '../../../components/ThemedImage.astro';
 import multiAgentDark from '../../../assets/screenshots/feature-multi-agent-dark-20261223.png';
 import multiAgentLight from '../../../assets/screenshots/feature-multi-agent-light-20261223.png';
 
-Real work isn't one prompt, so a ClusterCode Run doesn't have to be one agent. Hand
-a Run a job and it can run like a team: one agent plans, another reviews, a third
+Real work isn't one prompt, so a ClusterCode task doesn't have to be one agent. Describe
+the job and the task can work like a team: one agent plans, another reviews, a third
 writes the tests, and the findings route back to whoever should fix them — all in a
-single Run, on one DevBox.
+single task, on one DevBox.
 
-This works the same way in both [Runs](/concepts/runs) and
+This works the same way in both [tasks](/concepts/tasks) and
 [Schedules](/concepts/schedules).
 
 <ThemedImage
   dark={multiAgentDark}
   light={multiAgentLight}
-  title="Runs"
-  alt="A finished multi-agent Run. A Claude subagent writes a pricing helper and reports back, the Run asks what is next, and the operator hands the next step to Codex. A Codex subagent then adds the tests and runs them. Each subagent has its own box with its engine and model, in one Run on one DevBox."
+  title="Tasks"
+  alt="A finished multi-agent task. A Claude subagent writes a pricing helper and reports back, the task asks what is next, and the operator hands the next step to Codex. A Codex subagent then adds the tests and runs them. Each subagent has its own box with its engine and model, in one task on one DevBox."
 />
 
 <Aside type="note">
@@ -37,7 +37,7 @@ You don't call APIs or write any special syntax. You describe the
 relay the way you'd brief a team, naming the agents by their familiar names —
 "Claude," "Codex," "Copilot" — and ClusterCode does the wiring:
 
-- It **maps each name to an engine** — "Claude" → the Run's Claude engine,
+- It **maps each name to an engine** — "Claude" → the task's Claude engine,
   "Codex" → Codex, "Copilot" → GitHub Copilot. (See [Engines](/concepts/subagents)
   for the engine table.)
 - It **threads sessions** so "keep the same Claude session" actually resumes that
@@ -47,7 +47,7 @@ relay the way you'd brief a team, naming the agents by their familiar names —
 ## A worked example
 
 Here's a real orchestration instruction — the kind you'd paste straight into the
-**+ New run** composer. It hands a small coding task to a team of three engines and
+**+ New task** composer. It hands a small coding job to a team of three engines and
 takes it end to end:
 
 ```text
@@ -110,7 +110,7 @@ fix it.
 
 The example is a relay: each step needs the one before it, so the agents work one
 after another. That comes from the instruction. When pieces of the work don't
-depend on each other, ask an interactive Run for them together:
+depend on each other, ask an interactive task for them together:
 
 ```text
 Start two subagents at the same time: have Claude write the API docs under docs/,
@@ -123,11 +123,11 @@ own files or folders. How many can work at once is your
 [parallel subagents limit](/reference/limits).
 
 Each agent is a card in the conversation. You can
-[open it beside the Run, message it, or stop it](/concepts/runs#subagents).
+[open it beside the task, message it, or stop it](/concepts/tasks#subagents).
 
 <Aside type="note">
-  A multi-agent Run divides the work. It does not have several agents attempt the
-  same task and pick the best result. For that, use a
+  A multi-agent task divides the work. It does not have several agents attempt the
+  same work and pick the best result. For that, use a
   [Prototype](/concepts/prototyping).
 </Aside>
 
@@ -135,12 +135,12 @@ Each agent is a card in the conversation. You can
 
 <Steps>
 
-1. Open **+ New run** and paste an orchestration instruction like the example above
+1. Open **+ New task** and paste an orchestration instruction like the example above
    (point it at your own repo and task).
 
 2. Set the **target** — a worker and an image. The combined image carries all three
    engines (Claude, Codex, Copilot); make sure each is authenticated before a long
-   run so it doesn't fail partway.
+   task so it doesn't fail partway.
 
 3. **Send** it and watch the stages land in order — plan → review → implement →
    tests → review → fix → PR — each on its own engine, resuming the right session.
@@ -150,11 +150,11 @@ Each agent is a card in the conversation. You can
 <Aside type="tip">
   An agent in the relay can also [visually test](/guides/visual-testing) — e.g. have
   Claude open the running app on the DevBox desktop and check the render as part of
-  the run.
+  the task.
 </Aside>
 
 ## Related
 
 - [Engines](/concepts/subagents) — what each engine runs on and how it pauses
-- [Runs](/concepts/runs) · [Schedules](/concepts/schedules)
+- [Tasks](/concepts/tasks) · [Schedules](/concepts/schedules)
 - [Visual testing](/guides/visual-testing) — let an agent in the relay see the screen
