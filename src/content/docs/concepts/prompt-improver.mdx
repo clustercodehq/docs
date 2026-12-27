@@ -14,7 +14,7 @@ agent: press it and your text comes back rewritten, streamed word by word with
 **Accept** and **Discard** underneath.
 
 Two kinds of text live behind that one sparkle, and they need opposite
-treatment. A **task** — a Run instruction, a Schedule, a Loop goal — should come
+treatment. **Instructions for work** — for a task, a schedule or a loop — should come
 back as a goal with steps and a definition of done. A **standing configuration
 file** — your [NOVA.md](/guides/nova-config) or
 [NUCLEUS.md](/guides/nucleus-config) — should come back as the same preferences,
@@ -27,24 +27,24 @@ typed it, character for character.
 <ThemedImage
   dark={proposalDark}
   light={proposalLight}
-  alt="The New run composer with a one-line draft above and the improver's proposal below it: Goal, Steps and Constraints sections, the {issueId} blank preserved, and Accept / Discard buttons."
-  title="New run"
+  alt="The New task composer with a one-line draft above and the improver's proposal below it: Goal, Steps and Constraints sections, the {issueId} blank preserved, and Accept / Discard buttons."
+  title="New task"
 />
 
 ## Where you'll find it
 
 | Surface | Field |
 |---|---|
-| [Runs](/concepts/runs) | The **New run** composer — and the steering box while a run is in flight |
+| [Tasks](/concepts/tasks) | The **New task** composer — and the steering box while a task is in flight |
 | [Schedules](/concepts/schedules) | **Instructions**, in the create panel |
 | [Prototyping](/concepts/prototyping) | **Prompt** |
 | [Loops](/concepts/loops) | **Goal**, when you create a loop or reopen one |
-| [Workflows](/concepts/workflows) | **Prompt** on a Run or Prototype node, **Judging prompt** on a Decision node |
+| [Workflows](/concepts/workflows) | **Prompt** on a Task or Prototype node, **Judging prompt** on a Decision node |
 | [Nucleus](/concepts/nucleus) | The chat composer |
 | [NOVA.md](/guides/nova-config) | The **NOVA.md** editor, in Settings → App AI Assistants |
 | [NUCLEUS.md](/guides/nucleus-config) | The **NUCLEUS.md** editor, in Settings → App AI Assistants |
 
-The sparkle only rewrites the field it sits in. It never starts a run, saves a
+The sparkle only rewrites the field it sits in. It never starts a task, saves a
 schedule, or submits anything.
 
 ## Instruction improver vs system-prompt improver
@@ -55,7 +55,7 @@ field — there is nothing to pick, and nothing you can set wrongly.
 
 | | Instruction improver | System-prompt improver |
 |---|---|---|
-| **Where** | Runs and steering, Schedules, Prototyping, Loops, Workflows, Nucleus chat | The NOVA.md and NUCLEUS.md editors |
+| **Where** | Tasks and steering, Schedules, Prototyping, Loops, Workflows, Nucleus chat | The NOVA.md and NUCLEUS.md editors |
 | **Your text is** | a job to be done once | a standing configuration applied to every execution |
 | **You get back** | a goal, ordered steps, constraints, what "done" means | the same preferences, regrouped under your own headings |
 | **Braces mean** | a `{blank}` you are going to fill in | a literal naming template like `feature/{issue-number}-{slug}` |
@@ -125,7 +125,7 @@ worse than no rewrite at all. These hold for both kinds:
 **On a task field only:** it knows this surface. It's told which agents, models
 and effort levels exist where you're typing, so "use claude on high effort"
 comes back as the exact identifiers — and as an `@agent:model:effort` mention
-where mentions are honoured (Runs) or as plain prose where they aren't. If you
+where mentions are honoured (tasks) or as plain prose where they aren't. If you
 name an agent or tool that isn't available here, it keeps your word and flags it
 as an open question rather than substituting one.
 
@@ -183,7 +183,7 @@ the same one [Nucleus](/concepts/nucleus) and [Nova](/concepts/nova) use. See
 ## Next
 
 - [NOVA.md](/guides/nova-config) — the standing file for the coordinator that
-  *executes* your Runs, Schedules and Loops. Its sparkle runs the system-prompt
+  *executes* your tasks, schedules and loops. Its sparkle runs the system-prompt
   rewrite.
 - [NUCLEUS.md](/guides/nucleus-config) — the standing file for the assistant you
   *chat with*. Same sparkle, same system-prompt rewrite, different agent.

@@ -85,7 +85,7 @@ its branch and open the PR for you.
    Creating the loop arms it; the first iteration starts within a minute. Open
    the loop's detail page: each iteration appears on the timeline with its
    gate results, the verifier's per-gate reasoning, cost, and a link to the
-   underlying Run. Pause, resume, or cancel from the header at any time.
+   underlying task. Pause, resume, or cancel from the header at any time.
 
 </Steps>
 
@@ -97,7 +97,7 @@ its branch and open the PR for you.
   merge — review and merge on your terms.
 - **`no_progress`** — the loop caught itself producing equivalent attempts
   against the same failures and stopped (after giving itself one
-  [replanning turn](/concepts/loop-run-lifecycle#the-replanning-turn) to
+  [replanning turn](/concepts/loop-lifecycle#the-replanning-turn) to
   change course). Read the last iteration's verdicts; the goal usually needs
   more constraints, or the gate is testing the wrong thing.
 - **`budget_exhausted`** — the iteration or dollar cap hit first. The branch
@@ -125,4 +125,4 @@ its branch and open the PR for you.
 
 Curious what happens between "arm it" and "PR opened"? Every step of the
 cycle — guardrails, brief, gates, verifier, fingerprints — is documented in
-[How a Loop run works](/concepts/loop-run-lifecycle).
+[How a Loop works](/concepts/loop-lifecycle).

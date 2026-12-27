@@ -5,7 +5,7 @@ description: The CLI engines that do the coding inside a DevBox — Claude, Code
 
 import { Aside } from '@astrojs/starlight/components';
 
-Every [Schedule](/concepts/schedules) and [Run](/concepts/runs) has two layers. The
+Every [Schedule](/concepts/schedules) and [task](/concepts/tasks) has two layers. The
 **engine** is the inner one — the CLI that does the actual coding inside the
 DevBox.
 
@@ -13,14 +13,14 @@ DevBox.
 
 - **Coordinator** — the agent that runs the job: it reads your instruction,
   picks a host, launches the DevBox, and delegates the coding. In an
-  **interactive [Run](/concepts/runs)** the coordinator owns the **"ask the human"
+  **interactive [task](/concepts/tasks)** the coordinator owns the **"ask the human"
   tool**, so it can pause and ask you a question *regardless of which engine you
-  pick*. (A [Schedule](/concepts/schedules) — or an **autonomous** Run — has no
+  pick*. (A [Schedule](/concepts/schedules) — or an **autonomous** task — has no
   human, so it never pauses.)
 - **Engine (subagent)** — the CLI that writes the code inside the DevBox.
-  You choose it per Schedule or per Run. Each piece of work the coordinator
-  delegates is a [subagent](/concepts/runs#subagents) with its own session, which
-  you can open, message and stop on the Run's page.
+  You choose it per Schedule or per task. Each piece of work the coordinator
+  delegates is a [subagent](/concepts/tasks#subagents) with its own session, which
+  you can open, message and stop on the task's page.
 
 ## The engines
 
@@ -32,14 +32,14 @@ DevBox.
 
 Every engine runs on **your own** account with its provider. ClusterCode never
 substitutes a key of its own, so an engine that isn't signed in can't start —
-the run or schedule fails on agent auth and links you to
+the task or schedule fails on agent auth and links you to
 [agent sign-in](/guides/agent-sign-in) for the right worker.
 
 <Aside type="note">
-  **Can every engine pause and ask?** In a Run, yes: the coordinator asks on the
+  **Can every engine pause and ask?** In an interactive task, yes: the coordinator asks on the
   engine's behalf — for an ambiguous instruction, a host or image choice, or to
   relay a question the engine raised. In a **Schedule** or an **autonomous
-  Run**, none of them ask — there's no human in the loop.
+  task**, none of them ask — there's no human in the loop.
 </Aside>
 
 ## Two credentials, two jobs
@@ -52,7 +52,7 @@ separately:
 - The **engine** runs on its own login, held on the worker or injected into the
   DevBox.
 
-A Run that names Codex as its engine therefore needs both: your Claude
+A task that names Codex as its engine therefore needs both: your Claude
 credential for Nova, and a Codex login for the engine. See
 [Bring Your Own Key](/concepts/byo-subscription) for where each one is set.
 
@@ -63,7 +63,7 @@ credential for Nova, and a Codex login for the engine. See
 
 ## Choosing a model
 
-Every place that asks for an engine has a model picker beside it: the new-run
+Every place that asks for an engine has a model picker beside it: the new-task
 composer, and the forms for [Schedules](/concepts/schedules),
 [Loops](/concepts/loops), [Prototypes](/concepts/prototyping) and
 [Workflow](/concepts/workflows) steps. It lists the models that engine offers,
@@ -73,10 +73,10 @@ and you can type to filter.
 - You can also name a model in the instruction itself, such as "have Claude Opus
   review it".
 - A model your provider plan does not include fails on the engine's side, and the
-  Run reports it.
+  task reports it.
 
 A newer model can need a newer version of the engine's CLI in the DevBox. If an
 engine refuses a model the picker offers, update the CLI in the image.
 
-See [Runs](/concepts/runs) for how a paused question looks, and
+See [Tasks](/concepts/tasks) for how a paused question looks, and
 [Schedules](/concepts/schedules) for the autonomous contract.

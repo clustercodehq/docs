@@ -1,6 +1,6 @@
 ---
 title: Observatory
-description: An immersive, navigable galaxy view of your entire ClusterCode fleet — workers, DevBoxes, runs, and schedules as celestial bodies on one living map.
+description: An immersive, navigable galaxy view of your entire ClusterCode fleet — workers, DevBoxes, tasks, and schedules as celestial bodies on one living map.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -10,7 +10,7 @@ import observatoryLight from '../../../assets/screenshots/observatory-light-2026
 import observatoryProjectsDark from '../../../assets/screenshots/observatory-projects-dark-20261223.png';
 import observatoryProjectsLight from '../../../assets/screenshots/observatory-projects-light-20261223.png';
 
-The **Observatory** is an immersive, navigable **galaxy** view of everything in your ClusterCode workspace — one living map of your whole fleet. Instead of scanning a dozen lists, you see your [workers](/concepts/workers), [DevBoxes](/concepts/containers), [runs](/concepts/runs), and [schedules](/concepts/schedules) at a glance, each rendered as a celestial body orbiting the things it belongs to.
+The **Observatory** is an immersive, navigable **galaxy** view of everything in your ClusterCode workspace — one living map of your whole fleet. Instead of scanning a dozen lists, you see your [workers](/concepts/workers), [DevBoxes](/concepts/containers), [tasks](/concepts/tasks), and [schedules](/concepts/schedules) at a glance, each rendered as a celestial body orbiting the things it belongs to.
 
 You'll find it in the orchestrator's **Overview** nav. It follows your app theme (light or dark) and animates only the resources that are actually alive.
 
@@ -18,7 +18,7 @@ You'll find it in the orchestrator's **Overview** nav. It follows your app theme
   dark={observatoryDark}
   light={observatoryLight}
   title="Observatory"
-  alt="The Observatory galaxy view: the tenant sits at the center, with workers rendered as glowing suns and DevBoxes orbiting them as planets. Runs orbit as moons, schedules trace dashed orbits, and comets mark unassigned runs. Offline workers are grey. A legend and a Workers/Projects lens toggle frame the map."
+  alt="The Observatory galaxy view: the tenant sits at the center, with workers rendered as glowing suns and DevBoxes orbiting them as planets. Tasks orbit as moons, schedules trace dashed orbits, and comets mark unassigned tasks. Offline workers are grey. A legend and a Workers/Projects lens toggle frame the map."
 />
 
 <Aside type="tip">
@@ -35,9 +35,9 @@ Every resource in your fleet maps to a celestial body. Once you learn the legend
 | **Center** | **You** — your tenant, the root of everything you can access. |
 | **Sun** | A [Worker](/concepts/workers) — one of your machines. |
 | **Planet** | A [DevBox](/concepts/containers), orbiting its worker. Its **fill colour** is its status; its **ring** marks its [project](/concepts/projects). |
-| **Moon** | A [Run](/concepts/runs), orbiting its DevBox. **Amber** = triggered by a schedule. |
+| **Moon** | A [task](/concepts/tasks), orbiting its DevBox. **Amber** = triggered by a schedule. |
 | **Clock / dashed orbit** | A [Schedule](/concepts/schedules), circling its worker. |
-| **Comet** | An **unassigned** run or schedule — one with no worker or DevBox yet — orbiting you in the **holding belt**. |
+| **Comet** | An **unassigned** task or schedule — one with no worker or DevBox yet — orbiting you in the **holding belt**. |
 | **Constellation** | A [Project](/concepts/projects) (Projects lens only). |
 
 ## Two Lenses
@@ -58,7 +58,7 @@ A segmented toggle at the top right switches how the galaxy is grouped:
 
 - **Liveness tells you what matters.** Offline workers and stopped DevBoxes don't orbit — only active resources move. A still body is idle; a moving one is doing work.
 - **Colour is status.** A planet's fill tells you a DevBox's state at a glance.
-- **The holding belt is your backlog.** Comets orbiting the center are runs and schedules waiting for a worker or DevBox. If work isn't getting picked up, look here first.
+- **The holding belt is your backlog.** Comets orbiting the center are tasks and schedules waiting for a worker or DevBox. If work isn't getting picked up, look here first.
 - **Lenses answer different questions.** Reach for the **Workers** lens to reason about capacity and placement, and the **Projects** lens to see how a single project's work is spread across your fleet.
 
 <Aside type="note">

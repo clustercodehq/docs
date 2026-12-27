@@ -1,5 +1,5 @@
 ---
-title: How a Loop run works
+title: How a Loop works
 description: The full anatomy of a loop iteration — sweep, guardrails, cold-start brief, maker turn, gate execution, verifier verdict, fingerprints, replanning, and every way a loop can stop.
 ---
 
@@ -22,7 +22,7 @@ or broken, in which case it stops and tells you why.
 loop is due
  └─▶ guardrails ──✗──▶ stop / park
       └─▶ cold-start brief
-           └─▶ maker turn (autonomous Run)      ◀── live $ watchdog
+           └─▶ maker turn (autonomous task)     ◀── live $ watchdog
                 └─▶ clean tree? tamper screen
                      └─▶ deterministic gates (exit codes)
                           ├─ required gate fails ────────────▶ RED
@@ -56,7 +56,7 @@ Before anything is spawned, the controller checks — in this order:
 | Two consecutive equivalent attempts already recorded | Stop: `no_progress` |
 | Three consecutive failed iterations | Stop: `circuit_broken` |
 | Daily USD budget spent (`maxCostUsdDaily`) | **Park** until UTC midnight, then resume — a daily cap pauses, it never kills |
-| Your account's concurrent-run limit is full | **Park** for 5 minutes and retry — not counted as a failure |
+| Your account already has as many tasks at once as its limit allows | **Park** for 5 minutes and retry — not counted as a failure |
 
 All budgets are **US dollars** (plus the iteration cap and a wall-clock limit)
 — never tokens. The daily window rolls over at **UTC midnight**.
@@ -87,7 +87,7 @@ branch and the recorded history.
 ## 4. The maker turn
 
 The brief becomes the system prompt of a normal **autonomous
-[Run](/concepts/runs)** — it appears in your Runs list as
+[task](/concepts/tasks)** — it appears in your Tasks list as
 *Loop "name" — iteration N*, and you can open it and watch the transcript
 live.
 
@@ -95,7 +95,7 @@ live.
   the new iteration reuses it — warm working state, no re-clone. If it died,
   a fresh container is launched from the loop's image (or the loop's pinned
   DevBox is used).
-- **Wall-clock limit**: the iteration's Run is capped at the loop's
+- **Wall-clock limit**: the iteration's task is capped at the loop's
   `wallClockMsPerIteration` (default 60 minutes, clamped between 5 minutes and
   24 hours). The controller grants a short grace window past it, then
   hard-kills the maker.
@@ -104,7 +104,7 @@ live.
 
 While the maker runs, the controller meters its **actual AI spend live**,
 attributed to the iteration. The moment live spend crosses
-`maxCostUsdPerIteration`, the maker is halted mid-run, the iteration is
+`maxCostUsdPerIteration`, the maker is halted mid-task, the iteration is
 closed, and the loop stops with `budget_exhausted`. A runaway maker cannot
 burn past the cap and settle up later.
 
@@ -291,7 +291,7 @@ normal bookkeeping decides — retry after backoff, or trip the breaker.
 | Stop reason | Meaning |
 |---|---|
 | `verified` | All gates green, confirmed by re-run, verifier approved — PR opened |
-| `budget_exhausted` | Iteration cap, per-iteration USD cap (including a mid-run halt), or the last budgeted iteration went red |
+| `budget_exhausted` | Iteration cap, per-iteration USD cap (including a halt mid-task), or the last budgeted iteration went red |
 | `no_progress` | Two consecutive equivalent attempts after the replanning turn — the loop refused to spin |
 | `circuit_broken` | Three consecutive infrastructure failures |
 | `error` | An unrecoverable failure outside the iteration cycle |
@@ -308,13 +308,13 @@ Every decision above is written down as it happens:
 
 - Each controller step — gate results with exit codes, tamper warnings, the
   verifier's verdict and notes, budget halts, the final outcome — is appended
-  to the iteration's Run as timeline events, right next to the maker's own
+  to the iteration's task as timeline events, right next to the maker's own
   transcript.
 - Each iteration is snapshotted permanently: its brief, commit SHA, cost, both
   fingerprint halves, and every per-gate verdict with evidence.
 
 The loop's detail page renders this as the iteration timeline; each entry
-links to the underlying Run. When a loop claims "done", you can audit exactly
+links to the underlying task. When a loop claims "done", you can audit exactly
 why — and when it stops "stuck", you can see what it tried and what it was
 told to try next.
 
@@ -329,10 +329,10 @@ told to try next.
   [Jira + Confluence + Bitbucket case study](https://clustercode.io/blog/foreign-stack-case-study)
   for a full delivery with none of GitHub's tooling installed.
 - **Engine credentials** for the maker and verifier CLIs — your
-  [own API key or subscription login](/concepts/byo-subscription), same as any Run.
+  [own API key or subscription login](/concepts/byo-subscription), same as any task.
 
 ## Next steps
 
 - [Loops](/concepts/loops) — the concept overview
 - [Create a Loop](/guides/create-a-loop) — the practical walkthrough
-- [Runs](/concepts/runs) — what a maker turn is under the hood
+- [Tasks](/concepts/tasks) — what a maker turn is under the hood

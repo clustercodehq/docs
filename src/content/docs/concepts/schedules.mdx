@@ -13,10 +13,10 @@ import schedTimelineLight from '../../../assets/screenshots/schedule-timeline-li
 
 A **Schedule** runs an AI agent on a recurring **cron cadence** — wake up to
 draft PRs every morning, sweep for flaky tests nightly, audit dependencies
-weekly. Each run spins up a DevBox, does the work, and tears down on its own.
+weekly. Each task spins up a DevBox, does the work, and tears down on its own.
 
 Schedules are **autonomous**: no one is watching, so the agent never pauses to
-ask a question. If you want a back-and-forth, use a [Run](/concepts/runs) instead.
+ask a question. If you want a back-and-forth, start a [task](/concepts/tasks) yourself instead.
 
 <Aside type="tip">
   Ready to set one up? The [Automate recurring work](/guides/recurring-work)
@@ -27,7 +27,7 @@ ask a question. If you want a back-and-forth, use a [Run](/concepts/runs) instea
 <Aside type="note">
   Schedules are driven by **[Nova](/concepts/nova)**, ClusterCode's automation
   agent. Nova's coordination runs on the **Claude credential in your settings**
-  — a firing that finds none is recorded as a [skip](#skipped-runs), not run —
+  — a firing that finds none is recorded as a [skip](#skipped-tasks), not run —
   and the engine runs on its own login. See
   [Bring Your Own Key](/concepts/byo-subscription).
 </Aside>
@@ -40,7 +40,7 @@ ask a question. If you want a back-and-forth, use a [Run](/concepts/runs) instea
   lightMp4="/assets/media/schedules-timeline-light-20261223.mp4"
   lightPoster="/assets/media/schedules-timeline-light-poster-20261223.png"
   title="Schedules"
-  alt="The Schedules page switching from the list view — six recurring jobs, each showing its name, engine, last status, target, cadence and next run — to the timeline view, then stepping through the 24h, 3d and 7d ranges. Past executions are colored bars along each schedule's lane, and upcoming ones are dotted circles after the 'now' line."
+  alt="The Schedules page switching from the list view — six recurring jobs, each showing its name, engine, last status, target, cadence and next start — to the timeline view, then stepping through the 24h, 3d and 7d ranges. Past executions are colored bars along each schedule's lane, and upcoming ones are dotted circles after the 'now' line."
 />
 
 ## How it works
@@ -63,11 +63,11 @@ left for the result summary.
 Three views, each with a purpose:
 
 - **Schedules list** — every schedule, with its engine, cadence, target, next
-  run, and an **enabled/disabled** toggle. The top stats show how many are
+  start, and an **enabled/disabled** toggle. The top stats show how many are
   enabled, running now, and failed in the last 24h. Each row has **Run now** (to
   fire it immediately) and **Details**.
-- **Schedule detail / run history** — one schedule's configuration plus a
-  pass-rate and duration trend over its recent runs, and the list of past
+- **Schedule detail / History** — one schedule's configuration plus a
+  pass-rate and duration trend over its recent tasks, and the list of past
   executions (each with status and duration).
 - **Create / edit panel** — the form for a new or existing schedule (below).
 
@@ -75,17 +75,17 @@ Three views, each with a purpose:
   dark={historyDark}
   light={historyLight}
   title="Schedules"
-  alt="A schedule's detail page: a Stats card reading '3/4 passed · 75%' over the last 4 runs with a duration trend, the instructions, and the run history with a View run button on each run. The Details panel beside it lists the cadence, timezone, last and next run, target worker, image and engine."
+  alt="A schedule's detail page: a Stats card reading '3/4 passed · 75%' over the last 4 tasks with a duration trend, the instructions, and the history with a View task button on each task. The Details panel beside it lists the cadence, timezone, last task and next start, target worker, image and engine."
 />
 
 Open any execution to see its **timeline** — the same step-by-step trace a
-[Run](/concepts/runs#the-timeline--watch-it-work) has, reached from the schedule:
+[task](/concepts/tasks#the-timeline--watch-it-work) has, reached from the schedule:
 
 <ThemedImage
   dark={schedTimelineDark}
   light={schedTimelineLight}
   title="Schedules"
-  alt="A scheduled run opened from its schedule: the breadcrumb leads back to 'Nightly dependency audit', the timeline lists each assistant message and tool step from the vulnerability scan to opening PR #544, the Details panel shows the status, engine, times, target and image, and a Continue as run button sits below the timeline."
+  alt="A scheduled task opened from its schedule: the breadcrumb leads back to 'Nightly dependency audit', the timeline lists each assistant message and tool step from the vulnerability scan to opening PR #544, the Details panel shows the status, engine, times, target and image, and a Continue as a task button sits below the timeline."
 />
 
 ## Creating a schedule
@@ -94,12 +94,12 @@ From the **Schedules** page, **+ Schedule** opens the form:
 
 <Steps>
 
-1. **Prompt** — what the agent should do each run. Type `/` to insert a
+1. **Prompt** — what the agent should do each time. Type `/` to insert a
    [Shortcut](/concepts/shortcuts); a blank left unfilled is refused at save,
    because a schedule would otherwise send it to the agent on every tick.
 
 2. **Cadence** — a cron expression (e.g. `0 6 * * 1-5` for weekdays at 6am), or
-   a preset (Hourly, Daily, Weekly). A live preview shows the next run time.
+   a preset (Hourly, Daily, Weekly). A live preview shows the next start.
 
 3. **Engine** — which [engine](/concepts/subagents) runs the task, or
    *auto-detect*, and which [model](/concepts/subagents#choosing-a-model) it uses.
@@ -115,14 +115,14 @@ disabled schedules keep their config but never fire.
 
 ## How a target is chosen
 
-Every run needs a machine. There are two ways it gets one, and they behave
+Every task needs a machine. There are two ways it gets one, and they behave
 differently — this is the canonical description, so other pages link here
 rather than restating it.
 
 ### Pinned target
 
 Name a worker or an existing DevBox, and every firing goes there. The dispatcher **re-validates that target at each firing, before any AI
-tokens are spent**, and a failure records a [skip](#skipped-runs) with a
+tokens are spent**, and a failure records a [skip](#skipped-tasks) with a
 specific reason rather than falling back to another machine:
 
 | Reason | What happened |
@@ -132,7 +132,7 @@ specific reason rather than falling back to another machine:
 | `container_not_found` | The pinned DevBox no longer exists |
 
 A pinned schedule that finds its machine gone is therefore **skipped, never
-rehomed**. That is the right default for a run that depends on machine-local
+rehomed**. That is the right default for a task that depends on machine-local
 state, but it does mean an offline worker silently stops producing work until
 you notice the skips.
 
@@ -163,31 +163,31 @@ Auto-select only ever picks among machines you registered. It never moves work
 to a machine you didn't connect.
 
 <Aside type="caution" title="Auto-select re-picks on every firing.">
-Consecutive runs may land on different machines, so **do not rely on
+Consecutive tasks may land on different machines, so **do not rely on
 machine-local state** between them — local caches, mounted volumes, or files a
-previous run left behind. Pin a target if a run depends on any of those.
+previous task left behind. Pin a target if a task depends on any of those.
 </Aside>
 
 If **no** worker is eligible at launch, the firing is skipped with a reason —
 nothing is online, or nothing online can run that image — rather than being
 queued for later.
 
-## Skipped runs
+## Skipped tasks
 
 Before each firing, the dispatcher runs pre-flight checks — target reachable,
-an AI credential available, and the **service tokens** the run's repository or
+an AI credential available, and the **service tokens** the task's repository or
 ticket requires. If a check fails, the execution records a **skip** with a specific
 reason (visible in the execution list, the timeline popover, and the
 execution's detail page) **before any AI tokens are spent**. A missing
 GitHub / Azure DevOps / GitLab token is the most common cause for a new
 setup — the detail page shows a remediation banner that resolves live once
 you add the token. See the
-[skip-reason reference](/reference/environment-variables/#run-readiness--skip-reasons).
+[skip-reason reference](/reference/environment-variables/#task-readiness--skip-reasons).
 
 ## Limits
 
 Two limits apply: **how many** schedules you can have, and **how often** each
-one may run — the minimum gap between two runs, its *cadence floor*. Both are
+one may run — the minimum gap between two starts, its *cadence floor*. Both are
 listed on the [Limits](/reference/limits) page.
 
 A cron that fires more often than the floor is rejected when you create or edit
@@ -203,12 +203,12 @@ naming the limit. If you need a tighter cadence or more schedules,
 - **Documentation generation** — rebuild docs from source nightly.
 
 <Aside type="caution">
-  Each run takes a DevBox slot on your workers and spends tokens on your own AI
+  Each task takes a DevBox slot on your workers and spends tokens on your own AI
   account. A schedule that fires hourly does both twenty-four times a day.
 </Aside>
 
 ## Next
 
 - [Automate recurring work](/guides/recurring-work) — copy-paste schedule recipes.
-- [Runs](/concepts/runs) — the on-demand, interactive counterpart.
+- [Tasks](/concepts/tasks) — the on-demand, interactive counterpart.
 - [Engines](/concepts/subagents) — what each engine can do.

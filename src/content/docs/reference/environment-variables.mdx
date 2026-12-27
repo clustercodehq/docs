@@ -1,6 +1,6 @@
 ---
 title: Environment Variables
-description: Every env var your DevBoxes receive — service access tokens, global and project variables, precedence, secret handling, and the run-readiness skip reasons.
+description: Every env var your DevBoxes receive — service access tokens, global and project variables, precedence, secret handling, and the task-readiness skip reasons.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -35,7 +35,7 @@ Variables are assembled at **launch time** in this order — later sources
 
 ## Service access tokens
 
-Tokens for the repository and ticket services your runs touch. Set them once
+Tokens for the repository and ticket services your tasks touch. Set them once
 under **Settings → Environment Variables → Service access** (the per-worker
 [agent sign-in wizard](/guides/agent-sign-in) links here from its summary);
 they're injected under these names:
@@ -60,24 +60,24 @@ Each variable can be marked **secret**:
 - Secret values are **encrypted at rest** and write-only — once saved they're
   never shown back to you (paste a new value to replace; leaving the masked
   field untouched keeps the existing value).
-- Secret values are **redacted from run traces**: the agent gets the variable
+- Secret values are **redacted from task traces**: the agent gets the variable
   in its environment, but the value is masked in the event stream and in what
   the model sees, so it can't leak into a summary or a commit.
 
-## Run readiness & skip reasons
+## <span id="run-readiness--skip-reasons"></span>Task readiness & skip reasons
 
-Before a run or schedule execution starts, ClusterCode checks that the
+Before a task or schedule execution starts, ClusterCode checks that the
 service tokens it will need are configured — derived from the repository and
-ticket URLs the run targets. If a required token is missing, the run **skips
+ticket URLs the task targets. If a required token is missing, the task is **skipped
 before any AI tokens are spent**, with one of these reasons:
 
 | Skip reason | Meaning | Fix |
 |---|---|---|
-| `missing_github_pat` | The run targets a GitHub repository or issue, but no GitHub PAT is set | Add a PAT with `Contents` (read/write) and `Issues` scopes under **Settings → Environment Variables**, then re-trigger |
-| `missing_azure_devops_pat` | The run targets an Azure DevOps repository or work item, but no Azure DevOps PAT is set | Add a PAT with Work Items (Read) and Code (Read & Write) scopes, then re-trigger |
-| `missing_gitlab_pat` | The run targets a GitLab repository, but no GitLab PAT is set | Add a PAT with `api` scope, then re-trigger |
+| `missing_github_pat` | The task targets a GitHub repository or issue, but no GitHub PAT is set | Add a PAT with `Contents` (read/write) and `Issues` scopes under **Settings → Environment Variables**, then re-trigger |
+| `missing_azure_devops_pat` | The task targets an Azure DevOps repository or work item, but no Azure DevOps PAT is set | Add a PAT with Work Items (Read) and Code (Read & Write) scopes, then re-trigger |
+| `missing_gitlab_pat` | The task targets a GitLab repository, but no GitLab PAT is set | Add a PAT with `api` scope, then re-trigger |
 
-The same check runs **advisory** in the run and schedule create panels (a
+The same check runs **advisory** in the task and schedule create panels (a
 warning row before you save) and powers the remediation banner on a skipped
 execution's detail page — the banner re-checks live and flips to a success
 state as soon as you add the missing token, so you can re-trigger without
@@ -85,7 +85,7 @@ leaving the page.
 
 <Aside type="note">
   A Jira token is only ever a **warning**, never a skip: an image containing
-  the Jira CLI doesn't prove the run uses it, so Jira-related runs are never
+  the Jira CLI doesn't prove the task uses it, so Jira-related tasks are never
   blocked — you just see a hint if `jira_api_token` isn't set.
 </Aside>
 

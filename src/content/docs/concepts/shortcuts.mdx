@@ -8,12 +8,12 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 A **Shortcut** is a prompt you save once and reuse. Instead of retyping "review
 this branch, check for bugs, open a PR with the suggestions" every week, you save
 it as a shortcut and pull it back with two keystrokes wherever you instruct an
-agent — a [Run](/concepts/runs), a [Schedule](/concepts/schedules), a
+agent — a [task](/concepts/tasks), a [Schedule](/concepts/schedules), a
 [Loop](/concepts/loops) or a [Prototype](/concepts/prototyping).
 
 A shortcut carries **the prompt and how it is meant to run**, and nothing else.
-It never pins a worker, an image or a timeout — those stay with the run you start
-from it, so there is exactly one place a run is configured.
+It never pins a worker, an image or a timeout — those stay with the task you start
+from it, so there is exactly one place a task is configured.
 
 <Aside type="tip">
   Your shortcuts live under **Work → Shortcuts** in the side menu, or **Utility →
@@ -37,18 +37,18 @@ by your team**, and **Built-in**.
 
 3. **Enter inserts** the prompt — the `/code` you typed is consumed, and the
    template lands in the field. Enter picks the shortcut; it does **not** start
-   the run.
+   the task.
 
 4. **Escape dismisses** the picker and leaves your text alone.
 
 </Steps>
 
-The shortcut also brings its **run mode** with it: picking *Code review*, which
+The shortcut also brings its **mode** with it: picking *Code review*, which
 is meant to run unattended, pre-selects **Autonomous**. That is a default, not a
 lock — the mode control stays editable.
 
 <Aside type="note">
-  **"Start from a template"**, offered on the Run composer and the Schedule
+  **"Start from a template"**, offered on the task composer and the Schedule
   panel, is the same list in card form — the same Mine / Shared / Built-in
   shortcuts, each card showing the blanks it will ask you for. Picking a card and
   picking the row from `/` do exactly the same thing.
@@ -92,7 +92,7 @@ If you try to start work while a blank is still unfilled, the submit is
 > Fill in `{branchName}` before starting — the agent would receive the blank
 > exactly as written. To keep one literal, write it as `{ name }` or `${name}`.
 
-The same guard sits on Runs, Schedules, Prototypes and Loops. On a Schedule it
+The same guard sits on tasks, schedules, prototypes and loops. On a schedule it
 matters most: a schedule fires on a cron, so an unfilled blank would reach the
 agent on *every* tick.
 
@@ -113,7 +113,7 @@ ${API_KEY} set` without you being asked to fill in `API_KEY` first.
 
 | Surface | Field |
 |---|---|
-| [Runs](/concepts/runs) | The composer's instructions box |
+| [Tasks](/concepts/tasks) | The composer's instructions box |
 | [Schedules](/concepts/schedules) | Instructions |
 | [Prototypes](/concepts/prototyping) | Prompt |
 | [Loops](/concepts/loops) | Goal, an Agent-check gate's rubric, and the goal when you steer or reopen a loop |
@@ -148,7 +148,7 @@ From **Shortcuts**, **New shortcut** opens the editor:
 
 </Steps>
 
-Each row on the Shortcuts page carries **Run** (which opens the Run composer
+Each row on the Shortcuts page carries **Run** (which opens the task composer
 seeded with it), plus **Edit**, **Share** / **Unshare** and **Delete** on the
 rows you may change.
 
@@ -196,7 +196,7 @@ useful version of it asks a question partway through. The rest end in a draft PR
 
 ## Related
 
-- [Runs](/concepts/runs) — the on-demand jobs you most often start from a shortcut
+- [Tasks](/concepts/tasks) — the on-demand jobs you most often start from a shortcut
 - [Schedules](/concepts/schedules) — where an unfilled blank would fire every tick
 - [Projects](/concepts/projects) — what a project-scoped shortcut is scoped to
 - [Automate recurring work](/guides/recurring-work) — recipes the built-in sweeps came from

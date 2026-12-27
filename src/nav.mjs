@@ -59,7 +59,7 @@ export const nav = [
     // still `/concepts/automation/`).
     //
     // Top-level (not nested under Infrastructure) and expanded by default so
-    // the Schedules/Runs guides + the timeline showcase are discoverable at a
+    // the Schedules/Tasks guides + the timeline showcase are discoverable at a
     // glance — they were getting lost two levels deep.
     //
     // Deliberately NOT `pinned`. The width objection that the old label carried
@@ -80,15 +80,15 @@ export const nav = [
     primary: true,
     items: [
       { label: 'Overview', slug: 'concepts/automation', desc: 'Agents that work on their own' },
-      { label: 'Nova', slug: 'concepts/nova', desc: 'The coordinator behind every run' },
+      { label: 'Nova', slug: 'concepts/nova', desc: 'The coordinator behind every task' },
       { label: 'Schedules', slug: 'concepts/schedules', desc: 'Recurring autonomous cron jobs' },
-      { label: 'Runs', slug: 'concepts/runs', desc: 'On-demand agent jobs you can steer' },
+      { label: 'Tasks', slug: 'concepts/tasks', desc: 'On-demand agent jobs you can steer' },
       { label: 'Loops', slug: 'concepts/loops', desc: 'Run-until-verified standing goals' },
-      { label: 'How a Loop run works', slug: 'concepts/loop-run-lifecycle', desc: 'Anatomy of a loop iteration' },
+      { label: 'How a Loop works', slug: 'concepts/loop-lifecycle', desc: 'Anatomy of a loop iteration' },
       { label: 'Prototyping', slug: 'concepts/prototyping', desc: 'Race agents on the same brief' },
-      { label: 'Workflows', slug: 'concepts/workflows', desc: 'Draw a graph of runs, loops and approvals' },
+      { label: 'Workflows', slug: 'concepts/workflows', desc: 'Draw a graph of tasks, loops and approvals' },
       { label: 'How a Prototype race works', slug: 'concepts/prototype-race-lifecycle', desc: 'Anatomy of a prototype race' },
-      { label: 'Multi-Agent Runs', slug: 'guides/multi-agent-runs', desc: 'A team of agents in one run' },
+      { label: 'Multi-Agent Tasks', slug: 'guides/multi-agent-tasks', desc: 'A team of agents in one task' },
       { label: 'Engines', slug: 'concepts/subagents', desc: 'Claude Code, Codex and Copilot' },
     ],
   },
@@ -111,7 +111,7 @@ export const nav = [
       { label: 'DevBoxes', slug: 'concepts/containers', desc: 'Isolated execution environments' },
       // Sits directly after DevBoxes: the "my launch didn't start an agent"
       // confusion is discovered on that page, so the answer is adjacent.
-      { label: 'Launch or Run?', slug: 'concepts/launch-vs-run', desc: 'Who starts the agent, and when' },
+      { label: 'Launch or task?', slug: 'concepts/launch-or-task', desc: 'Who starts the agent, and when' },
       { label: 'Windows Containers', slug: 'concepts/windows-containers', desc: 'Real Windows VM DevBoxes' },
       { label: 'Projects', slug: 'concepts/projects', desc: 'Group work behind one dashboard' },
       // Directly after Projects because a shortcut's scope is "yours / your
@@ -119,7 +119,7 @@ export const nav = [
       // that is scoped to it.
       { label: 'Shortcuts', slug: 'concepts/shortcuts', desc: 'Prompts you save once and reuse' },
       // Paired against Automation's 'Nova' entry ('The coordinator behind every
-      // run'): "the in-platform AI assistant" described Nova just as well, and
+      // task'): "the in-platform AI assistant" described Nova just as well, and
       // the two entries live in different groups, so neither desc can lean on
       // adjacency to disambiguate. Each has to say which agent it is on its own.
       { label: 'Nucleus', slug: 'concepts/nucleus', desc: 'The assistant you chat with in the dashboard' },
@@ -142,11 +142,11 @@ export const nav = [
     pinned: true,
     items: [
       // The two ticket-entry paths sit adjacent at the top so the reader sees the
-      // choice — delegated (Run) vs. hands-on (Launch) — rather than discovering
-      // only the manual one and assuming it's the whole product. 'Run an agent on
-      // demand' leads because it is the flow that actually delivers the headline
+      // choice — delegated (task) vs. hands-on (Launch) — rather than discovering
+      // only the manual one and assuming it's the whole product. 'Start a task'
+      // leads because it is the flow that actually delivers the headline
       // ticket → PR promise.
-      { label: 'Run an agent on demand', slug: 'guides/run-on-demand', desc: 'Three copy-paste Run recipes' },
+      { label: 'Start a task', slug: 'guides/start-a-task', desc: 'Three copy-paste task recipes' },
       { label: 'Launch from Ticket', slug: 'guides/launch-from-ticket', desc: 'Start a DevBox from an issue' },
       { label: 'Automate recurring work', slug: 'guides/recurring-work', desc: 'Three copy-paste Schedule recipes' },
       { label: 'Explore your fleet in the Observatory', slug: 'guides/explore-observatory', desc: 'Walkthrough of the galaxy view' },
@@ -354,7 +354,7 @@ export function pinnedGroups() {
  * Which group owns the current URL.
  *
  * Matches on the page's actual group membership rather than a path prefix,
- * because a group can hold pages from another section — `guides/multi-agent-runs`
+ * because a group can hold pages from another section — `guides/multi-agent-tasks`
  * lives under AI Workforce, and `/concepts/automation/` must not light up
  * Infrastructure just because it starts with `/concepts/`.
  */
@@ -364,7 +364,7 @@ export function activeGroupLabel(pathname) {
     if (group.items.some((item) => item.slug === slug)) return group.label;
   }
   // No path-prefix fallback on purpose. A group can hold pages from another
-  // section — AI Workforce owns `guides/multi-agent-runs` — so a prefix scan
+  // section — AI Workforce owns `guides/multi-agent-tasks` — so a prefix scan
   // returned that group for ANY unlisted `/guides/*` page, which is worse than
   // no highlight at all. `pnpm check:nav` guarantees every page is in a group,
   // so this only returns null for non-content routes (/, /404, /api/docs.json)

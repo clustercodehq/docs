@@ -1,6 +1,6 @@
 ---
 title: Create a Workflow
-description: Draw your first workflow graph — a run, a decision that routes on the result, a bounded loop-back for the failure path, and a human approval before anything ships.
+description: Draw your first workflow graph — a task, a decision that routes on the result, a bounded loop-back for the failure path, and a human approval before anything ships.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -8,8 +8,8 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 This guide walks through drawing your first [Workflow](/concepts/workflows) — a
 graph of agent work with explicit, labelled branches — and firing it.
 
-The [cap](/reference/limits) is on concurrently active workflow *runs*, not on
-how many workflows you save.
+The [cap](/reference/limits) is on how many workflows run *at once*,
+not on how many you save.
 
 **Prerequisites:** a connected [worker](/concepts/workers) and a repository for
 the workflow to work on.
@@ -26,30 +26,30 @@ fix it if it didn't, and ask a human before shipping.
    create button opens a blank canvas with a node palette on the left and the
    workflow's settings in a panel on the right.
 
-2. **Add an Agent Run node and give it a prompt.**
+2. **Add a Task node and give it a prompt.**
 
-   Open the node palette and pick **Run**. Write what this node should do — the
-   same kind of prompt you'd give a normal agent run, because that is exactly
+   Open the node palette and pick **Task**. Write what this node should do — the
+   same kind of prompt you'd give any other task, because that is exactly
    what it becomes. Pick the engine and model from the catalogue, then **Add
    node**.
 
    The first node you add is the **entry node**, marked `▶`. That is where every
-   run of this workflow starts.
+   task of this workflow starts.
 
-3. **Add a Decision and connect the run into it.**
+3. **Add a Decision and connect the Task into it.**
 
    Add a **Decision** node. Leave its evaluator on **Status** — it will route on
-   the run node's own result.
+   the Task node's own result.
 
-   Hover the run node and drag from any of its four connection points onto the
+   Hover the Task node and drag from any of its four connection points onto the
    decision. Now open the decision again: its **routable results** have filled
-   in with the vocabulary a run node can actually produce — `completed`,
+   in with the vocabulary a Task node can actually produce — `completed`,
    `failed`, `skipped`, `stopped`. Before it was connected it had nothing to
    offer, because a status decision reads its predecessor.
 
 4. **Label the branches.**
 
-   Add two more Run nodes: one for the success path (call it `ship`) and one for
+   Add two more Task nodes: one for the success path (call it `ship`) and one for
    the failure path (call it `fix`). Drag a connection from the decision to
    each.
 
@@ -58,7 +58,7 @@ fix it if it didn't, and ask a human before shipping.
    `ship` and `failed` for the edge into `fix`.
 
    Notice that the decision let you draw *two* outgoing connections. Try the
-   same from the run node and you'll find its points dimmed — work nodes take
+   same from the Task node and you'll find its points dimmed — work nodes take
    exactly one exit, and routing nodes are how a graph forks.
 
 5. **Loop the fix back, with a cap.**
@@ -77,15 +77,15 @@ fix it if it didn't, and ask a human before shipping.
    respectively.
 
    Optionally set an **answer window** and a **timeout branch**: if nobody
-   answers in time, the run takes that branch instead of waiting forever. Leave
-   the timeout branch empty and an unanswered approval fails the run.
+   answers in time, the task takes that branch instead of waiting forever. Leave
+   the timeout branch empty and an unanswered approval fails the task.
 
 7. **Fill in the settings and save.**
 
    Open **Workflow details**: name the workflow, pick the **target** (the worker
    it runs on) and the **DevBox image**, and optionally point it
    at a repository and a project. Set the overall timeout — it covers the whole
-   run, across every node.
+   task, across every node.
 
    Click **Save workflow**. If the graph breaks a rule — a Command decision that
    could run before any workspace exists, a node nothing can reach — the save is
@@ -94,28 +94,28 @@ fix it if it didn't, and ask a human before shipping.
 8. **Run it, and watch.**
 
    Press **▶ Run now**. The definition page grows a live banner; follow it into
-   the run page and watch the graph as the run walks it.
+   the task page and watch the graph as the task walks it.
 
-   When it reaches your approval node the run reads **Needs you**
-   and stops. Press **Answer** in the line above the graph, choose, and the run takes the branch matching your answer.
+   When it reaches your approval node the task reads **Needs you**
+   and stops. Press **Answer** in the line above the graph, choose, and the task takes the branch matching your answer.
 
 9. **Drill into any node.**
 
-   Click a node: the **Details** tab shows it at the top. For an agent run, press **Open in the Run tab** to
-   read its conversation and write to it. The section also links to the entity it produced — the agent run's full transcript, the loop's iterations, the prototype's contenders. A
+   Click a node: the **Details** tab shows it at the top. For a Task node, press **Open in the Task tab** to
+   read its conversation and write to it. The section also links to the entity it produced — the agent's full transcript, the loop's iterations, the prototype's contenders. A
    workflow doesn't hide what it did; it's the same pages you'd get if you had
    started each piece by hand.
 
 10. **Change course without starting over.**
 
-    While a run is in flight, click a node it hasn't reached yet, say `ship`,
-    and use **Edit step** to adjust its prompt. The run keeps going and uses
+    While a task is in flight, click a node it hasn't reached yet, say `ship`,
+    and use **Edit step** to adjust its prompt. The task keeps going and uses
     your new prompt when it gets there. If a step that already ran needs another go, click it and use
     **Stop, edit & restart from here** (or **Edit & restart from here** once
-    the run has finished). The run picks up from that step on the same branch,
-    and the earlier attempt stays in the timeline. Either way, only this run
+    the task has finished). The task picks up from that step on the same branch,
+    and the earlier attempt stays in the timeline. Either way, only this task
     changes; the saved workflow stays as it is. See
-    [Changing a run after it starts](/concepts/workflows#changing-a-run-after-it-starts)
+    [Changing a task after it starts](/concepts/workflows#changing-a-task-after-it-starts)
     for exactly what a restart does and doesn't undo.
 
 </Steps>
@@ -125,7 +125,7 @@ fix it if it didn't, and ask a human before shipping.
 Run it again and answer the approval differently, and you get a genuinely
 different execution from the same definition — a different set of nodes, a
 different trace, its own cost. That is the difference between a workflow and a
-script: the graph encodes every path the work is allowed to take, and each run
+script: the graph encodes every path the work is allowed to take, and each task
 picks one based on what actually happened and what you decided.
 
 ## Use it inside another workflow
@@ -136,6 +136,6 @@ Once this workflow works on its own, it can be a step of another: open that one,
 
 ## Next steps
 
-- [Workflows](/concepts/workflows) — node kinds, routing vocabularies, and how runs work
+- [Workflows](/concepts/workflows) — node kinds, routing vocabularies, and how a workflow's tasks work
 - [Schedules](/concepts/schedules) — fire a workflow on a timer
 - [Loops](/concepts/loops) — the iterate-until-verified node, used on its own

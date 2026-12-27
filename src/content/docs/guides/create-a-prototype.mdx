@@ -62,8 +62,8 @@ push), but promoting the winner pushes its branch and opens the PR.
 5. **Create it and watch the cards fill in.**
 
    Creating the prototype dispatches as many contenders as your
-   concurrent-run limit allows; the rest wait as **queued** and start
-   automatically as slots free — the queued card shows your concurrency and each
+   limit on tasks at once allows; the rest wait as **queued** and start
+   automatically as places free up — the queued card shows your concurrency and each
    contender's position. A toast confirms the prototype was created.
 
    Each contender appears as a **comparison card**: engine+model, branch,
@@ -73,7 +73,7 @@ push), but promoting the winner pushes its branch and opens the PR.
 6. **Preview any contender live.**
 
    Click a card to open the shared side panel. **Preview in Display** shows the
-   contender's desktop, **Preview in Terminal** its shell, and the **Run** tab
+   contender's desktop, **Preview in Terminal** its shell, and the **Task** tab
    its transcript — the header selector there switches between sibling
    contenders. Preview is one contender at a time; the finished DevBoxes stay
    alive so you can inspect every result before deciding.
@@ -81,7 +81,7 @@ push), but promoting the winner pushes its branch and opens the PR.
 7. **Promote the winner.**
 
    On a **done** card, click **★ Promote winner**. Promotion resumes that
-   contender's run with an instruction to **push its branch and open a pull
+   contender's task with an instruction to **push its branch and open a pull
    request**, and records the PR URL. The losing contenders' DevBoxes are torn
    down, and the winner's work lands in a PR for your review. Only the
    prototype's creator can promote.
@@ -97,7 +97,7 @@ push), but promoting the winner pushes its branch and opens the PR.
   alt="A prototype mid-race: the shared prompt at the top and three engine cards below it. Claude (opus) and Codex are Done, each with its branch, DevBox, duration, dollar cost, the agent's own summary and a Promote winner button. GitHub Copilot is still Running, with a line saying what it is doing."
 />
 
-- **A promoted PR** — the winning contender's run reopened to push its branch and
+- **A promoted PR** — the winning contender's task reopened to push its branch and
   open a pull request, with the losers retired. Prototyping never merges — review
   and merge on your terms.
 - **Every result still inspectable** — the finished contenders' DevBoxes stay
@@ -106,7 +106,7 @@ push), but promoting the winner pushes its branch and opens the PR.
 - **Your slot back, immediately** — a finished race stops counting against your
   **active prototypes** cap the moment it ends. **Archive** it when you're done
   comparing (tears down the preview DevBoxes, keeps the record), or **Delete** it
-  to permanently remove the prototype *and all of its contenders' runs*.
+  to permanently remove the prototype *and all of its contenders' tasks*.
 
 <Aside type="note">
   Contenders commit **locally** and never push during the race — your remote
@@ -117,10 +117,10 @@ push), but promoting the winner pushes its branch and opens the PR.
 
 ## Troubleshooting
 
-- **A contender stays queued** — that's your concurrent-run limit at work.
-  It admits automatically when a sibling, or any other run of yours, finishes.
+- **A contender stays queued** — that's your limit on tasks at once.
+  It admits automatically when a sibling, or any other task of yours, finishes.
 - **A contender errors immediately** — check that the repository URL is reachable
-  with the saved token and that the worker is online, the same as any run.
+  with the saved token and that the worker is online, the same as for any task.
 - **Promote is disabled** — promotion is creator-only and only offered on **done**
   cards. A still-running or queued contender can't be promoted yet, and only the
   person who created the prototype can promote.

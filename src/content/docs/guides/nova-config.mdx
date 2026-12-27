@@ -1,12 +1,12 @@
 ---
 title: Nova Configuration
-description: NOVA.md — your standing preferences for the coordinator that executes your Runs, Schedules, Loops and Prototypes, including unattended ones.
+description: NOVA.md — your standing preferences for the coordinator that executes your tasks, schedules, loops and prototypes, including unattended ones.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 **NOVA.md** is your personal configuration file for [Nova](/concepts/nova) — the
-coordinator that executes your [Runs](/concepts/runs),
+coordinator that executes your [tasks](/concepts/tasks),
 [Schedules](/concepts/schedules), [Loops](/concepts/loops),
 [Prototypes](/concepts/prototyping) and [Workflows](/concepts/workflows). It's
 plain Markdown: your naming conventions, your defaults, the language you want
@@ -42,9 +42,9 @@ nothing is stored, and the next execution carries no customization at all.
 
 NOVA.md is applied to **every execution Nova performs for you**:
 
-- Runs you start by hand, interactive or autonomous
+- Tasks you start by hand, interactive or autonomous
 - **Schedules firing unattended** — including at 3 a.m. with no browser open
-- Loop iterations, Prototype contenders, and the Run and Prototype nodes of a
+- Loop iterations, Prototype contenders, and the Task and Prototype nodes of a
   Workflow
 
 It is stored **on the server, against your account**, so a Schedule keeps using
@@ -55,7 +55,7 @@ you're looking at it, and Nova mostly doesn't.
 
 **Your file, your executions.** A Schedule uses the NOVA.md of the person who
 *created* it, exactly as it already uses that person's credentials and secrets.
-A teammate's Runs use their own file, not yours. There is no shared or
+A teammate's tasks use their own file, not yours. There is no shared or
 team-wide NOVA.md.
 
 Editing NOVA.md never changes an execution already in flight — the file is read
@@ -83,7 +83,7 @@ once when the execution is dispatched. The next one picks up your edit.
 
 ## Custom Instructions
 
-- Write run summaries in Spanish
+- Write task summaries in Spanish
 - Always run the test suite before opening a PR
 - Link the ticket in every PR description
 
@@ -105,13 +105,13 @@ standing configuration rather than a one-off job, the sparkle here runs the
 **system-prompt** rewrite: it regroups your preferences under your own
 headings, keeps your voice and your naming templates, and never turns "be
 concise" into a numbered work order. The *instruction* rewrite — goal, steps,
-what "done" means — is what the same sparkle does in a Run or Schedule field.
+what "done" means — is what the same sparkle does in a task or Schedule field.
 Accept replaces the draft; Discard leaves it exactly as you typed it.
 
 ## Tips
 
-- Write standing preferences, not one-off jobs — a job belongs in the Run's
-  instruction field, where it applies to that run only.
+- Write standing preferences, not one-off jobs — a job belongs in the task's
+  instruction field, where it applies to that task only.
 - Every character counts against the prompt of **every** execution, so keep it
   tight. The editor's token estimate tells you what you're adding.
 - Your preferences are added to Nova's prompt; they never replace it. Tool
@@ -124,6 +124,6 @@ Accept replaces the draft; Discard leaves it exactly as you typed it.
 - [NUCLEUS.md](/guides/nucleus-config) — the standing file for the assistant you
   chat with in the dashboard.
 - [Prompt improver](/concepts/prompt-improver) — the ✦ on this editor, and why
-  it rewrites this field differently from a Run instruction.
+  it rewrites this field differently from a task instruction.
 - [Settings](/concepts/settings#app-ai-assistants) — the rest of the App AI
   Assistants section.

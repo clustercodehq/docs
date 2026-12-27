@@ -19,7 +19,7 @@ ClusterCode is a **self-hosted platform** for orchestrating agentic development 
       lightMp4: '/assets/media/gif-dashboard-light-20261224.mp4',
       lightPoster: '/assets/media/gif-dashboard-light-poster-20261224.png',
       title: 'Dashboard',
-      alt: 'The ClusterCode dashboard, the home page of the advanced view, scrolling from the run and schedule stats down through recent agent runs, running DevBoxes, projects and connected workers.',
+      alt: 'The ClusterCode dashboard, the home page of the advanced view, scrolling from the task and schedule stats down through recent tasks, running DevBoxes, projects and connected workers.',
     },
     {
       label: 'Observatory',
@@ -30,7 +30,7 @@ ClusterCode is a **self-hosted platform** for orchestrating agentic development 
       lightMp4: '/assets/media/gif-observatory-light-20261223.mp4',
       lightPoster: '/assets/media/gif-observatory-light-poster-20261223.png',
       title: 'Observatory',
-      alt: 'The Observatory galaxy view — the whole fleet as a navigable map: workers as suns, DevBoxes orbiting as planets, runs as moons, schedules as dashed orbits, and comets for unassigned work. The view then switches to the Projects lens and zooms out to show the machines of each project grouped together.',
+      alt: 'The Observatory galaxy view — the whole fleet as a navigable map: workers as suns, DevBoxes orbiting as planets, tasks as moons, schedules as dashed orbits, and comets for unassigned work. The view then switches to the Projects lens and zooms out to show the machines of each project grouped together.',
     },
     {
       label: 'Workers',
@@ -55,7 +55,7 @@ ClusterCode ties your machines into one cluster:
 
 - **[Workers](/concepts/workers)** — your machines (with Podman) that run DevBoxes
 - **[DevBoxes](/concepts/containers)** — isolated dev environments that agents work in
-- **[Projects](/concepts/projects)** — group the DevBoxes, runs, and schedules behind one effort into a single dashboard
+- **[Projects](/concepts/projects)** — group the DevBoxes, tasks, and schedules behind one effort into a single dashboard
 - **[Observatory](/concepts/observatory)** — your entire fleet as a navigable galaxy map
 - **The output** — a draft PR, a passing test suite, a working branch
 
@@ -63,12 +63,12 @@ You provide the machines. ClusterCode orchestrates the work.
 
 ## What It Does
 
-- **[Run agents on demand](/concepts/runs)** — write a prompt, watch the run's timeline, steer it mid-flight, and answer the questions it pauses to ask
+- **[Run agents on demand](/concepts/tasks)** — write a prompt, watch the task's timeline, steer it mid-flight, and answer the questions it pauses to ask
 - **[Schedule recurring work](/concepts/schedules)** — autonomous cron jobs that wake up to draft PRs, sweep flaky tests, or audit dependencies, then tear down on their own
-- **[Launch from tickets](/guides/launch-from-ticket)** *(the hands-on path)* — paste a GitHub issue or Azure DevOps work item and a DevBox spins up with the repo, the ticket context, and the **agent CLI ready** — then you start the agent, or hand the ticket to a Run
+- **[Launch from tickets](/guides/launch-from-ticket)** *(the hands-on path)* — paste a GitHub issue or Azure DevOps work item and a DevBox spins up with the repo, the ticket context, and the **agent CLI ready** — then you start the agent, or hand the ticket to a task
 - **[Pick your engine](/concepts/subagents)** — Claude Code, Codex, or Copilot do the in-DevBox coding, coordinated by [Nova](/concepts/nova)
-- **[Drive it by chat](/concepts/nucleus)** — Nucleus, the in-app assistant, launches DevBoxes, starts runs, and creates schedules from a conversation
-- **[See the whole fleet](/concepts/observatory)** — the Observatory renders workers, DevBoxes, runs, and schedules as celestial bodies on one living map
+- **[Drive it by chat](/concepts/nucleus)** — Nucleus, the in-app assistant, launches DevBoxes, starts tasks, and creates schedules from a conversation
+- **[See the whole fleet](/concepts/observatory)** — the Observatory renders workers, DevBoxes, tasks, and schedules as celestial bodies on one living map
 - **[Build images from a DevBox](/guides/build-image-from-container)** — snapshot a tuned DevBox into a reusable golden image so every future launch starts from that exact state
 - **Manage multiple workers** — connect any number of machines; they phone home to the orchestrator over WebSocket
 - **Live terminal access** — open a web terminal to any running DevBox and watch CPU, memory, and disk per DevBox in real time
@@ -94,5 +94,5 @@ Each worker connects to the orchestrator over an authenticated, **outbound WebSo
 
 - [Quickstart](/getting-started/quickstart) — get running in 5 minutes
 - [Infrastructure: Workers](/concepts/workers) — how your machines join the cluster
-- [Automation Overview](/concepts/automation) — how Runs and Schedules fit together
+- [Automation Overview](/concepts/automation) — how tasks and Schedules fit together
 - [CLI Reference](/cli/overview) — all commands at a glance

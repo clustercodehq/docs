@@ -74,6 +74,12 @@ export default defineConfig({
     '/guides/ai-credits': '/concepts/byo-subscription/',
     // Renamed: the page lists limits only.
     '/reference/plans-and-limits': '/reference/limits/',
+    // Renamed: runs are called tasks. The old console links to these.
+    '/concepts/runs': '/concepts/tasks/',
+    '/concepts/launch-vs-run': '/concepts/launch-or-task/',
+    '/concepts/loop-run-lifecycle': '/concepts/loop-lifecycle/',
+    '/guides/run-on-demand': '/guides/start-a-task/',
+    '/guides/multi-agent-runs': '/guides/multi-agent-tasks/',
     // The console links to these two pages; their text is on unmerged branches
     // (docs/nucleus-guided-home, docs/workflows-concept-and-guide). Remove each
     // line when its page is published.
