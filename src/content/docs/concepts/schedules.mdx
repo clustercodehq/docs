@@ -6,10 +6,10 @@ description: A Schedule runs an AI agent on a recurring cron cadence — autonom
 import { Aside, Steps } from '@astrojs/starlight/components';
 import ThemedImage from '../../../components/ThemedImage.astro';
 import ThemedVideo from '../../../components/ThemedVideo.astro';
-import historyDark from '../../../assets/screenshots/schedule-run-history-dark-20261223.png';
-import historyLight from '../../../assets/screenshots/schedule-run-history-light-20261223.png';
-import schedTimelineDark from '../../../assets/screenshots/schedule-timeline-dark-20261223.png';
-import schedTimelineLight from '../../../assets/screenshots/schedule-timeline-light-20261223.png';
+import historyDark from '../../../assets/screenshots/schedule-run-history-dark-20261227.png';
+import historyLight from '../../../assets/screenshots/schedule-run-history-light-20261227.png';
+import schedTimelineDark from '../../../assets/screenshots/schedule-timeline-dark-20261227.png';
+import schedTimelineLight from '../../../assets/screenshots/schedule-timeline-light-20261227.png';
 
 A **Schedule** runs an AI agent on a recurring **cron cadence** — wake up to
 draft PRs every morning, sweep for flaky tests nightly, audit dependencies
@@ -33,14 +33,14 @@ ask a question. If you want a back-and-forth, start a [task](/concepts/tasks) yo
 </Aside>
 
 <ThemedVideo
-  darkWebm="/assets/media/schedules-timeline-dark-20261223.webm"
-  darkMp4="/assets/media/schedules-timeline-dark-20261223.mp4"
-  darkPoster="/assets/media/schedules-timeline-dark-poster-20261223.png"
-  lightWebm="/assets/media/schedules-timeline-light-20261223.webm"
-  lightMp4="/assets/media/schedules-timeline-light-20261223.mp4"
-  lightPoster="/assets/media/schedules-timeline-light-poster-20261223.png"
+  darkWebm="/assets/media/schedules-timeline-dark-20261227.webm"
+  darkMp4="/assets/media/schedules-timeline-dark-20261227.mp4"
+  darkPoster="/assets/media/schedules-timeline-dark-poster-20261227.png"
+  lightWebm="/assets/media/schedules-timeline-light-20261227.webm"
+  lightMp4="/assets/media/schedules-timeline-light-20261227.mp4"
+  lightPoster="/assets/media/schedules-timeline-light-poster-20261227.png"
   title="Schedules"
-  alt="The Schedules page switching from the list view — six recurring jobs, each showing its name, engine, last status, target, cadence and next start — to the timeline view, then stepping through the 24h, 3d and 7d ranges. Past executions are colored bars along each schedule's lane, and upcoming ones are dotted circles after the 'now' line."
+  alt="The Schedules page switching from the list view — six recurring jobs, one line each with its name, how often it starts and when it starts next — to the timeline view, then stepping through the 24h, 3d and 7d ranges. Past executions are colored bars along each schedule's lane, and upcoming ones are dotted circles after the 'now' line."
 />
 
 ## How it works
@@ -75,7 +75,7 @@ Three views, each with a purpose:
   dark={historyDark}
   light={historyLight}
   title="Schedules"
-  alt="A schedule's detail page: a Stats card reading '3/4 passed · 75%' over the last 4 tasks with a duration trend, the instructions, and the history with a View task button on each task. The Details panel beside it lists the cadence, timezone, last task and next start, target worker, image and engine."
+  alt="A schedule's detail page: a Stats card reading '3/4 passed · 75%' over the last 4 tasks with a duration trend, the instructions, and the history, one line per task with its result. The Details panel beside it lists the cadence, timezone, last task and next start, target worker, image and engine."
 />
 
 Open any execution to see its **timeline** — the same step-by-step trace a
