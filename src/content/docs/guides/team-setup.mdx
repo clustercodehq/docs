@@ -4,6 +4,9 @@ description: Share one ClusterCode account with teammates — invite members, gi
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import ThemedImage from '../../../components/ThemedImage.astro';
+import groupsDark from '../../../assets/screenshots/approval-groups-dark-20261229.png';
+import groupsLight from '../../../assets/screenshots/approval-groups-light-20261229.png';
 
 An account starts with **one seat**: you. Sharing it with teammates is something
 we enable per account.
@@ -66,6 +69,13 @@ tenant is not asked.
 
 Owners and admins manage groups, in the Admin Portal under **Users → Groups**. Everybody
 else can choose them as approvers.
+
+<ThemedImage
+  dark={groupsDark}
+  light={groupsLight}
+  title="Users"
+  alt="The Groups tab of the Users page: three groups, Platform, QA and Release managers, each with its members, an Edit button and a menu."
+/>
 
 - **Create:** click **Create group**, give it a name and add its members. Two groups cannot
   have the same name, whatever the capitals. Only people already in the account can be

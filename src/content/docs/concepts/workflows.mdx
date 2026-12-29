@@ -9,6 +9,8 @@ import canvasDark from '../../../assets/screenshots/workflow-canvas-dark-2026122
 import canvasLight from '../../../assets/screenshots/workflow-canvas-light-20261225.png';
 import runTraceDark from '../../../assets/screenshots/workflow-run-trace-dark-20261225.png';
 import runTraceLight from '../../../assets/screenshots/workflow-run-trace-light-20261225.png';
+import approversDark from '../../../assets/screenshots/approval-approvers-dark-20261229.png';
+import approversLight from '../../../assets/screenshots/approval-approvers-light-20261229.png';
 import libraryDark from '../../../assets/screenshots/workflow-library-dark-20261225.png';
 import libraryLight from '../../../assets/screenshots/workflow-library-light-20261225.png';
 
@@ -196,6 +198,13 @@ By default, anyone in the workspace can answer a Human Approval, and whoever sta
 task is notified. To ask particular people instead, add them under **Approvers** on the
 step: people, [groups](/guides/team-setup#groups), or both, up to 20. The list holds
 everybody with access to the workspace and every group of the account.
+
+<ThemedImage
+  dark={approversDark}
+  light={approversLight}
+  title="Edit workflow"
+  alt="The approval step open in the workflow editor: its question asks whether to ship the release, and under Approvers a person, Ana Lopez, and a group, QA, are chosen."
+/>
 
 **Any one of them is enough.** The first answer counts, and the task goes on.
 
