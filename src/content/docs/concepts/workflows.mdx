@@ -57,6 +57,9 @@ The DevBox is created by the first node that needs one and handed down the graph
 from there. You can also **pin** a workflow to an existing DevBox, in which case
 every task works in that same persistent environment instead of a fresh one.
 
+Each step can work on a different [account of yours](/guides/agent-profiles). You choose it when
+you start the workflow, and ClusterCode can remember it.
+
 When a task ends, its DevBox is stopped and kept. To have it deleted instead, end the
 workflow with a Task step that asks for it by the tool's name, for example: *"Delete
 this task's DevBox with `remove_container`."* A step whose instructions do not name the tool
