@@ -76,8 +76,12 @@ fix it if it didn't, and ask a human before shipping.
    branches, `ship` and `hold`, wired to the `ship` node and to nothing
    respectively.
 
+   Under **Approvers**, choose who answers: people, groups, or both. Any one of them is
+   enough. Leave it empty and anyone in the workspace can. Owners and admins can always
+   answer. See [Who answers an approval](/concepts/workflows#who-answers-an-approval).
+
    Optionally set an **answer window** and a **timeout branch**: if nobody
-   answers in time, the task takes that branch instead of waiting forever. Leave
+   answers in time, the task takes that branch. Without a window it waits 24 hours. Leave
    the timeout branch empty and an unanswered approval fails the task.
 
 7. **Fill in the settings and save.**
@@ -96,8 +100,8 @@ fix it if it didn't, and ask a human before shipping.
    Press **▶ Run now**. The definition page grows a live banner; follow it into
    the task page and watch the graph as the task walks it.
 
-   When it reaches your approval node the task reads **Needs you**
-   and stops. Press **Answer** in the line above the graph, choose, and the task takes the branch matching your answer.
+   When it reaches your approval node the task stops and reads **Needs you**, or
+   **Waiting** if you named approvers and are not one of them. If it asks you, press **Answer** in the line above the graph, choose, and the task takes the branch matching your answer.
 
 9. **Drill into any node.**
 
