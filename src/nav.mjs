@@ -50,6 +50,7 @@ export const nav = [
       { label: 'Register a Worker', slug: 'getting-started/register-worker', desc: 'Connect your machine' },
       { label: 'Find your way around', slug: 'getting-started/console', desc: 'The side menu and the two views' },
       { label: 'Agent sign-in', slug: 'guides/agent-sign-in', desc: 'Sign AI engines into a worker' },
+      { label: 'Agent profiles', slug: 'guides/agent-profiles', desc: 'Several Claude, Codex and Copilot accounts' },
       { label: 'Your first DevBox', slug: 'getting-started/quickstart', desc: 'Get running in 5 minutes' },
     ],
   },

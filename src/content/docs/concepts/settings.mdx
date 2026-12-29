@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: Your per-user ClusterCode preferences — environment variables, service tokens and agent secrets, the NUCLEUS.md and NOVA.md assistant files, appearance, DevBox display, notifications, and version info.
+description: Your per-user ClusterCode preferences — environment variables, service tokens, agent profiles, the NUCLEUS.md and NOVA.md assistant files, appearance, DevBox display, notifications, and version info.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,9 +11,15 @@ and NOVA.md, theme); the **DevBox Security** profiles are **tenant-level** —
 shared across your team. The page is organised into the sections below (the
 right-hand nav jumps between them).
 
+## Agent profiles
+
+The Claude, Codex and Copilot accounts your agents work on, with how much of
+each is used. **Configure** opens the page where you add, sign in and remove
+them and choose your defaults. See [Agent profiles](/guides/agent-profiles).
+
 ## Environment Variables
 
-Everything injected into the DevBoxes you launch, in one honest place. Three
+Everything injected into the DevBoxes you launch, in one honest place. Two
 groups:
 
 - **Service access** — the provider tokens your tasks need to reach
@@ -23,17 +29,6 @@ groups:
   configured token shows a check mark; a missing one is exactly what makes a
   task against that provider **skip before spending AI tokens** — see
   [task readiness & skip reasons](/reference/environment-variables/#task-readiness--skip-reasons).
-- **Agent Secrets** — the AI coding agents' own API keys and tokens, an
-  alternative to signing each agent in per worker: the **Claude OAuth token**
-  (`CLAUDE_CODE_OAUTH_TOKEN`), **Anthropic API key** (`ANTHROPIC_API_KEY`),
-  **GitHub Copilot token** (`COPILOT_GITHUB_TOKEN`), and **OpenAI API key**
-  (`OPENAI_API_KEY`). The Claude and Anthropic keys additionally carry a
-  **Use for DevBox authentication** toggle, which injects the key into the
-  DevBoxes you launch; the Copilot and OpenAI tokens are plain injected tokens.
-  Nova, Nucleus and the [prompt improver](/concepts/prompt-improver) run on
-  the Claude credential you store here; whether Nova and Nucleus use it, and
-  which model, is set in [App AI Assistants](#app-ai-assistants). See
-  [agent secrets](/reference/environment-variables/#agent-secrets).
 - **Global variables** — free-form variables injected into **every** DevBox
   you launch. Mark a variable **secret** to encrypt it at rest and redact its
   value from task traces. [Project](/concepts/projects) variables override
@@ -70,14 +65,11 @@ and both count toward the prompt of every message or execution they apply to —
 the editors show a live token estimate.
 
 Nova and Nucleus are both built on **Anthropic (Claude)** models, and both run
-on **your own** Claude credential. Store it under
-[Environment Variables → Agent Secrets](#environment-variables) (an
-**Anthropic API key** or a **Claude OAuth token**). Each stored Claude
-credential then appears under **Bring your own key** in this section with a
-**Use for Nova and Nucleus** switch, **on by default** — leave it on, or tasks and
-schedules have no key to run on. The same control picks the Claude model they
-run on. The
-OAuth option routes them through your personal Claude subscription — make sure
+on **your own** Claude credential: an **Anthropic API key** or a **Claude
+token** among your [agent profiles](/guides/agent-profiles). Choose which one
+under **Nova and Nucleus use** on that page. Without one, tasks and schedules
+have no key to run on. This section is where you pick the Claude model they run
+on. A Claude token routes them through your personal Claude subscription: make sure
 your usage complies with Anthropic's terms. See
 [Bring Your Own Key](/concepts/byo-subscription).
 

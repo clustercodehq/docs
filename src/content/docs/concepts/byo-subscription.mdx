@@ -27,20 +27,15 @@ models. They need one of:
   which routes requests through your Claude subscription. Make sure your usage
   complies with Anthropic's terms.
 
-Store it under
-[Settings → Environment Variables → Agent Secrets](/concepts/settings#environment-variables).
-It then appears under
-[Settings → App AI Assistants](/concepts/settings#app-ai-assistants) →
-**Bring your own key**, with a **Use for Nova and Nucleus** switch that is **on by default**.
-Leave it on: tasks and Schedules only use a Claude credential whose switch is on.
-The same section is where you pick the Claude model they run on. If two
-credentials are on, the OAuth token is used.
+Add it under [Settings → Agent profiles](/guides/agent-profiles) and choose it
+there under **Nova and Nucleus use**. The Claude model they run on is under
+[Settings → App AI Assistants](/concepts/settings#app-ai-assistants).
 
 <Aside type="caution" title="No key, no AI">
   Until a Claude credential is stored, Nucleus does not answer, Nova does not
   coordinate [tasks](/concepts/tasks) or [Schedules](/concepts/schedules), and the
   prompt improver makes no request. Each of them says your own AI key is needed
-  and points at **Settings → Environment Variables → Agent Secrets**. A
+  and points at **Settings → Agent profiles**. A
   Schedule firing that finds no usable credential is recorded as skipped with
   **API key required**.
 </Aside>
@@ -55,12 +50,9 @@ engine its login:
   wizard signs Claude Code, Codex and Copilot into a worker once; every DevBox
   that worker launches is then signed in — including the ones tasks and Schedules
   create for you.
-- **Inject a key.** Store the engine's key or token under Agent Secrets
-  (`ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`,
-  `COPILOT_GITHUB_TOKEN`). The two Claude credentials carry a **Use for DevBox
-  authentication** toggle that controls whether they are injected into the
-  DevBoxes you launch. See
-  [agent secrets](/reference/environment-variables/#agent-secrets).
+- **Add a token or a key** as an [agent profile](/guides/agent-profiles). It
+  works on every worker. With several accounts for one agent you choose which
+  one a task uses.
 - **Sign in by hand** from the live terminal of a running DevBox.
 
 ## How your credentials are stored
@@ -81,7 +73,7 @@ once saved; you replace one by pasting a new value.
 
 ## Related
 
-- [Settings](/concepts/settings) — where Agent Secrets and App AI Assistants live
+- [Settings](/concepts/settings) — where your agent profiles and App AI Assistants are
 - [Agent sign-in](/guides/agent-sign-in) — sign the engines into a worker
 - [Engines](/concepts/subagents) — what each engine can do
 - [Nova](/concepts/nova) · [Nucleus](/concepts/nucleus)
