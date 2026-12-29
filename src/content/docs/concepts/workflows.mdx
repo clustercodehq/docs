@@ -94,7 +94,7 @@ next.
 | Node | What it does |
 |---|---|
 | **Decision** | Picks a branch from the previous node's result |
-| **Human Approval** | Stops and waits for a person, then takes their answer's branch |
+| **Human Approval** | Stops and waits for a person, then takes their answer's branch: see [Who answers an approval](#who-answers-an-approval) |
 
 ### One exit, unless it routes
 
@@ -186,6 +186,50 @@ decision's verdict in the History, and read the **Ran in** line. If a command th
 by hand fails here, that line is the first thing to check — it is usually
 pointing at a repository you did not mean.
 </Aside>
+
+### Who answers an approval
+
+By default, anyone in the workspace can answer a Human Approval, and whoever started the
+task is notified. To ask particular people instead, add them under **Approvers** on the
+step: people, [groups](/guides/team-setup#groups), or both, up to 20. The list holds
+everybody with access to the workspace and every group of the account.
+
+**Any one of them is enough.** The first answer counts, and the task goes on.
+
+| Who | Can answer | Is notified |
+|---|---|---|
+| An approver, by name or through a group | Yes | Yes, with the answers to choose from |
+| An owner or admin of the workspace who is not an approver | Yes | No |
+| Whoever started the task, when not an approver | Only as an owner or admin | Yes, that it waits and for whom |
+| Anyone else | No | No |
+
+Notifications appear in the app only. No email is sent.
+
+For an approver the task reads **Needs you**. For everybody else it reads **Waiting**, with
+the names: "Waiting for Ana or QA". It is not counted among the things that need them, and
+the step shows the question without buttons. An owner or admin who is not an approver gets
+the buttons when they open the step, and the answer is marked "(admin)". Once answered, the
+step shows who did it under **Answered by**.
+
+**Groups are read when somebody answers**, not when the approval opens. A person you add to
+a group while an approval already waits can answer it, but is not notified. A person you
+take out no longer can.
+
+**When the approvers have left.** Somebody without access to the workspace cannot answer,
+even if they are named or still in the group. If no approver is left who can, the owners and
+admins are asked instead: the task reads **Needs you** for them. They are notified only if
+nobody was left when the approval opened, not when the last approver leaves while it waits.
+In the editor, a person who left shows as **No longer here**. Remove them before you save a
+change to the graph.
+
+**Restarting or editing does not get round it.** In a task, only somebody who can answer an
+approval can [change that step](#changing-a-task-after-it-starts). For everybody else,
+restarting from a step that is reached only through the approval is refused until it has been
+answered. If a step before the approval is done again, the approval is asked again, and the
+old answer no longer counts.
+
+The approvers are part of the saved workflow. Whoever can edit the workflow can change them,
+for the tasks started after that.
 
 ## Routing vocabularies
 
@@ -308,17 +352,19 @@ A step reads as one of these, and so does the task, wherever it is listed:
 
 | | |
 |---|---|
-| **Needs you** | An approval or a question waits for an answer |
+| **Needs you** | An approval or a question waits for your answer |
 | **Working** | A step is being done, or a decision is being made |
-| **Waiting** | Queued: for a free place, a machine or a DevBox |
+| **Waiting** | Queued for a free place, a machine or a DevBox, or at an approval that asks somebody else |
 | **No reply** | An approval's time ran out and nothing was drawn for that |
 | **Failed** | It failed |
 | **Stopped** | Somebody stopped it |
 | **Done** | It finished |
 
-If the graph carries a **Human Approval** node, the task stops there and waits
-— it reads **Needs you** until someone answers, however long that takes — then
-resumes down whichever branch the answer selects.
+If the graph carries a **Human Approval** node, the task stops there and waits, then
+resumes down whichever branch the answer selects. It waits for as long as the step's
+**answer window**: 24 hours, unless you set another. To the people it asks it reads
+**Needs you**; to others, **Waiting** (see
+[Who answers an approval](#who-answers-an-approval)).
 
 <ThemedImage
   dark={runTraceDark}
@@ -465,8 +511,9 @@ timeout, repository and the whole graph. The host stays blank, the same as with
 a template, because worker, DevBox and image belong to your account and not to
 the file. A Workflow step keeps the name of its workflow, and on import it is linked to the
 one active workflow of that name, so import the inner ones first. You pick the host before saving, which also makes a backup the way to
-copy a workflow into another account. Import is offered to anyone who can
-create workflows.
+copy a workflow into another account. The approvers of a Human Approval stay in the file. In
+another account they are not known, so the save is refused until you remove them or choose others.
+Import is offered to anyone who can create workflows.
 
 If the file isn't a valid backup (a different kind of file, a damaged file, or
 one edited into the wrong shape), a dialog tells you so and nothing is opened.

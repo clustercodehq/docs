@@ -54,15 +54,40 @@ adds seats on its Billing page.
 
 | Role | Can do |
 |------|--------|
-| **Admin** | Manage members and tenants, plus all worker and DevBox operations |
+| **Admin** | Manage members, groups and tenants, plus all worker and DevBox operations |
 | **Member** | Launch DevBoxes, view workers, access assigned tenants |
+
+## Groups
+
+A group is several people under one name, for example "QA". Use it to ask all of them at
+once for a [workflow's approval](/concepts/workflows#who-answers-an-approval): any one of
+them answers. A group gives nobody access by itself. A member who cannot open the workflow's
+tenant is not asked.
+
+Owners and admins manage groups, in the Admin Portal under **Users → Groups**. Everybody
+else can choose them as approvers.
+
+- **Create:** click **Create group**, give it a name and add its members. Two groups cannot
+  have the same name, whatever the capitals. Only people already in the account can be
+  added, not open invitations.
+- **Change:** click **Edit** to rename it or change who is in it. Workflows that use the
+  group follow. At an approval that is already waiting, somebody you add can answer but is
+  not notified, and somebody you take out no longer can.
+- **Delete:** choose **Delete** in the row's **…** menu. Its members keep their accounts and
+  their access.
+
+A group that a workflow names as an approver cannot be deleted, because that approval would
+lose the people it asks. The dialog says how many workflows use it. Choose other approvers
+in them first. Archived workflows do not count.
+
+Removing somebody from the account also takes them out of its groups.
 
 ## Admin Portal
 
 Team management happens in the Admin Portal at
 [clustercode.io/admin](https://clustercode.io/admin):
 
-- Manage members and invitations
+- Manage members, invitations and groups
 - Configure tenants
 - Set notification preferences
 
