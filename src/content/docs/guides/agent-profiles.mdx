@@ -1,0 +1,125 @@
+---
+title: Agent profiles
+description: Use several Claude, Codex and Copilot accounts, choose which one a task works on, and see how much of each is used.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+An **agent profile** is one account an agent can work on: a Claude, Codex or
+GitHub Copilot sign-in, a token, or an API key. You can have several for each
+agent, for example two Claude subscriptions, and choose between them.
+
+They are under **Settings → Agent profiles**. Only you see and use your
+profiles. Teammates never see their names, addresses or usage.
+
+## The three kinds
+
+| Kind | For | Works on |
+|------|-----|----------|
+| **Sign-in** | Claude, Codex, Copilot | The computers you signed in on |
+| **Token** | Claude (`claude setup-token`), Copilot | Every worker |
+| **API key** | Claude, Codex | Every worker, billed by use |
+
+Every computer keeps its own sign-ins. They are not copied between your
+computers, so sign in once on each one you use. A task goes to a computer where
+its account is signed in.
+
+## Add a profile
+
+<Steps>
+
+1. Open **Settings → Agent profiles** and click **Profile**, or **Add Claude**,
+   **Add Codex** or **Add Copilot** on that agent's list.
+
+2. Choose the kind and give it a name you recognize, such as the address of the
+   account.
+
+3. For a sign-in, choose the computer. A terminal opens with the right command;
+   open the link it shows and allow the access. For a second account, open the
+   link in a private window, or you sign in to the first one again.
+
+   For a token or a key, paste it. Nobody can read it again afterwards.
+
+</Steps>
+
+When the sign-in is done, the page shows whose account it is, its plan and how
+much of it is used.
+
+<Aside type="caution" title="Update the worker for more than one sign-in">
+  A second sign-in for the same agent needs worker 1.21.0 or later on that
+  computer. An older worker uses the first sign-in only. Start
+  `clustercode connect` again to update it.
+</Aside>
+
+## Your default
+
+Each agent has one default profile. Work uses it unless something else was
+chosen. Click the circle beside a profile to make it the default. Work that has
+already started stays on the account it started with.
+
+**Nova and Nucleus use** at the end of the page chooses the Claude token or API
+key the two assistants work on. They cannot use a sign-in.
+
+## Choose an account
+
+| Where | How |
+|-------|-----|
+| **A task** | The profile menu beside the agent, or the **Agent profiles** group of the new task form |
+| **A workflow** | In the dialog that starts it: one account per agent, or one per step. **Remember for me** keeps the choice for the next start |
+| **A project** | **…** → **My agent profiles**. The choice is yours alone; teammates have their own |
+| **A schedule, loop or prototype** | In its form |
+
+The first of these that exists decides:
+
+1. What you chose when you started the work
+2. What is remembered for this step, then for this workflow
+3. Your choice for the project
+4. Your default
+
+<Aside type="note" title="A key in the environment goes first">
+  If a project or your own environment variables contain an agent's key, such as
+  `ANTHROPIC_API_KEY`, its DevBoxes work on that key and not on a profile. The
+  pickers and the task's details say so.
+</Aside>
+
+## How much is used
+
+The list, the account menu and the project page show how much of each limit is
+used and when it starts again. The number comes from the agent itself, and
+asking costs nothing.
+
+A Claude token reports its usage only while a task works on it, so it has no
+number before its first task. A Copilot token does not report its usage.
+
+## When an account reaches its limit
+
+The agent stops and asks you how to go on:
+
+- **Continue with** another of your profiles. It goes on in the same session.
+- **Wait for it**. If the limit starts again within a day, the agent goes on by
+  itself and you don't have to answer.
+- **Stop this agent**.
+
+The task that started the agent does not fail meanwhile.
+
+## In a teammate's DevBox
+
+The sign-in in a DevBox belongs to the person who launched it. If you start a
+task in a teammate's DevBox:
+
+- With your **default** profile, the agent works on the sign-in of the DevBox's
+  owner. The conversation says so.
+- With a profile you **chose**, the task does not start. Use a DevBox of your
+  own.
+
+## Remove a profile
+
+**…** → **Remove**. Projects and workflows that named it go back to your
+default. A schedule that names it is skipped until you choose another one, and
+its notification says why.
+
+## Related
+
+- [Agent sign-in](/guides/agent-sign-in): sign several agents in on a new worker
+- [Bring your own subscription](/concepts/byo-subscription): what is billed where
+- [Environment variables](/reference/environment-variables)

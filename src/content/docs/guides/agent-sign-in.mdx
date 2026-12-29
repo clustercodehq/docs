@@ -10,6 +10,9 @@ credentials on shared config volumes, so a login done once persists across
 every DevBox that worker launches — including the ones tasks and schedules
 create for you. This guide walks the wizard that sets that up.
 
+This wizard signs in the **first** account of each agent. For a second Claude,
+Codex or Copilot account, see [Agent profiles](/guides/agent-profiles).
+
 ## Starting the wizard
 
 Three ways in, all landing on the same flow:
@@ -28,8 +31,8 @@ Three ways in, all landing on the same flow:
 1. **Agent selection.** Pick which agents to sign in — Claude Code, Codex,
    GitHub Copilot. You can pre-register credentials instead of signing in
    interactively: set the agent's API key or token under
-   **Settings → Environment Variables → Agent Secrets** (Claude OAuth token,
-   Anthropic API key, OpenAI API key, or Copilot GitHub token).
+   **Settings → Agent profiles** (Claude token, Anthropic API key, OpenAI API
+   key, or Copilot token).
 
 2. **Build environment.** The wizard builds (or reuses) a DevBox on the
    worker with the selected agents installed. Credentials created inside it
@@ -44,8 +47,7 @@ Three ways in, all landing on the same flow:
    button to probe immediately.
 
 4. **Summary.** Live status for every selected agent, plus a reference link to
-   **Settings → Environment Variables** for the stored agent secrets and
-   service tokens. The summary doesn't embed the credential forms — sign-in
+   **Settings** for the stored agent accounts and service tokens. The summary doesn't embed the credential forms — sign-in
    itself is per worker, while the stored keys and tokens are global. Fill in
    any that are still missing there so the *next* failure never happens:
 
@@ -53,9 +55,8 @@ Three ways in, all landing on the same flow:
      your tasks need to reach repositories and tickets; see the
      [service access tokens](/reference/environment-variables/#service-access-tokens)
      reference.
-   - **Agent Secrets** — the Claude, Anthropic, OpenAI, and Copilot API keys
-     and tokens; see the
-     [agent secrets](/reference/environment-variables/#agent-secrets) reference.
+   - **Agent profiles** — your Claude, Codex and Copilot accounts, tokens and
+     keys; see [Agent profiles](/guides/agent-profiles).
 
 </Steps>
 

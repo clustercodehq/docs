@@ -91,27 +91,27 @@ leaving the page.
 
 ## Agent secrets
 
-Credentials for the agents themselves — all four live under
-**Settings → Environment Variables → Agent Secrets**. The **Claude OAuth
-token** and **Anthropic API key** additionally carry a **Use for DevBox
-authentication** toggle, which injects the key into the DevBoxes you launch;
-the **OpenAI** and **Copilot** tokens are plain injected tokens.
+Credentials for the agents themselves are your
+[agent profiles](/guides/agent-profiles), under **Settings → Agent profiles**.
+A DevBox gets the token or key of the account its work was set to.
 
-The platform's own agents — [Nova](/concepts/nova),
-[Nucleus](/concepts/nucleus) and the [prompt improver](/concepts/prompt-improver) —
-run on the Claude credential you store here, independently of whether it is
-also injected into DevBoxes. Its **Use for Nova and Nucleus** switch (on by
-default) and the Claude model they use are under
-**Settings → App AI Assistants**. See
+You can also set one of the variables below yourself, for a project or under
+**Global variables**. Such a key goes before every profile in the DevBoxes it
+reaches.
+
+[Nova](/concepts/nova), [Nucleus](/concepts/nucleus) and the
+[prompt improver](/concepts/prompt-improver) run on the Claude token or key
+chosen under **Nova and Nucleus use** on the same page. See
 [Bring Your Own Key](/concepts/byo-subscription).
+
 Alternatively, sign in interactively inside a DevBox — those logins persist
 across DevBox recreation via shared config volumes,
 [encrypted end-to-end with a per-user key](/concepts/session-persistence).
 
 | Variable | Agent | Description |
 |----------|-------|-------------|
-| `ANTHROPIC_API_KEY` | Claude Code | API key from console.anthropic.com (pay-as-you-go). Injected only when **Use for DevBox authentication** is enabled on the credential |
-| `CLAUDE_CODE_OAUTH_TOKEN` | Claude Code | Long-lived OAuth token from `claude setup-token` — uses your Claude subscription. Injected only when **Use for DevBox authentication** is enabled on the credential |
+| `ANTHROPIC_API_KEY` | Claude Code | API key from console.anthropic.com (pay-as-you-go) |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude Code | Long-lived OAuth token from `claude setup-token` — uses your Claude subscription |
 | `OPENAI_API_KEY` | Codex | API key from platform.openai.com. Or run `codex login --device-auth` inside a DevBox to use a ChatGPT subscription |
 | `COPILOT_GITHUB_TOKEN` | GitHub Copilot | Optional fine-grained PAT with `Copilot Requests` (Account permission). Set it if your GitHub PAT is a classic token (`ghp_`) or lacks Copilot access; falls back to `GH_TOKEN` |
 
