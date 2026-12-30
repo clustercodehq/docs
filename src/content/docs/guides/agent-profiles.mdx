@@ -4,6 +4,11 @@ description: Use several Claude, Codex and Copilot accounts, choose which one a 
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import ThemedImage from '../../../components/ThemedImage.astro';
+import listDark from '../../../assets/screenshots/agent-profiles-list-dark-20261230.png';
+import listLight from '../../../assets/screenshots/agent-profiles-list-light-20261230.png';
+import limitDark from '../../../assets/screenshots/agent-profiles-limit-dark-20261230.png';
+import limitLight from '../../../assets/screenshots/agent-profiles-limit-light-20261230.png';
 
 An **agent profile** is one account an agent can work on: a Claude, Codex or
 GitHub Copilot sign-in, a token, or an API key. You can have several for each
@@ -11,6 +16,13 @@ agent, for example two Claude subscriptions, and choose between them.
 
 They are under **Settings → Agent profiles**. Only you see and use your
 profiles. Teammates never see their names, addresses or usage.
+
+<ThemedImage
+  dark={listDark}
+  light={listLight}
+  title="Agent profiles"
+  alt="The Agent profiles page: three Claude, two Codex and one Copilot profile, each with how much of its limits is used. One Claude account has reached its limit and says when it is back."
+/>
 
 ## The three kinds
 
@@ -101,6 +113,13 @@ The agent stops and asks you how to go on:
 - **Stop this agent**.
 
 The task that started the agent does not fail meanwhile.
+
+<ThemedImage
+  dark={limitDark}
+  light={limitLight}
+  title="Tasks"
+  alt="A task whose Claude agent has reached the limit of its account. It asks how to go on: with one of two other profiles, or to stop. It goes on by itself when the limit starts again."
+/>
 
 ## In a teammate's DevBox
 
