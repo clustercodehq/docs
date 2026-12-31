@@ -28,11 +28,13 @@ A few notes:
   use a slot — being connected does.
 - **Concurrent DevBoxes** is twice the worker limit, counted across all your
   [workers](/concepts/workers) — not a cap of two on each machine.
-- **Tasks at once** counts [linked tasks](/concepts/tasks#linked-tasks) too. A
-  linked task past the limit waits for a free place. Subagents take no place of
-  their own.
-- **Parallel subagents per task** is how many
-  [subagents](/concepts/tasks#subagents) a single task may have working at once.
+- **Tasks and subagents at once** is one limit for each person. Every task that is
+  working takes a place, [linked tasks](/concepts/tasks#linked-tasks) included, and
+  so does every [subagent](/concepts/tasks#subagents) that is working. What only
+  waits takes none: a task that waits for its subagent or its linked tasks, or for
+  your answer. A task or subagent that an agent starts past the limit waits for a
+  free place and starts by itself. When you start a task yourself past the limit,
+  you are told right away.
 - **[Projects](/concepts/projects)** counts **active** projects only. Archived
   projects are inert and don't use a slot, so you can keep history without
   spending against the limit.
@@ -43,7 +45,7 @@ A few notes:
 - **[Contenders per prototype](/concepts/prototyping)** is how many
   engine+model pairs a single prototype may race. It's checked when you create
   the prototype. Concurrency across those contenders is still governed by
-  **Tasks at once** — extra contenders queue and start automatically as
+  **Tasks and subagents at once** — extra contenders queue and start automatically as
   places free up.
 - **[Workflows at once](/concepts/workflows)** caps how many workflows
   are **in flight**, not how many you have drawn. Saving definitions is unlimited.

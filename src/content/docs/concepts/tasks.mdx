@@ -191,9 +191,10 @@ A task is a conversation. Below the timeline is a **chat composer**:
 
 When the coordinator hands work to an [engine](/concepts/subagents), it starts a
 **subagent**: that engine's own session, with its own conversation, in the task's
-DevBox. In an interactive task several can work at the same time, up to your
-[parallel subagents limit](/reference/limits), and you can keep talking to the
-task while they do.
+DevBox. In an interactive task several can work at the same time, and you can keep
+talking to the task while they do. Each one that is working takes a place in your
+limit on [tasks and subagents at once](/reference/limits). One past the limit waits
+for a free place and starts by itself.
 
 Each subagent is a **card** in the conversation. It shows the engine, what it was asked to
 do, the status, a live line while it works, and its last message when it finishes. A

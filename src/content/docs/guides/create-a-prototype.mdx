@@ -62,7 +62,7 @@ push), but promoting the winner pushes its branch and opens the PR.
 5. **Create it and watch the cards fill in.**
 
    Creating the prototype dispatches as many contenders as your
-   limit on tasks at once allows; the rest wait as **queued** and start
+   limit on tasks and subagents at once allows; the rest wait as **queued** and start
    automatically as places free up — the queued card shows your concurrency and each
    contender's position. A toast confirms the prototype was created.
 
@@ -117,7 +117,7 @@ push), but promoting the winner pushes its branch and opens the PR.
 
 ## Troubleshooting
 
-- **A contender stays queued** — that's your limit on tasks at once.
+- **A contender stays queued** — that's your limit on tasks and subagents at once.
   It admits automatically when a sibling, or any other task of yours, finishes.
 - **A contender errors immediately** — check that the repository URL is reachable
   with the saved token and that the worker is online, the same as for any task.
