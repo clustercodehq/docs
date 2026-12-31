@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: A Project groups the DevBoxes, tasks, and schedules behind one effort into a single dashboard — with a scoped inbox, project-level env vars, and a project lens you carry through the app.
+description: A Project groups the DevBoxes, tasks, and schedules behind one effort into a single dashboard — with its own notifications, project-level env vars, and a project lens you carry through the app.
 ---
 
 
@@ -26,7 +26,7 @@ dashboard beats scrolling the global lists.
   dark={projectDark}
   light={projectLight}
   title="Project"
-  alt="A project dashboard for one effort: its description, repository and counts, an inbox of notifications for just this project, collapsible sections for its DevBoxes, tasks, schedules, workflows, loops and prototypes with create and view actions, and an environment variables section with the secret values hidden."
+  alt="A project dashboard for one effort: its description, repository and counts, the notifications of just this project, collapsible sections for its DevBoxes, tasks, schedules, workflows, loops and prototypes with create and view actions, and an environment variables section with the secret values hidden."
 />
 
 ## The project dashboard
@@ -35,10 +35,12 @@ A project has an **identity** — a name, an optional one-line description, and 
 optional repository URL — shown at the top of the page. Below it, the dashboard
 puts everything for that effort on one screen:
 
-- **Inbox** — the project's notifications, scoped to
+- **Notifications** — scoped to
   *this* effort: a task needs your input, a task completed or failed, a schedule
   was skipped, a DevBox was created or started. This is the "what needs me,
   here" view, without the noise of every other thing you're running.
+  **View all** opens them in the [Inbox](/concepts/inbox#mine-everyone-and-the-filter),
+  where **Board** shows the project's work as cards.
 - **DevBoxes / Tasks / Schedules / Workflows / Loops / Prototypes** — a
   collapsible section for each, listing the project's resources, each with **create** and **view** actions. Start a new
   task, add a schedule, or launch a DevBox right from the dashboard and it's
@@ -66,7 +68,7 @@ have a **Project** selector:
 | **DevBoxes** | List the project's DevBoxes; launch a new one, pre-linked |
 | **Tasks** | List the project's tasks; start a new task, pre-linked |
 | **Schedules** | List the project's schedules; create one, pre-linked |
-| **Inbox** | Notifications scoped to this project's activity |
+| **Notifications** | Notifications scoped to this project's activity |
 | **Env vars** | Project-level variables injected at DevBox launch |
 
 ## Environment variables
