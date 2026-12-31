@@ -13,7 +13,7 @@ outcome was, and exactly what promotion does.
 
 **TL;DR** — creating a prototype fans your brief out into one autonomous
 [task](/concepts/tasks) per contender. Contenders are admitted oldest-first as
-your limit on tasks at once allows, each in its own fresh DevBox on its own branch,
+your limit on tasks and subagents at once allows, each in its own fresh DevBox on its own branch,
 committing locally and never pushing. When the last contender lands, the
 parent derives an honest terminal status from what actually happened. You
 compare the finished attempts, preview any of them live, fix-and-resume a
@@ -55,8 +55,8 @@ you can never observe a prototype with half its contenders missing.
 
 ## 2. Admission — the race respects your concurrency, one lane at a time
 
-Each contender needs a free place under your limit on **tasks at
-once**, exactly like any other task. The admission loop claims places
+Each contender needs a free place under your limit on **tasks and
+subagents at once**, exactly like any other task. The admission loop claims places
 **oldest-first**: contenders that fit start immediately; the rest sit
 **queued**, and their cards say so — including the concurrency they're
 waiting on. Admission is event-driven: the moment a sibling (or any other task

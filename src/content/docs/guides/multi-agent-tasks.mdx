@@ -119,8 +119,10 @@ are done.
 ```
 
 Agents that work at the same time share one DevBox and its files, so give each its
-own files or folders. How many can work at once is your
-[parallel subagents limit](/reference/limits).
+own files or folders. How many can work at once is your limit on
+[tasks and subagents at once](/reference/limits), which counts everything you have
+working, not only this task. An agent past it waits for a free place and starts by
+itself.
 
 Each agent is a card in the conversation. You can
 [open it beside the task, message it, or stop it](/concepts/tasks#subagents).

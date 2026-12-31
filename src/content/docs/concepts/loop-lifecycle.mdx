@@ -56,7 +56,7 @@ Before anything is spawned, the controller checks — in this order:
 | Two consecutive equivalent attempts already recorded | Stop: `no_progress` |
 | Three consecutive failed iterations | Stop: `circuit_broken` |
 | Daily USD budget spent (`maxCostUsdDaily`) | **Park** until UTC midnight, then resume — a daily cap pauses, it never kills |
-| Your account already has as many tasks at once as its limit allows | **Park** for 5 minutes and retry — not counted as a failure |
+| Your account already has as many tasks and subagents working as its limit allows | **Park** for 5 minutes and retry — not counted as a failure |
 
 All budgets are **US dollars** (plus the iteration cap and a wall-clock limit)
 — never tokens. The daily window rolls over at **UTC midnight**.
