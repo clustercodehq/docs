@@ -218,7 +218,8 @@ everybody with access to the workspace and every group of the account.
 Notifications appear in the app only. No email is sent.
 
 For an approver the task reads **Needs you**. For everybody else it reads **Waiting**, with
-the names: "Waiting for Ana or QA". It is not counted among the things that need them, and
+the names: "Waiting for Ana or QA". In the [Inbox](/concepts/inbox) its card is in the column
+of the same name, and an approver can answer on the card. It is not counted among the things that need them, and
 the step shows the question without buttons. An owner or admin who is not an approver gets
 the buttons when they open the step, and the answer is marked "(admin)". Once answered, the
 step shows who did it under **Answered by**.
@@ -376,7 +377,8 @@ If the graph carries a **Human Approval** node, the task stops there and waits, 
 resumes down whichever branch the answer selects. It waits for as long as the step's
 **answer window**: 24 hours, unless you set another. To the people it asks it reads
 **Needs you**; to others, **Waiting** (see
-[Who answers an approval](#who-answers-an-approval)).
+[Who answers an approval](#who-answers-an-approval)). Answer on the task's page, or on its
+card in the [Inbox](/concepts/inbox#answer-and-approve-on-the-card).
 
 <ThemedImage
   dark={runTraceDark}

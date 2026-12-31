@@ -81,6 +81,8 @@ export const nav = [
     primary: true,
     items: [
       { label: 'Overview', slug: 'concepts/automation', desc: 'Agents that work on their own' },
+      // Second: it is where everything below is followed and answered.
+      { label: 'Inbox', slug: 'concepts/inbox', desc: 'The board of all work, and where you answer' },
       { label: 'Nova', slug: 'concepts/nova', desc: 'The coordinator behind every task' },
       { label: 'Schedules', slug: 'concepts/schedules', desc: 'Recurring autonomous cron jobs' },
       { label: 'Tasks', slug: 'concepts/tasks', desc: 'On-demand agent jobs you can steer' },

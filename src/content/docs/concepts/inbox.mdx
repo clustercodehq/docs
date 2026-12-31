@@ -1,0 +1,174 @@
+---
+title: Inbox
+description: The Inbox is a board of everything you started — what needs you, what is working, what waits and what is done — and the place to answer and approve.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ThemedImage from '../../../components/ThemedImage.astro';
+import boardDark from '../../../assets/screenshots/inbox-board-dark-20261230.png';
+import boardLight from '../../../assets/screenshots/inbox-board-light-20261230.png';
+import cardDark from '../../../assets/screenshots/inbox-card-open-dark-20261230.png';
+import cardLight from '../../../assets/screenshots/inbox-card-open-light-20261230.png';
+
+The **Inbox** is the page to keep open while agents work. It is a board with one card for
+each thing you started: where it is, what it does now, and what it needs from you. The
+board updates by itself, and you can answer without leaving it.
+
+{/* VIDEO: the Inbox walkthrough goes here, before the first picture. */}
+
+<ThemedImage
+  dark={boardDark}
+  light={boardLight}
+  url="console.clustercode.io/inbox"
+  title="Inbox"
+  alt="The Inbox board with four columns. Needs you holds an approval with an Approve button, a question with two answers to press, and a longer question with an Answer button. Working holds a task, a workflow with four of seven steps done and a loop on its fourth attempt. Waiting holds a workflow that waits for a teammate to approve and a paused loop. Done holds a failed task with Run again, a finished task marked New, a prototype and a schedule's task."
+/>
+
+## One card for each thing
+
+A card is one thing somebody started. What that thing started itself is inside its card,
+never a card of its own.
+
+| Card | What it says while it works | What unfolds inside it |
+|---|---|---|
+| **[Task](/concepts/tasks)** | What the agent does now | Its subagents and the tasks it started |
+| **[Workflow](/concepts/workflows)** | The step at work, with a mark for each step | Its steps, and what each one started |
+| **[Schedule](/concepts/schedules)** | The same as a task: one card each time the schedule fires | Its subagents and the tasks it started |
+| **[Loop](/concepts/loops)** | Which attempt it is on, such as "Attempt 4 of 10", and what still fails | Its attempts |
+| **[Prototype](/concepts/prototyping)** | How many contenders are ready to look at | Its contenders |
+
+Press the count at the foot of a card, such as **4 of 7 steps**, to unfold it. Press a line
+inside to open the card on that part. Pull requests are links on the card.
+
+## The columns
+
+A card is in the column of its most urgent part. A workflow with one step at work and one
+question open is in **Needs you**. You don't move cards; the work does.
+
+| Column | What puts a card there | On top |
+|---|---|---|
+| **Needs you** | A question, an approval that is yours to give, or an agent at the [limit of its account](/guides/agent-profiles#when-an-account-reaches-its-limit) that cannot go on without you | The longest wait |
+| **Working** | An agent or a step is at work | The newest |
+| **Waiting** | It waits for a free place, for a computer, for somebody else's answer, or for its account to start again by itself. A paused loop is here too | The longest wait |
+| **Done** | It ended in the last 24 hours: done, failed, stopped, or nobody answered in time | Failures you have not opened, then other results you have not opened |
+
+- **Working** also says how many of your places are in use. See
+  **Tasks at once** in [Limits](/reference/limits).
+- **A task that finished its turn is in Done**, also when you can still write to it. Nothing
+  is blocked, so it does not need you.
+- **New** marks a finished task or workflow you have not opened yet.
+- **A failed task** is red and has **Run again**, which opens a new task filled in the same way.
+- **A finished prototype** is in Done and asks you to choose a winner. As a step of a
+  workflow it is in Needs you, because the workflow waits for your choice.
+- **Older than a day?** It leaves the board. **Older ones are in Tasks**, at the foot of the
+  column, takes you to the full list.
+
+When three or more cards of the same schedule or workflow need you at once, they are one
+card. Press it to see each of them.
+
+<Aside type="note" title="The number beside Inbox">
+  It is the number of things in your **Needs you** column under **Mine**, not the number of unread
+  notifications. When it is gone, nothing waits for you.
+</Aside>
+
+## Answer and approve on the card
+
+A card that needs you says who asks and what the question is. If the answer has a time
+limit, it says when it closes.
+
+- **Two or three short choices** are buttons. One press answers.
+- **A workflow's approval** has a button for each of its branches, up to three.
+- **A schedule's approval** has **Approve**. To ask for changes, open the card and write them.
+- **Anything longer**, such as several questions or an answer in your own words, has
+  **Answer**, which opens the card on the form.
+
+After you answer, the card goes to **Working** and the agent goes on. If the answer could not
+be sent, the card comes back and says why. An answer counts everywhere: a question you
+answer on the task's page or in a notification leaves the board too.
+
+While the board is open, questions don't pop up over it.
+
+**Approvals and other people.** An approval that names you, or a group you are in, is in your
+Needs you even when a teammate started the workflow. If your own workflow asks somebody
+else, its card is in Waiting with their name and no buttons. See
+[Who answers an approval](/concepts/workflows#who-answers-an-approval).
+
+## Mine, Everyone and the filter
+
+- **Mine** shows what you started, and the approvals that ask you by name or group.
+- **Everyone** adds what your teammates started, with their initials on the card. Their
+  questions are in Waiting, because they are theirs to answer.
+- **Filter** keeps the cards that contain your words: a name, a number such as `#12`, a
+  project, a person, a pull request, or words from the question. On a narrow board the
+  field is hidden.
+- **One project only.** Open a [project](/concepts/projects), press **View all** at its
+  Notifications, then **Board**. The project's name is at the top of the page; press its
+  **×** to see everything again.
+
+## Open a card beside the board
+
+Press a card and it opens next to the board, with everything its own page has. The board
+stays where it was, only narrower, and scrolls sideways.
+
+<ThemedImage
+  dark={cardDark}
+  light={cardLight}
+  url="console.clustercode.io/inbox"
+  title="Inbox"
+  alt="A workflow's card open beside the board. The panel has the tabs Workflow, Details, Tasks, Terminal and Display; the first shows the approval that waits, with an Approve button, above the graph. At the foot it says that 2 more need you, with a Next one button. The board at the left still shows Needs you and part of Working."
+/>
+
+The first tab is the page's main view:
+
+| Card | First tab |
+|---|---|
+| Task, or a schedule's task | **Chat**, with the message box |
+| Workflow | **Workflow**: what happens now, and the graph |
+| Loop | **Loop**: the goal and its attempts |
+| Prototype | **Prototype**: the contenders |
+
+The other tabs are those of the page's side panel, such as **Details**, **Terminal** and
+**Display**.
+
+- **Next one**, at the foot, opens the next card that needs you. It is there while another
+  card does.
+- **Resize it** with the grip on its left edge. Double-click the grip to go back to the first
+  width. The width is remembered.
+- **Show it as a page**, at the top, gives it the full width. The board folds to a narrow
+  **Board** box at the left, with a dot while something else needs you. Press that box, or
+  <kbd>Esc</kbd>, to bring the board back.
+- **… → Open full page** goes to the page itself.
+- While a card is open, you answer it in the panel, not on the card.
+
+The address in your browser names the open card, so a reload or a link opens the same one.
+
+## Fold a column
+
+Press a column's heading to fold it to a narrow strip with its name and its count. Press the
+strip to open it again. Your choice is remembered. Opening a card from a folded column, for
+example with **Next one**, unfolds that column.
+
+## Notifications
+
+The board shows what is happening. **Notifications**, beside **Board** at the top, lists what
+happened: tasks that ended, questions, approvals, news about your workers and DevBoxes. A dot
+there means something is unread. You can filter the list, open what a notification is about,
+and dismiss one or all of them.
+
+The Inbox opens on the view you used last. The bell at the top right shows the newest
+notifications on every page, and its number is what is unread.
+
+## On a phone
+
+**Inbox** is in the bar at the bottom, with its number. The board shows one column at a
+time: swipe, or press a column's name at the top. It opens on **Needs you** if something
+is there, and on **Working** if not. The button with **Mine** on it switches to **Everyone**.
+
+An open card fills the screen, with the same tabs and **Next one** at the foot. On a tablet it
+takes the board's place until you close it.
+
+## Next
+
+- [Tasks](/concepts/tasks): what an agent can ask, and how to steer it.
+- [Workflows](/concepts/workflows#who-answers-an-approval): approvals, and who answers them.
+- [Find your way around](/getting-started/console): the side menu and the two views.
