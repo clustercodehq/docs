@@ -1,0 +1,75 @@
+---
+title: clustercode workflow
+description: See, start, create and change workflows from the terminal.
+---
+
+## Usage
+
+```bash
+clustercode workflow list
+clustercode workflow show <workflow>
+clustercode workflow run <workflow>
+clustercode workflow tasks <workflow>
+clustercode workflow create --file <path>
+clustercode workflow update <workflow> --file <path>
+```
+
+A [workflow](/concepts/workflows) is named by its name or its id. Every command here also takes `--account`, `--tenant` and `--json`: see
+[Options every command takes](/cli/overview#options-every-command-takes).
+
+## `show`
+
+Prints the workflow's inputs and steps, and where each step leads. With `--json`
+it prints the whole definition, which `create` and `update` take.
+
+## `run`
+
+```bash
+clustercode workflow run deploy --input target=staging --name release-1-4
+```
+
+| Flag | Description |
+|------|-------------|
+| `--input <name=value>` | A value the workflow takes. Give it again for each |
+| `--input-file <name=path>` | A value from a file, for long text |
+| `--name <name>` | What to call this task |
+
+Without an input it needs, nothing starts, and it lists what the workflow takes.
+Otherwise it prints a link, and a reference for [`clustercode task`](/cli/task).
+
+`workflow tasks` lists the workflow's latest tasks with their references.
+
+## Change a workflow
+
+Workflows live in ClusterCode. Read one, edit it, and write it back:
+
+```bash
+clustercode workflow show deploy --json > deploy.json
+# edit deploy.json
+clustercode workflow update deploy --file deploy.json --dry-run
+clustercode workflow update deploy --file deploy.json
+```
+
+`update` replaces the description, the time limit and all the steps, and says
+what changed. Where the workflow runs stays as it is. Tasks already in progress
+keep the version they started with.
+
+| Flag | Description |
+|------|-------------|
+| `--file <path>` | The definition, or `-` to read it from a pipe |
+| `--dry-run` | Only say what would change |
+| `--force` | Replace it even if somebody changed it after you read it |
+
+If the workflow changed in between, the update is refused: read it again and make
+your change there. A definition with another workflow's name is refused too, so
+`update` does not rename one.
+
+## `create`
+
+```bash
+clustercode workflow create --file deploy.json --name deploy-eu
+```
+
+Takes the same definition. `--name` is what to call it, instead of the name in
+the definition, and `--project` is where it belongs, instead of the project this
+repository is linked to. A name that is already taken is refused.

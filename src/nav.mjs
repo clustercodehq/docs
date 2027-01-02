@@ -192,6 +192,12 @@ export const nav = [
       { label: 'status', slug: 'cli/status', desc: 'Check worker status' },
       { label: 'machine', slug: 'cli/machine', desc: 'Reclaim runtime disk space on Windows' },
       { label: 'plugin', slug: 'cli/plugin', desc: 'Install the Claude Code plugin' },
+      { label: 'task', slug: 'cli/task', desc: 'See, answer, start and stop tasks' },
+      { label: 'workflow', slug: 'cli/workflow', desc: 'See, start and change workflows' },
+      { label: 'schedule', slug: 'cli/schedule', desc: 'Start a schedule now, turn it on or off' },
+      { label: 'project', slug: 'cli/project', desc: 'Create, check and link projects' },
+      { label: 'accounts', slug: 'cli/accounts', desc: 'Several accounts on one computer' },
+      { label: 'api', slug: 'cli/api', desc: 'One request, for what has no command' },
     ],
   },
   {

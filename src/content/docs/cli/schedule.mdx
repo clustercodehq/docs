@@ -1,0 +1,28 @@
+---
+title: clustercode schedule
+description: List schedules, start one now, and turn one on or off from the terminal.
+---
+
+## Usage
+
+```bash
+clustercode schedule list
+clustercode schedule run <schedule>
+clustercode schedule enable <schedule>
+clustercode schedule disable <schedule>
+```
+
+A [schedule](/concepts/schedules) is named by its name or its id. Every command here also takes `--account`, `--tenant` and `--json`: see
+[Options every command takes](/cli/overview#options-every-command-takes).
+
+## `run`
+
+Starts the schedule's work now. If it was
+[skipped](/concepts/schedules#skipped-tasks), it says why and exits with an error.
+
+## `enable` and `disable`
+
+An enabled schedule starts work by itself at its times. Turning one off does not
+stop what already works: use [`clustercode task stop`](/cli/task#stop).
+
+Create and change schedules in the console.

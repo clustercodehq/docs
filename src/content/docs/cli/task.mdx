@@ -1,0 +1,98 @@
+---
+title: clustercode task
+description: See what needs you, answer it, and start and steer tasks from the terminal.
+---
+
+## Usage
+
+```bash
+clustercode task list
+clustercode task show <task>
+clustercode task start "<what to do>"
+clustercode task message <task> "<text>"
+clustercode task answer <task> "<answer>"
+clustercode task stop <task>
+```
+
+These cover every [task](/concepts/tasks): those you start, and those of
+workflows and schedules.
+
+`<task>` is the reference that `task list` prints, such as `task:<id>`, or a link
+to the task from the console.
+
+They also take `--account`, `--tenant` (but for `list`) and `--json`: see
+[Options every command takes](/cli/overview#options-every-command-takes).
+
+## `list`
+
+Shows what needs you, works, waits, or ended in the last 24 hours, as the
+[Inbox](/concepts/inbox) does:
+
+```
+Needs you  release    Release to production?  workflow:<id>/<id>
+Working    fix-login  Runs the tests          task:<id>
+```
+
+| Flag | Description |
+|------|-------------|
+| `--needs-you` | Only what waits for you |
+| `--everyone` | Also what others in your tenants started |
+
+In a [linked repository](/cli/project#link) it shows that project's work only.
+
+When a subagent asks something, the row says which reference to answer.
+
+## `show`
+
+Shows how a task is going, what it said or what its steps reported, and what it
+asks. `--messages <n>` sets how many of the latest entries of the conversation it
+looks through: 30 unless you say otherwise, 200 at most.
+
+## `start`
+
+```bash
+clustercode task start "Fix the login test that fails on main" --name fix-login
+```
+
+| Flag | Description |
+|------|-------------|
+| `--file <path>` | Read what to do from a file, or from a pipe with `-` |
+| `--name <name>` | What to call the task |
+| `--project <project>` | Its project. Without it, the one this repository is linked to |
+| `--repo <url>` | The repository to work on, instead of the project's |
+| `--worker <worker>` | Where it works. Without it, ClusterCode chooses, or asks you |
+| `--image <image>` | The image of its DevBox |
+| `--autonomous` | Let it work to the end without asking anything |
+
+Without `--autonomous` the task is
+[interactive](/concepts/tasks#interactive-or-autonomous): it asks when it needs
+something.
+
+## `message`
+
+Tells a task something while it works. A task that finished its turn or ended
+starts again with your message. Takes `--file` like `start`.
+
+A task that waits for an answer takes `answer` instead.
+
+## `answer`
+
+```bash
+clustercode task answer workflow:<id>/<id> ship
+```
+
+`task show` prints the question and the answers it takes.
+
+| What it asks | How to answer |
+|------|-------------|
+| One question | The answer, as text |
+| Several questions | `--answer <id>=<answer>` for each |
+| An approval in a workflow | One of its answers, as they are written |
+| An approval of a schedule | `approve`, `reject`, or `request_changes --feedback "<what to change>"` |
+
+An answer counts only for the question it was read from. If another one is open by
+then, it is refused.
+
+## `stop`
+
+Ends the task for good. It cannot be undone.
