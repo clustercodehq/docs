@@ -158,7 +158,9 @@ decides the winner.
   queued ones are dropped, and their containers are torn down.
 - **Archive** a finished prototype once you're done comparing: its preview
   containers are torn down (Terminal/Display previews stop working) and it
-  moves out of the main list. The record stays.
+  moves out of the main list. The record stays. Archiving its *tasks* in the list of
+  tasks is [something else](/concepts/tasks#archiving-tasks): it only clears that list, and
+  the prototype stays as it is.
 - **Delete** permanently removes a finished prototype **and every task its
   contenders produced** — execution records and full traces included. Anything
   pushed to GitHub (a promoted branch or PR) stays. The confirm dialog spells

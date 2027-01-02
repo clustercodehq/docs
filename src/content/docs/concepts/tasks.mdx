@@ -289,6 +289,48 @@ it a message.
 If the task was set to **tear down its DevBox on finish**, ending it also stops the
 DevBox it created. Anything in it that was not pushed is lost.
 
+## Archiving tasks
+
+Archive a finished task to clear it from your lists without deleting it. It keeps its
+conversation and everything else it has, and you can still open it and write to it.
+
+Choose **Archive** in the task's **…** menu, in any list or on its page. There is no
+confirmation, because **Undo** in the message that appears takes it back.
+
+- **Where it goes from** — the Tasks page, **Recent** in the side menu, its
+  [project](/concepts/projects), the dashboard and the [Inbox](/concepts/inbox). This is so for
+  everybody in the workspace.
+- **Where to find it** — press **Archived** above the list on the Tasks page or in a project,
+  or choose it in the filter of **Recent**. A search finds archived tasks too, and marks them.
+- **How to bring it back** — **Unarchive** in the same menu. A task you write to, or that
+  works again for any other reason, comes back by itself.
+
+Some things are archived together:
+
+| You archive | What goes |
+|---|---|
+| A task | The task, its subagents and its linked tasks |
+| A [workflow](/concepts/workflows)'s task | The task with all its steps |
+| A [loop](/concepts/loops) or a [prototype](/concepts/prototyping) in the list of tasks | The tasks of all its iterations or contenders. The loop or prototype stays on its own page |
+| A [schedule](/concepts/schedules)'s task | That one. The others stay, and the schedule goes on |
+
+A task that works or has a question open can't be archived, and neither can one whose
+subagents or linked tasks are still going. A step or a linked task goes with the task it
+belongs to, not by itself.
+
+### Archive everything that finished
+
+On the Tasks page, **… → Archive finished tasks…** archives every task last active up to the
+day you choose. It says how many before you confirm, and **Undo** brings all of them back.
+
+It takes your teammates' tasks as well as yours. Opened from a project's tasks, it takes only
+that project's. Tasks that work, wait for an answer or have one nobody has read stay.
+
+<Aside type="note">
+  Archiving doesn't change how long a task is kept. That is your
+  [history retention](/reference/limits).
+</Aside>
+
 ## Time limit
 
 **Timeout (minutes)** on the new-task form is 60 by default and can be up to 480.
