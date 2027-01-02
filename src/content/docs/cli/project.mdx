@@ -1,0 +1,56 @@
+---
+title: clustercode project
+description: List, create and check projects from the terminal, and link a repository to one.
+---
+
+## Usage
+
+```bash
+clustercode project list
+clustercode project create <name>
+clustercode project link <project>
+clustercode project check [project]
+```
+
+A project is named by its name or its id. Every command here also takes `--account`, `--tenant` and `--json`: see
+[Options every command takes](/cli/overview#options-every-command-takes).
+
+## `create`
+
+Creates a [project](/concepts/projects) for the repository you are in, taken from
+its `origin`. A user name or token in that address is left out.
+
+| Flag | Description |
+|------|-------------|
+| `--repo <url>` | Use this repository instead |
+| `--no-repo` | Create the project without a repository |
+
+## `link`
+
+```bash
+cd my-app
+clustercode project link my-app
+```
+
+Saves which project the repository belongs to, in `.clustercode/project.json`.
+The file holds ids and a name, no secrets, so commit it. From then on, in that
+repository:
+
+- commands use the saved account that can see the project, and refuse the others;
+- [`clustercode task list`](/cli/task#list) shows that project's work;
+- new tasks and workflows go into that project.
+
+Run it again to link the repository to another project.
+
+## `check`
+
+Says whether a task in the project could start:
+
+```
+my-app: not ready
+Workers online: none. Connect one with `clustercode connect`
+github_pat: missing. The user adds it in the console's settings
+```
+
+It exits with an error while something a task needs is missing, so a script can
+wait for it.

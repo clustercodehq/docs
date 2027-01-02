@@ -67,4 +67,10 @@ Leave the command running to keep the worker online; stop it with `Ctrl+C`.
 clustercode status
 ```
 
-Your worker also appears in the dashboard under the Workers panel.
+Your worker also appears in the dashboard under the Workers panel, and in the list of all your workers:
+
+```bash
+clustercode worker list
+```
+
+`list` starts nothing. It takes `--account`, `--tenant` and `--json`: see [Options every command takes](/cli/overview#options-every-command-takes).

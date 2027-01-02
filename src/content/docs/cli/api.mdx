@@ -1,0 +1,35 @@
+---
+title: clustercode api
+description: Send one request to ClusterCode with your login, for what has no command yet.
+---
+
+## Usage
+
+```bash
+clustercode api <path>
+```
+
+## Description
+
+Sends one request to the console's API with your saved account, and prints the
+answer as JSON:
+
+```bash
+clustercode api /api/workers
+```
+
+| Flag | Description |
+|------|-------------|
+| `-X, --method <method>` | `GET`, `POST`, `PATCH`, `PUT` or `DELETE`. Without it, `GET`, or `POST` when there is a body |
+| `-d, --data <json>` | The body |
+| `--input <path>` | The body from a file, or `-` to read it from a pipe |
+| `--account <email>` | Use this [saved account](/cli/accounts) |
+
+:::caution
+This is the API that the console itself uses. It can change without notice, and a
+request other than `GET` changes things without asking. Where there is a command,
+use the command.
+:::
+
+Requests go to ClusterCode only. An address of another server is refused, so your
+login never leaves it.

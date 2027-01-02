@@ -3,7 +3,7 @@ title: CLI Overview
 description: All clustercode commands at a glance.
 ---
 
-The `clustercode` CLI manages workers, authentication, and configuration from your terminal.
+The `clustercode` CLI runs workers on your machines, and lets you work in ClusterCode from your terminal.
 
 ## Install
 
@@ -13,9 +13,9 @@ The CLI is published to npm. Install it globally:
 npm install -g @clustercode/cli
 ```
 
-Requires Node.js 20.12 or newer. Verify the install with `clustercode --version`.
+Requires Node.js 20.12 or newer. Verify the install with `clustercode --version`. Run the install command again to update.
 
-## Commands
+## Set up a machine
 
 | Command | Description |
 |---------|-------------|
@@ -31,3 +31,41 @@ Requires Node.js 20.12 or newer. Verify the install with `clustercode --version`
 New here? Run [`clustercode onboard`](/cli/onboard) — it checks everything and walks you through login, tenant selection, and container runtime setup in one step.
 
 Run [`clustercode status`](/cli/status) at any time to see your current login, worker, and connection state.
+
+## Work in ClusterCode
+
+These need CLI 1.4.0 or newer, and no worker on this computer.
+
+| Command | Description |
+|---------|-------------|
+| [`clustercode task`](/cli/task) | See what needs you, answer it, and start, message and stop tasks |
+| [`clustercode workflow`](/cli/workflow) | See, start, create and change workflows |
+| [`clustercode schedule`](/cli/schedule) | List schedules, start one now, turn one on or off |
+| [`clustercode project`](/cli/project) | List, create and check projects, and link a repository to one |
+| [`clustercode accounts`](/cli/accounts) | Keep several accounts, and see which one is used (`clustercode whoami`) |
+| [`clustercode worker list`](/cli/worker#verify) | List your workers |
+| [`clustercode api`](/cli/api) | Send one request, for what has no command yet |
+
+For example, from a repository of yours:
+
+```bash
+clustercode accounts add                 # sign in, once
+clustercode project link my-app          # once for each repository
+clustercode task list --needs-you
+clustercode workflow run deploy --input target=staging
+```
+
+With the [plugin for Claude Code](/cli/plugin), Claude runs these for you.
+
+### Options every command takes
+
+The commands in this table take these, except where their page says otherwise:
+
+| Flag | Description |
+|------|-------------|
+| `--account <email>` | Use this [saved account](/cli/accounts#which-account-is-used) |
+| `--tenant <name>` | Work in this tenant. Needed only to create something when you have several |
+| `--json` | Print the answer as JSON, for scripts |
+
+A command that did not do what you asked exits with an error, and says why on the
+error output, so `--json` output stays readable for scripts.

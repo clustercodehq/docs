@@ -1,0 +1,58 @@
+---
+title: clustercode accounts
+description: Keep several ClusterCode accounts on one computer, and see which one a command uses.
+---
+
+## Usage
+
+```bash
+clustercode accounts                  # list them
+clustercode accounts add              # sign in another one
+clustercode accounts remove <email>   # forget one on this computer
+clustercode whoami                    # which one is used here, and what it sees
+```
+
+## Description
+
+The commands that work in ClusterCode, such as [`task`](/cli/task) and
+[`workflow`](/cli/workflow), use a saved account. `accounts add` opens your
+browser to sign one in and keeps it beside the others, in
+`~/.clustercode-accounts`.
+
+It never replaces the login of [`clustercode login`](/cli/login), which the
+worker on this computer runs as. That login counts as a saved account too, so if
+you have signed in with it, you can start right away.
+
+The browser signs in whoever used it last. To add a second account, sign out of
+ClusterCode in the browser first.
+
+On a computer without a browser, use `clustercode accounts add --no-browser`. It
+works like [`login --no-browser`](/cli/login#without-a-browser).
+
+## Which account is used
+
+1. The one you name with `--account <email>`. Part of the address is enough when
+   only one account matches.
+2. In a repository that is [linked to a project](/cli/project#link), the account
+   that can see that project. The others are refused, so a wrong login cannot
+   change another account.
+3. Otherwise, the one that signed in last.
+
+Every change says which account it was made with.
+
+## `whoami`
+
+```
+Account: you@example.com
+Server: https://console.clustercode.io
+Tenants:
+  Default  00000000-0000-4000-8000-000000000001
+This repository: project my-app, in tenant Default
+```
+
+It takes `--account`, `--tenant` and `--json`.
+
+## `remove`
+
+Needs the whole address. It forgets the account on this computer only, and does
+not remove the worker's login.
