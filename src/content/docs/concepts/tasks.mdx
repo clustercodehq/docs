@@ -237,6 +237,39 @@ tasks needs you.
 A task whose own work is done but whose linked tasks are still going reads
 **Waiting on its tasks**.
 
+## Workflows, prototypes, loops and schedules
+
+A task can find, start and show these too. Say it in your own words; the task fills in what
+it needs from the conversation and asks only for what is missing.
+
+| You say | What starts |
+|---|---|
+| "Run the Ticket to release workflow with this" | The [workflow](/concepts/workflows), with its inputs filled in |
+| "Make a prototype of this with Fable and Opus" | A [prototype](/concepts/prototyping) with those two contenders |
+| "Loop until the payments tests pass" | A [loop](/concepts/loops) with that check |
+| "Run the nightly audit now" | The [schedule](/concepts/schedules), once, with what it always does |
+| "Show me the last deploy" | Nothing. It shows the one that is there |
+
+Each one is a live **card** in the conversation, the same card as in the
+[Inbox](/concepts/inbox). You answer its questions and approvals on it. Press the card to open
+its page beside the task; on a phone it covers the screen, with a way back.
+
+A new prototype or loop belongs to the task's [project](/concepts/projects) unless you name
+another. What is started works in DevBoxes of its own and doesn't see the conversation, so
+changes in the task's DevBox that were not pushed are not there.
+
+What a task can't do:
+
+- **Go beyond your permissions.** It acts as you, within your role and your
+  [limits](/reference/limits).
+- **Stop or change them.** It can't edit a workflow or a schedule, or create one. Use their
+  pages.
+- **Wait for the result.** The card stays live, but the task isn't woken when the work ends.
+  Ask it how things stand.
+- **Start from inside another.** A step of a workflow, an attempt of a loop and a contender
+  of a prototype can look at these, but not start any. A schedule's task can start the
+  others, but no schedule.
+
 ## Stopping a task
 
 | Action | What it does |

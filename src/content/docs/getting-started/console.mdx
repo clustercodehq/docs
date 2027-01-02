@@ -1,6 +1,6 @@
 ---
 title: Find your way around
-description: The console's side menu, its simple and advanced views, and how to switch between them.
+description: The console's side menu and its two views, how to start something from a project's row, and the side panel.
 ---
 
 The [console](https://console.clustercode.io) has two views of the same account.
@@ -50,3 +50,32 @@ Use the **Advanced** switch on the top line of the home page, or
 
 Click a project's or a task's name to open it. Click the chevron after the name to
 unfold what is inside: a project's tasks, or the tasks a task started.
+
+## Start something from a project's row
+
+The **play button** at the end of a project's row opens everything you can start in that
+project. With a mouse it shows when you point at the row; on a phone it is always there.
+
+| Row | What happens |
+|---|---|
+| **New task** | A new [task](/concepts/tasks) with the project chosen |
+| **Workflows** | Asks for the [workflow](/concepts/workflows)'s inputs, over the page you are on, and starts it |
+| **Schedules** | Runs the [schedule](/concepts/schedules) now, also when it is disabled |
+| **Loops**, **Prototypes** | The form for a new [loop](/concepts/loops) or [prototype](/concepts/prototyping), filled in from that one |
+| **Shortcuts** | A new task with the [shortcut](/concepts/shortcuts)'s prompt |
+| **Launch DevBox** | The launch form with the project chosen |
+
+Press a kind to unfold it. Which kinds are open is remembered. Only what you can start is
+listed: a kind with nothing in it is left out, and so is a schedule that is already at work.
+
+## The side panel
+
+Tasks, workflows, schedules, loops, prototypes and DevBoxes have a panel at the right with
+tabs such as **Details**, **Tasks**, **Terminal** and **Display**.
+
+- **It has one width**, for every tab on every page. Drag its left edge to change it; the
+  width is remembered.
+- **Display grows** to half the window while it is open, and so does a split. The panel goes
+  back to its width when you leave them.
+- **Expand** gives the panel the whole row until you restore it. Double-clicking the left
+  edge does the same. **Display** has full screen instead.
